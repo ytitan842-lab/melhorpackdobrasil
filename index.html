@@ -239,7 +239,7 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
       var t=document.getElementById('trilhoDepo');
       var html=DEPOIMENTOS.map(function(f){return '<img src="'+f+'" alt="Depoimento de cliente" draggable="false" loading="lazy" decoding="async">';}).join('');
       t.innerHTML=html+html; // duplica pra rolar sem emenda
-      t.style.animationDuration=(DEPOIMENTOS.length*8)+'s';
+      t.style.animationDuration=(DEPOIMENTOS.length*5)+'s';
       t.addEventListener('contextmenu',function(e){e.preventDefault();});
       document.getElementById('depoimentos').style.display='';
     })();
