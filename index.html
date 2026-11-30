@@ -236,11 +236,11 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
     @keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   </style>
   <script>
-    var DEPOIMENTOS = ["depo1.webp","depo2.webp","depo3.webp","depo4.webp"];
+    var DEPOIMENTOS = ["depo1.jpg","depo2.jpg","depo3.jpg","depo4.jpg"]; // se o .jpg não existir, usa o .webp antigo
     (function(){
       if(!DEPOIMENTOS.length) return;
       var t=document.getElementById('trilhoDepo');
-      var html=DEPOIMENTOS.map(function(f){return '<img src="'+f+'" width="206" height="340" alt="Depoimento de cliente" draggable="false" loading="lazy" decoding="async">';}).join('');
+      var html=DEPOIMENTOS.map(function(f){return '<img src="'+f+'" width="206" height="340" alt="Depoimento de cliente" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\\.jpg$/,\'.webp\')}" draggable="false" loading="lazy" decoding="async">';}).join('');
       t.innerHTML=html+html; // duplica pra rolar sem emenda
       t.style.animationDuration=(DEPOIMENTOS.length*3)+'s';
       t.addEventListener('contextmenu',function(e){e.preventDefault();});
