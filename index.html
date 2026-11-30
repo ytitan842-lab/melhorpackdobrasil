@@ -6,7 +6,6 @@
 <title>O Melhor Pack do Brasil · +100 Mil Músicas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="hero-720.webp" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -156,7 +155,7 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
          Cole o link do YouTube entre as aspas abaixo (ex.: https://youtu.be/AbC123xyz).
          O vídeo precisa estar como "Não listado" ou "Público". Enquanto estiver vazio, aparece a foto hero.webp -->
     <script>var VIDEO_TOPO = "https://youtu.be/n8H8ZQkkilw";</script>
-    <div id="videoTopo"><img class="img" src="hero-720.webp" width="720" height="402" fetchpriority="high" alt="O Melhor Pack do Brasil"></div>
+    <div id="videoTopo"><div style="aspect-ratio:720/402;background:#000;border-radius:18px;margin:22px 0"></div></div>
     <script>
       (function(){
         var m=(VIDEO_TOPO||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
@@ -164,7 +163,7 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
         var id=m[1];
         var box=document.getElementById('videoTopo');
         // Capa com botão de play: o vídeo só carrega (com som) quando a pessoa aperta
-        box.innerHTML='<div id="capaVideo" style="position:relative;margin:22px 0;cursor:pointer"><img class="img" src="hero-720.webp" width="720" height="402" fetchpriority="high" alt="Veja o que vem dentro" style="margin:0"><div style="position:absolute;inset:0;border-radius:18px;background:rgba(7,6,13,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#ff2bd6,#22e4ff);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(255,43,214,.7);animation:pulsar 1.2s infinite"><span style="font-size:38px;color:#07060d;margin-left:6px">&#9654;</span></div><div style="background:#07060d;border:2px solid #ff2bd6;border-radius:12px;padding:10px 16px;font-weight:900;font-size:16px;text-align:center">APERTE AQUI PRA VER<br>O QUE VEM DENTRO</div></div></div><style>@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}</style>';
+        box.innerHTML='<div id="capaVideo" style="position:relative;margin:22px 0;cursor:pointer"><div style="aspect-ratio:720/402;background:#000;border-radius:18px"></div><div style="position:absolute;inset:0;border-radius:18px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#ff2bd6,#22e4ff);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(255,43,214,.7);animation:pulsar 1.2s infinite"><span style="font-size:38px;color:#07060d;margin-left:6px">&#9654;</span></div><div style="background:#07060d;border:2px solid #ff2bd6;border-radius:12px;padding:10px 16px;font-weight:900;font-size:16px;text-align:center">APERTE AQUI PRA VER<br>O QUE VEM DENTRO</div></div></div><style>@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}</style>';
         document.getElementById('capaVideo').addEventListener('click',function(){
           box.innerHTML='<div style="position:relative;aspect-ratio:9/16;max-width:360px;margin:22px auto;border-radius:18px;overflow:hidden;border:1px solid var(--line)"><iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>';
         });
