@@ -388,18 +388,7 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
     <p class="once">Só R$ 6,00 a mais que o Básico · Pagamento único</p>
     <a class="btn" href="https://app.zuptos.com.br/checkout/b128f28f0e316d8a">SIM, QUERO O PREMIUM POR R$ 17,90</a>
     <a class="no" id="linkBasico" href="https://app.zuptos.com.br/checkout/b1cb914e947ed89c">Não, quero só o Básico por R$ 11,90</a>
-    <script>
-    /* Teste A/B do checkout do Básico: A = Zuptos (com CPF), B = Lastlink (sem CPF).
-       Para ligar o teste, troque AB_ATIVO para true (só depois da carteira da Lastlink estar vinculada). */
-    (function(){
-      var AB_ATIVO=false, LASTLINK='https://lastlink.com/p/C670A5A45/checkout-payment/';
-      var g='A';
-      if(AB_ATIVO){ try{ g=localStorage.getItem('ab_ck'); if(g!=='A'&&g!=='B'){ g=Math.random()<.5?'A':'B'; localStorage.setItem('ab_ck',g); } }catch(e){ g='A'; } }
-      if(g==='B'){ document.getElementById('linkBasico').href=LASTLINK; }
-      window.AB_CK=g;
-      try{ (window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)})('set','checkout_ab',g); }catch(e){}
-    })();
-    </script>
+
   </div>
 </div>
 
@@ -458,6 +447,28 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
     pop.addEventListener('click',function(e){ if(e.target===pop) fechar(); });
     document.getElementById('saidaSair').addEventListener('click',function(){ fechar(); history.go(-2); });
   })();
+</script>
+<script>
+/* Teste A/B de checkout: A = Zuptos, B = Lastlink (sem CPF).
+   Para ligar, troque AB_ATIVO para true (só com a carteira da Lastlink vinculada). */
+(function(){
+  var AB_ATIVO=false;
+  var MAPA={
+    'b1cb914e947ed89c':'https://lastlink.com/p/C670A5A45/checkout-payment/', /* Básico R$ 11,90 */
+    '434ec252fc10d308':'https://lastlink.com/p/CBF2F0B5E/checkout-payment/', /* Premium R$ 25 */
+    'b128f28f0e316d8a':'https://lastlink.com/p/C1A06623D/checkout-payment/'  /* Premium R$ 17,90 */
+  };
+  var g='A';
+  if(AB_ATIVO){ try{ g=localStorage.getItem('ab_ck'); if(g!=='A'&&g!=='B'){ g=Math.random()<.5?'A':'B'; localStorage.setItem('ab_ck',g); } }catch(e){ g='A'; } }
+  if(g==='B'){
+    document.querySelectorAll('a[href*="app.zuptos.com.br/checkout/"]').forEach(function(a){
+      var id=a.getAttribute('href').split('/checkout/')[1].split(/[?#]/)[0];
+      if(MAPA[id]) a.setAttribute('href',MAPA[id]);
+    });
+  }
+  window.AB_CK=g;
+  try{ (window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)})('set','checkout_ab',g); }catch(e){}
+})();
 </script>
 </body>
 </html>
