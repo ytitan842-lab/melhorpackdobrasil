@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monte teu pack · O Melhor Pack do Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  html{scroll-behavior:smooth}
+  :root{
+    --bg:#07060d; --card:#12101f; --line:#2a2545;
+    --neon:#ff2bd6; --neon2:#22e4ff; --lime:#b6ff3b;
+    --txt:#f4f2ff; --mut:#a9a3c7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:Montserrat,Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+  section{padding:42px 0}
+  h1,h2{font-weight:900;line-height:1.15;text-align:center}
+  h1{font-size:30px}
+  h2{font-size:24px;margin-bottom:22px}
+  .glow{color:var(--neon);text-shadow:0 0 18px rgba(255,43,214,.6)}
+  .glow2{color:var(--neon2);text-shadow:0 0 18px rgba(34,228,255,.6)}
+  .sub{color:var(--mut);text-align:center;margin-top:12px;font-weight:500}
+  /* Barra topo */
+  .topbar{background:linear-gradient(90deg,var(--neon),var(--neon2));color:#07060d;text-align:center;font-weight:800;font-size:13px;padding:9px 10px}
+  /* Imagem placeholder (troque pelas imagens geradas no Flow) */
+  .img{width:100%;border-radius:18px;display:block;object-fit:cover;background:
+    radial-gradient(circle at 30% 30%,rgba(255,43,214,.45),transparent 55%),
+    radial-gradient(circle at 70% 70%,rgba(34,228,255,.45),transparent 55%),#141127;
+    border:1px solid var(--line)}
+  .hero .img{aspect-ratio:auto;margin:22px 0}
+  .btn{display:block;text-align:center;font-weight:900;font-size:17px;letter-spacing:.3px;
+    padding:18px 16px;border-radius:14px;color:#07060d;
+    background:linear-gradient(90deg,var(--lime),#7dff6a);
+    box-shadow:0 0 24px rgba(182,255,59,.45);margin-top:18px;transition:transform .15s}
+  .btn:hover{transform:scale(1.02)}
+  .badges{display:flex;justify-content:center;gap:14px;margin-top:14px;color:var(--mut);font-size:13px;font-weight:700;flex-wrap:wrap}
+  /* Grid do que recebe */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+  .item .ic{font-size:28px}
+  .item b{display:block;margin-top:6px;font-size:14px}
+  .item span{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+  /* Estilos */
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .tag{border:1px solid var(--neon2);color:var(--neon2);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+  /* Planos */
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;margin-bottom:18px;position:relative}
+  .plan.best{border:2px solid var(--neon);box-shadow:0 0 30px rgba(255,43,214,.35)}
+  .ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--neon);color:#07060d;font-weight:900;font-size:12px;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .plan h3{text-align:center;font-size:20px;font-weight:900}
+  .plan .img{aspect-ratio:1/1;height:auto;margin:16px 0}
+  .plan ul{list-style:none;margin:10px 0}
+  .plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600}
+  .plan li.off{color:#5d5878;text-decoration:line-through}
+  .old{text-align:center;color:var(--mut);text-decoration:line-through;margin-top:14px;font-weight:700}
+  .price{text-align:center;font-size:44px;font-weight:900;color:var(--lime);text-shadow:0 0 20px rgba(182,255,59,.4)}
+  .price small{font-size:16px;color:var(--mut);font-weight:700}
+  .once{text-align:center;color:var(--mut);font-size:13px}
+  .save{display:block;width:fit-content;margin:10px auto 0;padding:7px 16px;border-radius:999px;background:var(--lime);color:#07060d;font-weight:900;font-size:14px;box-shadow:0 0 16px rgba(182,255,59,.45)}
+  .btn.ghost{background:transparent;color:var(--txt);border:2px solid var(--neon2);box-shadow:0 0 18px rgba(34,228,255,.3)}
+  /* Recursos */
+  .feat{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  .feat .ic{font-size:26px}
+  .feat b{display:block}
+  .feat span{color:var(--mut);font-size:14px}
+  /* Depoimentos */
+  .proof{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut);font-size:14px}
+  /* Garantia */
+  .guar{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 20px}
+  .guar .seal{font-size:54px}
+  .guar p{color:var(--mut);margin-top:8px}
+  /* FAQ */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+  summary{font-weight:800;cursor:pointer}
+  details p{color:var(--mut);margin-top:10px;font-size:14px}
+  /* Suporte e rodapé */
+  .support{text-align:center}
+  .wa{display:inline-block;margin-top:14px;background:#25d366;color:#07060d;font-weight:900;padding:14px 22px;border-radius:12px}
+  /* Amostras */
+  .track{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+  .track.on{border-color:var(--neon);box-shadow:0 0 18px rgba(255,43,214,.3)}
+  .play{flex:none;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;font-size:18px;font-weight:900;color:#07060d;background:linear-gradient(135deg,var(--neon),var(--neon2))}
+  .tinfo{flex:1}
+  .tinfo b{font-size:15px}
+  .bar{height:6px;background:#241f3d;border-radius:99px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--neon2))}
+  .tt{color:var(--mut);font-size:13px;font-weight:700;min-width:34px;text-align:right}
+  .tracks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-bottom:8px;-webkit-overflow-scrolling:touch}
+  .tracks::-webkit-scrollbar{height:4px}.tracks::-webkit-scrollbar-thumb{background:var(--neon);border-radius:9px}
+  .tracks .track{flex:0 0 118px;flex-direction:column;text-align:center;gap:8px;margin:0;padding:14px 10px;scroll-snap-align:start}
+  .tracks .tinfo{width:100%}
+  .tracks .tinfo b{font-size:13px;line-height:1.2;display:block;min-height:32px}
+  .tracks .tt{text-align:center;min-width:0}
+  .tracks .play{width:54px;height:54px;font-size:22px}
+  .swipe{color:var(--mut);font-size:12px;text-align:center;margin:-2px 0 14px}
+  /* Popup oferta */
+  .ov{position:fixed;inset:0;background:rgba(5,4,12,.85);display:none;align-items:center;justify-content:center;z-index:99;padding:18px}
+  .ov.show{display:flex}
+  .pop{background:var(--card);border:2px solid var(--neon);box-shadow:0 0 40px rgba(255,43,214,.45);border-radius:22px;max-width:420px;width:100%;padding:26px 22px;text-align:center;position:relative;animation:pop .25s ease}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  .pop .x{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--mut);font-size:22px;cursor:pointer}
+  .pop .tit{font-size:24px;font-weight:900;line-height:1.2}
+  .pop .ptxt{color:var(--mut);margin:10px 0 4px;font-weight:600}
+  .pop .pimg{width:62%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;margin:12px auto 4px;display:block}
+  .pop .old{margin-top:6px}
+  .pop .no{display:block;margin-top:14px;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer}
+  .pop #linkBasico{display:block;text-align:center;font-weight:900;font-size:17px;letter-spacing:.3px;padding:18px 16px;border-radius:14px;margin-top:14px;text-decoration:none;text-transform:uppercase;color:#07060d;background:linear-gradient(90deg,#22e4ff,#5aa9ff);box-shadow:0 0 22px rgba(34,228,255,.4)}
+  footer{text-align:center;color:#5d5878;font-size:12px;padding:30px 18px 50px}
+.falta{margin:14px 0 6px;padding:14px 12px;border:3px solid #ff3b3b;border-radius:14px;background:rgba(255,40,40,.12);text-align:left}.falta-t{margin:0 0 8px;font-size:1.35em;font-weight:900;color:#ff4d4d;text-align:center;letter-spacing:.5px}.falta ul{list-style:none;margin:0;padding:0}.falta li{font-size:1.15em;font-weight:800;color:#fff;padding:6px 0;border-bottom:1px dashed rgba(255,77,77,.4)}.falta li:last-child{border-bottom:0}.falta-cta{display:block;margin-top:10px;padding:10px;border-radius:10px;background:#ffd400;color:#111;font-weight:800;text-align:center;text-decoration:none;font-size:1.05em}#quiz{min-height:88vh}.qz{text-align:center;padding-top:18px}.qbar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 0 22px}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22e4ff,#ff3ec9);transition:width .4s}.qs{display:none;animation:qin .35s ease}.qs.on{display:block}@keyframes qin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.qh{font-size:1.55em;line-height:1.2;margin:6px 0 10px}.qsub{font-size:1.1em;font-weight:700;margin:0 0 6px}.qn{color:#22e4ff;font-weight:800;font-size:.9em;margin:0}.qmini{opacity:.75;font-size:.85em;margin:6px 0 12px}.qops{display:grid;gap:10px;margin:14px 0}.qops.multi{grid-template-columns:1fr 1fr 1fr}.qops button{font:inherit;font-weight:800;font-size:1.02em;color:#fff;background:rgba(255,255,255,.06);border:2px solid rgba(34,228,255,.35);border-radius:14px;padding:15px 10px;cursor:pointer;transition:.15s}.qops.multi button{padding:13px 4px;font-size:.92em}.qops button.sel{background:rgba(34,228,255,.18);border-color:#22e4ff;box-shadow:0 0 14px rgba(34,228,255,.45)}.qops button:active{transform:scale(.97)}.btn[disabled]{opacity:.45;pointer-events:none}.qok{color:#7dff9a;font-weight:800;min-height:1.4em}.qload{list-style:none;padding:0;margin:14px auto;max-width:330px;text-align:left}.qload li{font-weight:800;padding:8px 0;opacity:0;transition:opacity .3s}.qload li.v{opacity:1}.qres{text-align:left;background:rgba(255,255,255,.05);border:2px solid rgba(34,228,255,.3);border-radius:16px;padding:12px 14px;margin:12px 0}.qres p{margin:8px 0;font-size:1.02em}.qrec{font-size:1.1em;margin:14px 0}.qrec small{opacity:.85}</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2880889532296657');
+fbq('track', 'PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="zuptos"]');if(a&&window.fbq){fbq('track','InitiateCheckout');}},true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- UTMify UTMs -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids async defer></script>
+<!-- Microsoft Clarity (carrega depois da página pra não pesar) -->
+<script type="text/javascript">
+  window.addEventListener('load',function(){setTimeout(function(){
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zki0plem0w");
+  },1200)});
+</script>
+</head>
+<body>
+
+
+<!-- 1. HERO -->
+<section id="quiz">
+<div class="wrap qz">
+  <div class="qbar"><i id="qprog"></i></div>
+  <div class="qs on" data-s="0">
+    <h1 class="qh">🎵 Monte teu <span class="glow">pack de músicas</span> em 20 segundos</h1>
+    <p class="qsub"><span class="glow2">+100 mil músicas offline</span> pro teu pen drive e celular</p>
+    <img src="capa-video.webp" width="720" height="405" alt="100.000 músicas" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:12px 0">
+    <button class="btn qgo" data-next="1">COMEÇAR</button>
+    <p class="qmini">sem cadastro · leva 20 segundos</p>
+  </div>
+  <div class="qs" data-s="1">
+    <p class="qn">Pergunta 1 de 3</p>
+    <h2 class="qh">Onde tu mais ouve música?</h2>
+    <div class="qops one" data-k="onde">
+      <button data-v="carro">🚗 No carro</button><button data-v="celular">📱 No celular</button><button data-v="caixinha">🔊 Na caixinha / festa</button><button data-v="churrasco">🍖 Churrasco com a família</button>
+    </div>
+  </div>
+  <div class="qs" data-s="2">
+    <p class="qn">Pergunta 2 de 3</p>
+    <h2 class="qh">Quais estilos não podem faltar?</h2>
+    <p class="qmini">pode marcar vários</p>
+    <div class="qops multi" data-k="estilos">
+      <button data-v="Sertanejo">Sertanejo</button><button data-v="Funk">Funk</button><button data-v="Piseiro">Piseiro</button><button data-v="Forró">Forró</button><button data-v="Pagode">Pagode</button><button data-v="Arrocha">Arrocha</button><button data-v="Eletrônica">Eletrônica</button><button data-v="Gospel">Gospel</button><button data-v="Flashback">Flashback</button>
+    </div>
+    <button class="btn qgo" id="qest" data-next="3" disabled>CONTINUAR</button>
+  </div>
+  <div class="qs" data-s="3">
+    <p class="qn">Pergunta 3 de 3</p>
+    <h2 class="qh">Tu usa pen drive no carro?</h2>
+    <div class="qops one" data-k="pen">
+      <button data-v="sim">✅ Sim, sempre</button><button data-v="as vezes">🤔 Às vezes</button><button data-v="nao">❌ Não, só celular</button>
+    </div>
+    <p class="qok" id="qok"></p>
+  </div>
+  <div class="qs" data-s="4">
+    <h2 class="qh">🎧 Montando teu pack…</h2>
+    <ul class="qload" id="qload"></ul>
+    <p class="qmini" id="qtoca"></p>
+  </div>
+  <div class="qs" data-s="5">
+    <h2 class="qh">🔥 Teu pack está <span class="glow">pronto!</span></h2>
+    <div class="qres">
+      <p>✅ <b id="rest">Os estilos que tu escolheu</b></p>
+      <p>🎁 <b>+ Bônus:</b> vários outros estilos de acréscimo (forró, pagode, arrocha, eletrônica, gospel, flashback e muito mais)</p>
+      <p>✅ <b>+100 mil músicas offline</b> pro <span id="ronde">teu carro e celular</span></p>
+      <p>✅ Pastas organizadas por estilo pra achar tudo em segundos</p>
+    </div>
+    <p class="qrec">⭐ Recomendado pra ti: <b>PACK PREMIUM</b><br><small>com clips mídia digital, +4.000 músicas de karaokê e atualização todo mês</small></p>
+    <button class="btn" id="qver">VER MEU PACK</button>
+  </div>
+</div>
+</section>
+<div id="resto" style="display:none"><section id="planos">
+  <div class="wrap">
+    <h2>Escolha seu <span class="glow">pack</span></h2>
+
+    <div class="plan">
+      <h3>PACK BÁSICO</h3>
+      <!-- IMAGEM 3: mockup do pack básico (prompt 2) -->
+      <img class="img" loading="lazy" decoding="async" width="700" height="700" src="pack-basico.webp" alt="Pack Básico">
+      <ul>
+        <li>✅ <b>+100 mil músicas</b></li>
+        <li>✅ Pastas organizadas por estilo</li>
+        <li>✅ Acesso imediato e vitalício</li>
+        <li>✅ Download direto</li>
+      </ul>
+      <div class="falta">
+        <p class="falta-t">⚠️ O BÁSICO <u>NÃO</u> TEM:</p>
+        <ul>
+          <li>❌ +3.000 clips mídia digital</li>
+          <li>❌ +4.000 músicas de karaokê</li>
+          <li>❌ Atualização mensal com músicas novas</li>
+          <li>❌ Flashback + Sertanejo Universitário</li>
+          <li>❌ Suporte VIP no WhatsApp</li>
+        </ul>
+        <a class="falta-cta" href="#premium">👉 Tudo isso vem no <b>PREMIUM</b> por só <b>+R$ 13,10</b></a>
+      </div>
+      <p class="old">De R$ 47,60</p>
+      <p class="price"><small>por</small> R$ 11,90</p>
+      <p class="once">Pagamento único</p>
+      <span class="save">💰 Economize R$ 35,70</span>
+      <a class="btn ghost" href="https://app.zuptos.com.br/checkout/b1cb914e947ed89c" id="btnBasico">QUERO O BÁSICO</a>
+    </div>
+
+    <div class="plan best" id="premium">
+      <span class="ribbon">⭐ MAIS VENDIDO</span>
+      <h3>PACK PREMIUM</h3>
+      <!-- IMAGEM 4: mockup do pack premium (prompt 3) -->
+      <img class="img" loading="lazy" decoding="async" width="700" height="700" src="pack-premium.webp" alt="Pack Premium">
+      <ul>
+        <li>✅ <b>+100 mil músicas</b></li>
+        <li>✅ <b>+3.000 clips mídia digital</b></li>
+        <li>✅ <b>+4.000 músicas de karaokê</b></li>
+        <li>🎁 <b>(Extra)</b> Flashback + Sertanejo Universitário</li>
+        <li>✅ Todos os estilos</li>
+        <li>✅ Atualização mensal com músicas novas</li>
+        <li>✅ Pastas organizadas por estilo</li>
+        <li>✅ Acesso imediato e vitalício</li>
+        <li>✅ Download direto, sem propaganda</li>
+        <li>✅ Suporte VIP no WhatsApp</li>
+        <li>✅ Áudio em alta qualidade (MP3 320 kbps)</li>
+        <li>✅ Funciona no carro, pen drive, caixa JBL e celular</li>
+        <li>✅ Playlists prontas: festa, academia, churrasco e carro</li>
+        <li>🎁 <b>Bônus:</b> passo a passo pra passar as músicas pro pen drive</li>
+      </ul>
+      <p class="old">De R$ 74,90</p>
+      <p class="price"><small>por</small> R$ 25,00</p>
+      <p class="once">Pagamento único</p>
+      <span class="save">💰 Economize R$ 49,90</span>
+      <a class="btn" href="https://app.zuptos.com.br/checkout/434ec252fc10d308">QUERO O PREMIUM</a>
+    </div>
+    <div class="badges"><span>🔒 Compra segura</span><span>⚡ Acesso na hora</span><span>🛡️ 7 dias de garantia</span></div>
+  </div>
+</section>
+
+<!-- 7. GARANTIA -->
+<section>
+  <div class="wrap">
+    <div class="guar">
+      <div class="seal">🛡️</div>
+      <h2 style="margin:6px 0 0">Risco zero: 7 dias de garantia</h2>
+      <p>Baixe, ouça e teste. Se não gostar, devolvemos 100% do seu dinheiro, sem perguntas.</p>
+      <a class="btn" href="#planos">GARANTIR MEU PACK</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Perguntas <span class="glow2">frequentes</span></h2>
+    <details><summary>Como recebo o pack?</summary><p>Logo após a confirmação do pagamento você recebe o link de acesso no e-mail. É só abrir e baixar.</p></details>
+    <details><summary>Em que formato vêm as músicas?</summary><p>Em MP3, organizadas em pastas por estilo, prontas pra tocar em qualquer aparelho.</p></details>
+    <details><summary>As músicas têm direitos autorais?</summary><p>Não. Todas as músicas do pack são livres de direitos autorais, então você pode usar sem medo.</p></details>
+    <details><summary>O acesso expira?</summary><p>Não. O acesso é vitalício e, no Premium, entram músicas novas todo mês.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso e devolvemos 100% do valor.</p></details>
+  </div>
+</section>
+
+<!-- 9. SUPORTE -->
+<section class="support">
+  <div class="wrap">
+    <h2>Estamos <span class="glow">com você</span></h2>
+    <p class="sub">Ficou com alguma dúvida? Chama no WhatsApp.</p>
+    <a class="wa" href="https://wa.me/5568992253629?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Melhor%20Pack%20do%20Brasil">💬 Falar no WhatsApp</a>
+    <p class="sub" style="margin-top:10px">(68) 99225-3629</p>
+  </div>
+</section></div>
+
+<footer>© 2026 O Melhor Pack do Brasil · Todos os direitos reservados</footer>
+<script>
+  // Toca um trecho por vez; para sozinho depois de 30 segundos
+  (function(){
+    var LIMITE = 30, audio = new Audio(), atual = null;
+    function fmt(s){s=Math.max(0,Math.ceil(s));return '0:'+(s<10?'0':'')+s;}
+    function parar(){
+      if(!atual) return;
+      audio.pause();
+      atual.classList.remove('on');
+      atual.querySelector('.play').textContent='🔊';
+      atual.querySelector('.bar i').style.width='0';
+      atual.querySelector('.tt').textContent=fmt(LIMITE);
+      atual=null;
+    }
+    document.querySelectorAll('.track').forEach(function(t){
+      t.querySelector('.play').addEventListener('click',function(){
+        if(atual===t){parar();return;}
+        parar();
+        atual=t;
+        audio.src=t.dataset.src;
+        audio.currentTime=0;
+        audio.play().catch(function(){parar();});
+        t.classList.add('on');
+        t.querySelector('.play').textContent='❚❚';
+      });
+    });
+    audio.addEventListener('timeupdate',function(){
+      if(!atual) return;
+      var tot=Math.min(LIMITE,audio.duration||LIMITE);
+      atual.querySelector('.bar i').style.width=Math.min(100,audio.currentTime/tot*100)+'%';
+      atual.querySelector('.tt').textContent=fmt(tot-audio.currentTime);
+      if(audio.currentTime>=tot) parar();
+    });
+    audio.addEventListener('ended',parar);
+  })();
+</script>
+<!-- POPUP: aparece quando clicam no Básico -->
+<div class="ov" id="ofertaPop">
+  <div class="pop">
+    <button class="x" id="popFechar" aria-label="Fechar">✕</button>
+    <div class="tit">ESPERA! 🎁<br><span class="glow">Oferta só pra você</span></div>
+    <p class="ptxt">Além das +100 mil músicas, leve o <b>Pack Premium</b> completo com +3.000 clips mídia digital, Flashback + Sertanejo Universitário, atualização mensal e suporte VIP.</p>
+    <img class="pimg" loading="lazy" decoding="async" width="480" height="480" src="pack-premium-480.webp" alt="Pack Premium">
+    <p class="old">De R$ 25,00</p>
+    <p class="price"><small>por</small> R$ 17,90</p>
+    <p class="once">Só R$ 6,00 a mais que o Básico · Pagamento único</p>
+    <a class="btn" href="https://app.zuptos.com.br/checkout/b128f28f0e316d8a">SIM, QUERO O PREMIUM POR R$ 17,90</a>
+    <a class="no" id="linkBasico" href="https://app.zuptos.com.br/checkout/b1cb914e947ed89c">Não, quero só o Básico por R$ 11,90</a>
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    var pop=document.getElementById('ofertaPop');
+    document.getElementById('btnBasico').addEventListener('click',function(e){e.preventDefault();pop.classList.add('show');});
+    document.getElementById('popFechar').addEventListener('click',function(){pop.classList.remove('show');});
+    pop.addEventListener('click',function(e){if(e.target===pop)pop.classList.remove('show');});
+  })();
+</script>
+<!-- POPUP DE SAÍDA: aparece uma vez quando a pessoa aperta voltar (ou tira o mouse da página no PC) -->
+<div class="ov" id="saidaPop">
+  <div class="pop">
+    <button class="x" id="saidaFechar" aria-label="Fechar">✕</button>
+    <div class="tit">JÁ VAI? 😢<br><span class="glow2">Espera um segundo!</span></div>
+    <p class="ptxt">Liberamos uma condição especial que <b>só aparece agora</b>: o Pack Premium com +100 mil músicas, +3.000 clipes, Flashback + Sertanejo Universitário, atualização mensal e suporte VIP.</p>
+    <img class="pimg" loading="lazy" decoding="async" width="480" height="480" src="pack-premium-480.webp" alt="Pack Premium">
+    <p class="old">De R$ 25,00</p>
+    <p class="price"><small>por</small> R$ 17,90</p>
+    <p class="once">Pagamento único · Acesso imediato · 7 dias de garantia</p>
+    <a class="btn" href="https://app.zuptos.com.br/checkout/b128f28f0e316d8a">QUERO APROVEITAR AGORA</a>
+    <a class="no" id="saidaSair">Não, prefiro sair sem as músicas</a>
+  </div>
+</div>
+
+<script>
+  (function(){
+    // Sempre abrir no topo da página (sem pular pro preço)
+    try{ history.scrollRestoration='manual'; }catch(e){}
+    if(location.hash){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+    window.scrollTo(0,0); window.addEventListener('load',function(){ setTimeout(function(){ window.scrollTo(0,0); },0); });
+    var pop=document.getElementById('saidaPop'), jaMostrou=false, armado=false;
+    // Só arma o pop-up depois de 4 segundos na página (evita abrir na entrada)
+    setTimeout(function(){ armado=true; },4000);
+    function mostrar(){ if(jaMostrou||!armado) return false; jaMostrou=true; pop.classList.add('show'); return true; }
+    function fechar(){ pop.classList.remove('show'); }
+    // Links internos (#planos, #amostras): rolam sem mexer no histórico
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var alvo=document.querySelector(a.getAttribute('href'));
+        if(alvo){ e.preventDefault(); alvo.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+    // Botão voltar: cria uma "parada" no histórico e só reage quando a pessoa realmente volta dela
+    try{ history.pushState({fica:1},'',location.href); }catch(e){}
+    window.addEventListener('popstate',function(e){
+      if(e.state && e.state.fica) return;      // evento falso que alguns celulares disparam ao abrir
+      if(location.hash) return;
+      if(mostrar()){ try{ history.pushState({fica:1},'',location.href); }catch(err){} }
+      else { history.back(); }
+    });
+    // PC: mouse saindo pelo topo da janela
+    document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=0) mostrar(); });
+    document.getElementById('saidaFechar').addEventListener('click',fechar);
+    pop.addEventListener('click',function(e){ if(e.target===pop) fechar(); });
+    document.getElementById('saidaSair').addEventListener('click',function(){ fechar(); history.go(-2); });
+  })();
+</script>
+<script>
+/* Teste A/B de checkout: A = Zuptos, B = Lastlink (sem CPF).
+   Para ligar, troque AB_ATIVO para true (só com a carteira da Lastlink vinculada). */
+(function(){
+  var AB_ATIVO=false;
+  var MAPA={
+    'b1cb914e947ed89c':'https://lastlink.com/p/C670A5A45/checkout-payment/', /* Básico R$ 11,90 */
+    '434ec252fc10d308':'https://lastlink.com/p/CBF2F0B5E/checkout-payment/', /* Premium R$ 25 */
+    'b128f28f0e316d8a':'https://lastlink.com/p/C1A06623D/checkout-payment/'  /* Premium R$ 17,90 */
+  };
+  var g='A';
+  if(AB_ATIVO){ try{ g=localStorage.getItem('ab_ck'); if(g!=='A'&&g!=='B'){ g=Math.random()<.5?'A':'B'; localStorage.setItem('ab_ck',g); } }catch(e){ g='A'; } }
+  if(g==='B'){
+    document.querySelectorAll('a[href*="app.zuptos.com.br/checkout/"]').forEach(function(a){
+      var id=a.getAttribute('href').split('/checkout/')[1].split(/[?#]/)[0];
+      if(MAPA[id]) a.setAttribute('href',MAPA[id]);
+    });
+  }
+  window.AB_CK=g;
+  try{ (window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)})('set','checkout_ab',g); }catch(e){}
+})();
+</script>
+
+<!-- CLIQUES MORTOS (Clarity 04/12): ícones e estilos viram botões -->
+<style>.grid .item,.tags .tag,.track{cursor:pointer}.grid .item:active,.tags .tag:active{transform:scale(.97)}</style>
+<script>
+(function(){
+  function irPlanos(){var p=document.getElementById('planos'); if(p) p.scrollIntoView({behavior:'smooth'});}
+  document.querySelectorAll('.grid .item').forEach(function(el){el.addEventListener('click',irPlanos);});
+  var mapa={'sertanejo':'Sertanejo Raiz','funk':'Funk','piseiro':'Piseiro'};
+  document.querySelectorAll('.tags .tag').forEach(function(el){el.addEventListener('click',function(){
+    var alvo=mapa[(el.textContent||'').trim().toLowerCase()];
+    if(alvo){var tr=[].find.call(document.querySelectorAll('.track'),function(t){var b=t.querySelector('b');return b&&b.textContent===alvo;});
+      if(tr){tr.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}); var bt=tr.querySelector('.play'); if(bt && !tr.classList.contains('on')) bt.click(); return;}}
+    irPlanos();
+  });});
+  document.querySelectorAll('.track').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.closest('.play')) return; var bt=tr.querySelector('.play'); if(bt) bt.click();});});
+})();
+</script>
+<script>
+(function(){
+  var R={onde:'',estilos:[],pen:''}, TOT=5, audio=new Audio();
+  var AUD={'Sertanejo':'amostra5.mp3','Funk':'amostra2.mp3','Piseiro':'amostra3.mp3'};
+  function ir(n){document.querySelectorAll('.qs').forEach(function(s){s.classList.toggle('on',+s.dataset.s===n)});document.getElementById('qprog').style.width=Math.min(100,n/TOT*100)+'%';window.scrollTo(0,0);if(n===4)montar();}
+  document.querySelectorAll('.qgo').forEach(function(b){b.addEventListener('click',function(){ir(+b.dataset.next)})});
+  document.querySelectorAll('.qops.one').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    g.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');R[g.dataset.k]=b.dataset.v;
+    if(g.dataset.k==='onde'){setTimeout(function(){ir(2)},300)}
+    if(g.dataset.k==='pen'){document.getElementById('qok').textContent='Show! Teu pack já vem organizado em pastas pra achar tudo em segundos.';setTimeout(function(){ir(4)},1100)}
+  })})});
+  var multi=document.querySelector('.qops.multi');
+  multi.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('sel');R.estilos=[].map.call(multi.querySelectorAll('.sel'),function(x){return x.dataset.v});document.getElementById('qest').disabled=!R.estilos.length})});
+  function montar(){
+    var ul=document.getElementById('qload');ul.innerHTML='';
+    var itens=R.estilos.slice(0,4).map(function(e){return 'Separando '+e+'… ✅'});
+    itens.push('Adicionando bônus de outros estilos… 🎁');itens.push('Organizando as pastas… ✅');
+    itens.forEach(function(t,i){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);setTimeout(function(){li.classList.add('v')},350*(i+1))});
+    var est=R.estilos.filter(function(e){return AUD[e]})[0], src=est?AUD[est]:'amostra1.mp3';
+    document.getElementById('qtoca').textContent='🔊 Tocando um trecho'+(est?' de '+est:'')+'…';
+    try{audio.src=src;audio.currentTime=0;audio.play().catch(function(){});setTimeout(function(){audio.pause()},5000)}catch(e){}
+    setTimeout(mostrarRes,Math.max(2800,350*(itens.length+2)));
+  }
+  function mostrarRes(){
+    var e=R.estilos;document.getElementById('rest').textContent=(e.length?e.join(', '):'Os estilos que tu escolheu');
+    var o={carro:'teu carro',celular:'teu celular',caixinha:'tua caixinha de som',churrasco:'teu churrasco'}[R.onde]||'teu carro';
+    document.getElementById('ronde').textContent=o+(R.pen==='nao'?'':' e pen drive');
+    ir(5);try{fbq('track','ViewContent',{content_name:'Quiz pack'})}catch(x){}
+  }
+  document.getElementById('qver').addEventListener('click',function(){try{audio.pause()}catch(x){}document.getElementById('resto').style.display='block';document.getElementById('quiz').style.display='none';document.getElementById('planos').scrollIntoView();});
+})();
+</script>
+</body>
+</html>
