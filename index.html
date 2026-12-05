@@ -470,5 +470,22 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
   try{ (window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)})('set','checkout_ab',g); }catch(e){}
 })();
 </script>
+
+<!-- CLIQUES MORTOS (Clarity 04/12): ícones, selos e estilos viram botões -->
+<style>.grid .item,.badges span,.tags .tag,.track{cursor:pointer}.grid .item:active,.tags .tag:active,.badges span:active{transform:scale(.97)}</style>
+<script>
+(function(){
+  function irPlanos(){var p=document.getElementById('planos'); if(p) p.scrollIntoView({behavior:'smooth'});}
+  document.querySelectorAll('.grid .item, .badges span').forEach(function(el){el.addEventListener('click',irPlanos);});
+  var mapa={'sertanejo':'Sertanejo Raiz','funk':'Funk','piseiro':'Piseiro'};
+  document.querySelectorAll('.tags .tag').forEach(function(el){el.addEventListener('click',function(){
+    var alvo=mapa[(el.textContent||'').trim().toLowerCase()];
+    if(alvo){var tr=[].find.call(document.querySelectorAll('.track'),function(t){var b=t.querySelector('b');return b&&b.textContent===alvo;});
+      if(tr){tr.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}); var bt=tr.querySelector('.play'); if(bt && !tr.classList.contains('on')) bt.click(); return;}}
+    irPlanos();
+  });});
+  document.querySelectorAll('.track').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.closest('.play')) return; var bt=tr.querySelector('.play'); if(bt) bt.click();});});
+})();
+</script>
 </body>
 </html>
