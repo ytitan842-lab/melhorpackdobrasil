@@ -471,12 +471,12 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
 })();
 </script>
 
-<!-- CLIQUES MORTOS (Clarity 04/12): ícones, selos e estilos viram botões -->
-<style>.grid .item,.badges span,.tags .tag,.track{cursor:pointer}.grid .item:active,.tags .tag:active,.badges span:active{transform:scale(.97)}</style>
+<!-- CLIQUES MORTOS (Clarity 04/12): ícones e estilos viram botões -->
+<style>.grid .item,.tags .tag,.track{cursor:pointer}.grid .item:active,.tags .tag:active{transform:scale(.97)}</style>
 <script>
 (function(){
   function irPlanos(){var p=document.getElementById('planos'); if(p) p.scrollIntoView({behavior:'smooth'});}
-  document.querySelectorAll('.grid .item, .badges span').forEach(function(el){el.addEventListener('click',irPlanos);});
+  document.querySelectorAll('.grid .item').forEach(function(el){el.addEventListener('click',irPlanos);});
   var mapa={'sertanejo':'Sertanejo Raiz','funk':'Funk','piseiro':'Piseiro'};
   document.querySelectorAll('.tags .tag').forEach(function(el){el.addEventListener('click',function(){
     var alvo=mapa[(el.textContent||'').trim().toLowerCase()];
