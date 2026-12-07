@@ -23,7 +23,7 @@ p.s{color:var(--mut);font-size:16px;line-height:1.45;margin-bottom:22px}
 .pl{border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;background:var(--card);position:relative}
 .pl.hl{border-color:var(--y);background:linear-gradient(160deg,#211c0c,#151917)}
 .pl .badge{position:absolute;top:-12px;right:16px;background:var(--y);color:#1d1600;font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px}
-.pl h3{font-size:20px}.pl .pr{font-size:34px;font-weight:800;margin:6px 0}.pl .pr small{font-size:14px;color:var(--mut);font-weight:500}
+.pl h3{font-size:20px}.pr .vt{display:block;font-size:15px;color:var(--mut);font-weight:600;margin-top:2px}.pr .x{font-size:18px;font-weight:700}.pr.pop{font-size:38px;font-weight:800;margin:4px 0}.pl .pr{font-size:34px;font-weight:800;margin:6px 0}.pl .pr small{font-size:14px;color:var(--mut);font-weight:500}
 .pl ul{list-style:none;padding:0;margin:10px 0 4px}.pl li{padding:5px 0;font-size:15px}.pl li.no{color:#5d6763;text-decoration:line-through}
 .load{text-align:center;padding:40px 0}.load .c{font-size:44px;font-weight:800;color:var(--g)}
 .g{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;justify-content:center;margin-top:14px}
@@ -93,12 +93,12 @@ summary{font-weight:700;cursor:pointer;font-size:16px}details p{color:var(--mut)
 <div class="cnt"><span>Músicas no seu pack</span><b>+100 mil</b></div>
 <p class="s">Escolha como quer receber:</p>
 <div class="pl">
-<h3>Básico</h3><div class="pr">R$ 37<small> pagamento único</small></div>
+<h3>Básico</h3><div class="pr" data-p="basico"></div>
 <ul><li>✅ +100 mil músicas</li><li>✅ Organizado por estilo</li><li>✅ Pronto pra pen drive e celular</li><li class="no">+4 mil músicas de karaokê</li><li class="no">+3.000 clipes mídia digital</li><li class="no">Flashback + Sertanejo Universitário</li><li class="no">Atualização todo mês</li><li class="no">Suporte VIP no WhatsApp</li></ul>
 <a class="btn" style="background:#2a332f;color:#f3f5f4;text-align:center;text-decoration:none" href="#BASICO" id="bb">Quero o Básico</a>
 </div>
 <div class="pl hl"><span class="badge">MAIS COMPLETO</span>
-<h3>Premium</h3><div class="pr">R$ 46<small> pagamento único</small></div>
+<h3>Premium</h3><div class="pr" data-p="premium"></div>
 <ul><li>✅ +100 mil músicas</li><li>✅ Organizado por estilo</li><li>✅ Pronto pra pen drive e celular</li><li>🎤 <b>+4 mil músicas de karaokê</b></li><li>✅ +3.000 clipes mídia digital</li><li>✅ Flashback + Sertanejo Universitário</li><li>✅ Atualização todo mês</li><li>✅ Suporte VIP no WhatsApp</li></ul>
 <a class="btn pulse" style="text-align:center;text-decoration:none" href="#PREMIUM">Quero o Premium por + R$ 9</a>
 </div>
@@ -118,13 +118,18 @@ summary{font-weight:700;cursor:pointer;font-size:16px}details p{color:var(--mut)
 <button id="px" style="position:absolute;top:10px;right:14px;background:none;border:0;color:var(--mut);font-size:20px">✕</button>
 <div style="font-size:26px;font-weight:800;color:var(--y)">ESPERA! 🎁</div>
 <div style="font-size:19px;font-weight:700;margin:8px 0 14px">Leve o Premium completo</div>
-<div style="color:var(--mut)">De <s>R$ 46,00</s> por</div><div style="font-size:38px;font-weight:800;color:var(--g)">R$ 40,99</div>
+<div style="color:var(--mut)">De <s>R$ 46,00</s> por</div><div class="pr pop" data-p="oferta" style="color:var(--g)"></div>
 <div style="color:var(--mut);font-size:15px;margin-bottom:8px">Só R$ 3,99 a mais que o Básico</div>
 <a class="btn pulse" style="text-decoration:none" href="#PREMIUM_4099">SIM, QUERO O PREMIUM</a>
 <a id="pno" href="#BASICO" style="display:block;margin-top:12px;padding:15px;border:2px solid #3a4440;border-radius:16px;color:var(--fg);font-size:16px;font-weight:700;text-decoration:none">Não, quero só o Básico por R$ 37</a>
 </div></div>
 </div>
 <script>
+/* PREÇOS: troque "valor" pela parcela que o checkout mostrar (com juros). Enquanto for null, divide sem juros. */
+const PRECOS={basico:{vista:37,parc:12,valor:null},premium:{vista:46,parc:12,valor:null},oferta:{vista:40.99,parc:12,valor:null}};
+const brl=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+document.querySelectorAll('[data-p]').forEach(el=>{const c=PRECOS[el.dataset.p];const v=c.valor||Math.ceil(c.vista/c.parc*100)/100;
+el.innerHTML='<span class="x">'+c.parc+'x de </span>R$ '+brl(v)+'<span class="vt">ou R$ '+brl(c.vista)+' à vista</span>'});
 const $=id=>document.getElementById(id);let onde='',vibes=[];
 function go(n){[1,2,3,4,5,6].forEach(i=>$('s'+i).hidden=i!==n);$('pb').style.width=Math.round(n/6*100)+'%';$('st').textContent=n+' de 6';scrollTo(0,0)}
 document.querySelectorAll('#s1 .op').forEach(b=>b.onclick=()=>{onde=b.dataset.v;b.classList.add('on');setTimeout(()=>go(2),250)});
