@@ -93,7 +93,7 @@ summary{font-weight:700;cursor:pointer;font-size:16px}details p{color:var(--mut)
 <div class="cnt"><span>Músicas no seu pack</span><b>+100 mil</b></div>
 <p class="s">Escolha como quer receber:</p>
 <div class="pl">
-<h3>Básico</h3><div class="pr" data-p="basico"></div>
+<h3>Básico</h3><div class="pr">R$ 37<small> pagamento único</small></div>
 <ul><li>✅ +100 mil músicas</li><li>✅ Organizado por estilo</li><li>✅ Pronto pra pen drive e celular</li><li class="no">+4 mil músicas de karaokê</li><li class="no">+3.000 clipes mídia digital</li><li class="no">Flashback + Sertanejo Universitário</li><li class="no">Atualização todo mês</li><li class="no">Suporte VIP no WhatsApp</li></ul>
 <a class="btn" style="background:#2a332f;color:#f3f5f4;text-align:center;text-decoration:none" href="#BASICO" id="bb">Quero o Básico</a>
 </div>
@@ -126,7 +126,7 @@ summary{font-weight:700;cursor:pointer;font-size:16px}details p{color:var(--mut)
 </div>
 <script>
 /* PREÇOS: troque "valor" pela parcela que o checkout mostrar (com juros). Enquanto for null, divide sem juros. */
-const PRECOS={basico:{vista:37,parc:12,valor:null},premium:{vista:46,parc:12,valor:null},oferta:{vista:40.99,parc:12,valor:null}};
+const PRECOS={premium:{vista:46,parc:12,valor:null},oferta:{vista:40.99,parc:12,valor:null}};
 const brl=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 document.querySelectorAll('[data-p]').forEach(el=>{const c=PRECOS[el.dataset.p];const v=c.valor||Math.ceil(c.vista/c.parc*100)/100;
 el.innerHTML='<span class="x">'+c.parc+'x de </span>R$ '+brl(v)+'<span class="vt">ou R$ '+brl(c.vista)+' à vista</span>'});
