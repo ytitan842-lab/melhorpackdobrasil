@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monte seu Pack · O Melhor Pack do Brasil</title>
+<style>
+:root{--bg:#0b0d0c;--card:#151917;--line:#242b28;--fg:#f3f5f4;--mut:#9aa5a0;--g:#2fe39a;--y:#ffc94a}
+*{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--fg);min-height:100vh}
+.w{max-width:440px;margin:0 auto;padding:18px 18px 40px}
+.bar{height:6px;background:#1c2421;border-radius:9px;overflow:hidden;margin:6px 0 22px}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px}
+.logo{font-weight:800;color:var(--fg)}.logo b{color:var(--g)}
+h1{font-size:28px;line-height:1.15;margin:8px 0 10px}h1 em{font-style:normal;color:var(--g)}
+p.s{color:var(--mut);font-size:16px;line-height:1.45;margin-bottom:22px}
+.op{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--fg);font-size:19px;font-weight:700;margin-bottom:12px;cursor:pointer;text-align:left}
+.op span{font-size:28px}.op.on{border-color:var(--g);background:#10241a}
+.op small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.btn{display:block;width:100%;padding:18px;border:0;border-radius:16px;background:var(--g);color:#05140d;font-size:18px;font-weight:800;cursor:pointer;margin-top:10px}
+.btn:disabled{opacity:.35}
+.pulse{animation:p 1.4s infinite}@keyframes p{50%{transform:scale(1.03)}}
+.cnt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.cnt b{font-size:24px;color:var(--g)}
+.tag{display:inline-block;padding:6px 12px;border-radius:99px;background:#10241a;color:var(--g);font-weight:700;margin:0 6px 8px 0;font-size:14px}
+.pl{border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;background:var(--card);position:relative}
+.pl.hl{border-color:var(--y);background:linear-gradient(160deg,#211c0c,#151917)}
+.pl .badge{position:absolute;top:-12px;right:16px;background:var(--y);color:#1d1600;font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px}
+.pl h3{font-size:20px}.pl .pr{font-size:34px;font-weight:800;margin:6px 0}.pl .pr small{font-size:14px;color:var(--mut);font-weight:500}
+.pl ul{list-style:none;padding:0;margin:10px 0 4px}.pl li{padding:5px 0;font-size:15px}.pl li.no{color:#5d6763;text-decoration:line-through}
+.load{text-align:center;padding:40px 0}.load .c{font-size:44px;font-weight:800;color:var(--g)}
+.g{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;justify-content:center;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.grid2 .op{margin:0;padding:12px;font-size:15px;gap:8px}.grid2 .op span{font-size:20px}
+#b2{position:sticky;bottom:12px}
+[hidden]{display:none!important}
+.drive{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.drive .hd{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.fd{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #1d2320;opacity:0;transform:translateY(8px);transition:.35s}
+.fd.in{opacity:1;transform:none}.fd:last-child{border:0}.fd span{font-size:24px}.fd b{flex:1;font-size:16px}.fd i{font-style:normal;color:var(--g);font-size:13px;font-weight:700}
+.tr{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.tr.on{border-color:var(--g)}.tr button{width:46px;height:46px;border-radius:50%;border:0;background:var(--g);color:#05140d;font-size:18px;font-weight:800;cursor:pointer;flex:none}
+.tr .ti{flex:1}.tr .ti b{display:block;font-size:16px}.tr .pg{height:5px;background:#1c2421;border-radius:9px;margin-top:7px;overflow:hidden}.tr .pg i{display:block;height:100%;width:0;background:var(--g)}
+.gar{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--g);border-radius:18px;padding:16px;margin:18px 0}
+.gar .sl{font-size:40px}.gar b{font-size:17px}.gar p{color:var(--mut);font-size:14px;margin-top:4px}
+h2{font-size:21px;margin:26px 0 12px}h2 em{font-style:normal;color:var(--g)}
+.prova{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -18px;padding-left:18px}
+.prova img{width:170px;height:auto;border-radius:14px;border:1px solid var(--line);scroll-snap-align:start;flex:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;font-size:16px}details p{color:var(--mut);margin-top:8px;line-height:1.45;font-size:15px}
+.wa{display:block;text-align:center;margin-top:16px;color:var(--g);font-weight:700;text-decoration:none}
+</style></head><body><div class="w">
+<div class="top"><span class="logo">O Melhor Pack <b>do Brasil</b></span><span id="st">1 de 6</span></div>
+<div class="bar"><i id="pb" style="width:17%"></i></div>
+
+<section id="s1">
+<h1>Monte o <em>seu pack</em> em 30 segundos</h1>
+<p class="s">Onde você vai curtir seu pack?</p>
+<button class="op" data-v="Carro"><span>🚗</span><div>Carro<small>pen drive e central multimídia</small></div></button>
+<button class="op" data-v="Rolê"><span>🎉</span><div>Rolê<small>as mais animadas primeiro</small></div></button>
+<button class="op" data-v="Resenha"><span>🍻</span><div>Resenha<small>pra cantar junto na mesa</small></div></button>
+<button class="op" data-v="Fone"><span>🎧</span><div>Fone<small>playlists no celular</small></div></button>
+</section>
+
+<section id="s2" hidden>
+<h1>Qual é a <em>sua vibe</em>?</h1>
+<p class="s">Pode marcar mais de uma.</p>
+<div class="grid2"><button class="op m sm" data-v="Sertanejo"><span>🤠</span><div>Sertanejo</div></button><button class="op m sm" data-v="Piseiro"><span>🪗</span><div>Piseiro</div></button><button class="op m sm" data-v="Funk"><span>🔊</span><div>Funk</div></button><button class="op m sm" data-v="Arrocha"><span>💔</span><div>Arrocha</div></button><button class="op m sm" data-v="Forró"><span>🎻</span><div>Forró</div></button><button class="op m sm" data-v="Pagode"><span>🥁</span><div>Pagode</div></button><button class="op m sm" data-v="Modão"><span>🐂</span><div>Modão</div></button><button class="op m sm" data-v="Flashback"><span>📼</span><div>Flashback</div></button><button class="op m sm" data-v="Sertanejo Universitário"><span>🎓</span><div>Sertanejo Universitário</div></button><button class="op m sm" data-v="Brega"><span>🍺</span><div>Brega</div></button><button class="op m sm" data-v="Eletrônica"><span>🎧</span><div>Eletrônica</div></button><button class="op m sm" data-v="Rap e Trap"><span>🎤</span><div>Rap e Trap</div></button><button class="op m sm" data-v="Reggae"><span>🌴</span><div>Reggae</div></button><button class="op m sm" data-v="Rock"><span>🎸</span><div>Rock</div></button><button class="op m sm" data-v="MPB"><span>🎶</span><div>MPB</div></button><button class="op m sm" data-v="Gospel"><span>🙏</span><div>Gospel</div></button></div>
+<button class="btn" id="b2" disabled>Montar meu pack</button>
+</section>
+
+<section id="s3" hidden>
+<div class="load"><p class="s">Separando as músicas do seu pack…</p><div class="c" id="cc">0</div><p class="s">músicas</p></div>
+</section>
+
+<section id="s4" hidden>
+<h1>Olha como fica o <em>teu pen drive</em></h1>
+<p class="s">Tudo separado em pastas por estilo. É só escolher a pasta e dar play.</p>
+<div class="drive"><div class="hd">💾 PEN DRIVE · Melhor Pack 2026</div><div id="fds"></div></div>
+<button class="btn" id="b4">Quero ouvir um pedaço</button>
+</section>
+
+<section id="s5" hidden>
+<h1>Ouve um <em>pedacinho</em> antes</h1>
+<p class="s">Toca aí. Liga o som. 🔊</p>
+<div class="tr" data-src="../amostra4.mp3"><button>▶</button><div class="ti"><b>Som Automotivo</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="../amostra3.mp3"><button>▶</button><div class="ti"><b>Piseiro</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="../amostra2.mp3"><button>▶</button><div class="ti"><b>Funk</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="../amostra5.mp3"><button>▶</button><div class="ti"><b>Sertanejo Raiz</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="../amostra1.mp3"><button>▶</button><div class="ti"><b>Agro Bass</b><div class="pg"><i></i></div></div></div>
+<button class="btn pulse" id="b5">Gostei, ver meu pack</button>
+</section>
+
+<section id="s6" hidden>
+<h1>Seu pack para o <em id="r1">Carro</em> está pronto</h1>
+<div id="tags"></div>
+<div class="cnt"><span>Músicas no seu pack</span><b>+100 mil</b></div>
+<p class="s">Escolha como quer receber:</p>
+<div class="pl">
+<h3>Básico</h3><div class="pr">R$ 37<small> pagamento único</small></div>
+<ul><li>✅ +100 mil músicas</li><li>✅ Organizado por estilo</li><li>✅ Pronto pra pen drive e celular</li><li class="no">+4 mil músicas de karaokê</li><li class="no">+3.000 clipes mídia digital</li><li class="no">Flashback + Sertanejo Universitário</li><li class="no">Atualização todo mês</li><li class="no">Suporte VIP no WhatsApp</li></ul>
+<a class="btn" style="background:#2a332f;color:#f3f5f4;text-align:center;text-decoration:none" href="#BASICO" id="bb">Quero o Básico</a>
+</div>
+<div class="pl hl"><span class="badge">MAIS COMPLETO</span>
+<h3>Premium</h3><div class="pr">R$ 46<small> pagamento único</small></div>
+<ul><li>✅ +100 mil músicas</li><li>✅ Organizado por estilo</li><li>✅ Pronto pra pen drive e celular</li><li>🎤 <b>+4 mil músicas de karaokê</b></li><li>✅ +3.000 clipes mídia digital</li><li>✅ Flashback + Sertanejo Universitário</li><li>✅ Atualização todo mês</li><li>✅ Suporte VIP no WhatsApp</li></ul>
+<a class="btn pulse" style="text-align:center;text-decoration:none" href="#PREMIUM">Quero o Premium por + R$ 9</a>
+</div>
+<div class="g">🛡️ Garantia de 7 dias · Pix ou cartão · Acesso na hora</div>
+<div class="gar"><div class="sl">🛡️</div><div><b>Risco zero: 7 dias de garantia</b><p>Se não gostar, pede o reembolso em até 7 dias e devolvemos 100% do valor.</p></div></div>
+<div id="provaBox"><h2>Quem já <em>comprou</em></h2><div class="prova" id="prova"></div></div>
+<h2>Perguntas <em>frequentes</em></h2>
+<details><summary>Como recebo o pack?</summary><p>Logo após a confirmação do pagamento você recebe o link de acesso no e-mail. É só abrir e baixar.</p></details>
+<details><summary>Toca no som do carro?</summary><p>Sim. As músicas vêm em MP3, separadas em pastas por estilo, prontas pra pen drive e celular.</p></details>
+<details><summary>Qual a diferença do Básico pro Premium?</summary><p>O Premium tem tudo do Básico e ainda +4 mil músicas de karaokê, +3.000 clipes, Flashback + Sertanejo Universitário, atualização todo mês e suporte VIP no WhatsApp.</p></details>
+<details><summary>O acesso expira?</summary><p>Não. O acesso é vitalício. No Premium entram músicas novas todo mês.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede o reembolso e devolvemos 100% do valor.</p></details>
+<a class="wa" href="https://wa.me/5568992253629?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Melhor%20Pack">💬 Ficou com dúvida? Chama no WhatsApp</a>
+</section>
+<div id="pop" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9">
+<div style="max-width:400px;width:100%;background:#151917;border:2px solid var(--y);border-radius:22px;padding:22px;position:relative;text-align:center">
+<button id="px" style="position:absolute;top:10px;right:14px;background:none;border:0;color:var(--mut);font-size:20px">✕</button>
+<div style="font-size:26px;font-weight:800;color:var(--y)">ESPERA! 🎁</div>
+<div style="font-size:19px;font-weight:700;margin:8px 0 14px">Leve o Premium completo</div>
+<div style="color:var(--mut)">De <s>R$ 46,00</s> por</div><div style="font-size:38px;font-weight:800;color:var(--g)">R$ 40,99</div>
+<div style="color:var(--mut);font-size:15px;margin-bottom:8px">Só R$ 3,99 a mais que o Básico</div>
+<a class="btn pulse" style="text-decoration:none" href="#PREMIUM_4099">SIM, QUERO O PREMIUM</a>
+<a id="pno" href="#BASICO" style="display:block;margin-top:12px;padding:15px;border:2px solid #3a4440;border-radius:16px;color:var(--fg);font-size:16px;font-weight:700;text-decoration:none">Não, quero só o Básico por R$ 37</a>
+</div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let onde='',vibes=[];
+function go(n){[1,2,3,4,5,6].forEach(i=>$('s'+i).hidden=i!==n);$('pb').style.width=Math.round(n/6*100)+'%';$('st').textContent=n+' de 6';scrollTo(0,0)}
+document.querySelectorAll('#s1 .op').forEach(b=>b.onclick=()=>{onde=b.dataset.v;b.classList.add('on');setTimeout(()=>go(2),250)});
+document.querySelectorAll('#s2 .op').forEach(b=>b.onclick=()=>{b.classList.toggle('on');vibes=[...document.querySelectorAll('#s2 .op.on')].map(x=>x.dataset.v);$('b2').disabled=!vibes.length});
+$('b2').onclick=()=>{go(3);let v=0;const t=setInterval(()=>{v+=2890;if(v>=100000){v=100000;clearInterval(t);setTimeout(fim,400)}$('cc').textContent=v.toLocaleString('pt-BR')},30)};
+$('bb').onclick=e=>{e.preventDefault();$('pop').hidden=false};$('px').onclick=()=>$('pop').hidden=true;
+const IC={Sertanejo:'🤠',Piseiro:'🪗',Funk:'🔊',Arrocha:'💔','Forró':'🎻',Pagode:'🥁','Modão':'🐂',Flashback:'📼','Sertanejo Universitário':'🎓',Brega:'🍺','Eletrônica':'🎧','Rap e Trap':'🎤',Reggae:'🌴',Rock:'🎸',MPB:'🎶',Gospel:'🙏'};
+function fim(){const extra=Object.keys(IC).filter(k=>!vibes.includes(k));const lista=vibes.concat(extra).slice(0,Math.max(vibes.length,8));
+$('fds').innerHTML=lista.map(v=>'<div class="fd"><span>📁</span><b>'+IC[v]+' '+v+'</b>'+(vibes.includes(v)?'<i>tua escolha</i>':'')+'</div>').join('')+'<div class="fd"><span>📁</span><b>➕ e muito mais…</b></div>';
+go(4);document.querySelectorAll('.fd').forEach((f,i)=>setTimeout(()=>f.classList.add('in'),150+i*140));
+$('r1').textContent=onde;$('tags').innerHTML=vibes.map(v=>'<span class="tag">'+v+'</span>').join('')}
+$('b4').onclick=()=>go(5);$('b5').onclick=()=>{parar();go(6)};
+let au=null,atual=null;function parar(){if(au){au.pause();au=null}document.querySelectorAll('.tr').forEach(t=>{t.classList.remove('on');t.querySelector('button').textContent='▶';t.querySelector('.pg i').style.width='0'})}
+document.querySelectorAll('.tr').forEach(t=>t.querySelector('button').onclick=()=>{const era=atual===t&&au;parar();atual=null;if(era)return;
+au=new Audio(t.dataset.src);atual=t;t.classList.add('on');t.querySelector('button').textContent='❚❚';au.play().catch(()=>{});
+au.ontimeupdate=()=>{const d=Math.min(au.duration||30,30);t.querySelector('.pg i').style.width=Math.min(100,au.currentTime/d*100)+'%';if(au.currentTime>=30)parar()};au.onended=parar});
+const DEPO=["depo1.jpg","depo2.jpg","depo3.jpg","depo4.jpg","depo5.jpg","depo6.jpg","depo7.jpg","depo8.jpg","depo9.jpg","depo10.jpg","depo11.jpg","depo12.jpg","depo13.jpg","depo14.jpg"];
+$('prova').innerHTML=DEPO.map(f=>'<img src="../'+f+'" alt="Print de cliente" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\\.jpg$/,\'.webp\')}else{this.remove()}">').join('');
+</script></body></html>
