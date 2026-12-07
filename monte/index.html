@@ -95,12 +95,12 @@ summary{font-weight:700;cursor:pointer;font-size:16px}details p{color:var(--mut)
 <div class="pl">
 <h3>Básico</h3><div class="pr">R$ 37<small> pagamento único</small></div>
 <ul><li>✅ +100 mil músicas</li><li>✅ Organizado por estilo</li><li>✅ Pronto pra pen drive e celular</li><li class="no">+4 mil músicas de karaokê</li><li class="no">+3.000 clipes mídia digital</li><li class="no">Flashback + Sertanejo Universitário</li><li class="no">Atualização todo mês</li><li class="no">Suporte VIP no WhatsApp</li></ul>
-<a class="btn" style="background:#2a332f;color:#f3f5f4;text-align:center;text-decoration:none" href="#BASICO" id="bb">Quero o Básico</a>
+<a class="btn" style="background:#2a332f;color:#f3f5f4;text-align:center;text-decoration:none" href="https://lastlink.com/p/CF8685018/checkout-payment/" id="bb">Quero o Básico</a>
 </div>
 <div class="pl hl"><span class="badge">MAIS COMPLETO</span>
 <h3>Premium</h3><div class="pr" data-p="premium"></div>
 <ul><li>✅ +100 mil músicas</li><li>✅ Organizado por estilo</li><li>✅ Pronto pra pen drive e celular</li><li>🎤 <b>+4 mil músicas de karaokê</b></li><li>✅ +3.000 clipes mídia digital</li><li>✅ Flashback + Sertanejo Universitário</li><li>✅ Atualização todo mês</li><li>✅ Suporte VIP no WhatsApp</li></ul>
-<a class="btn pulse" style="text-align:center;text-decoration:none" href="#PREMIUM">Quero o Premium por + R$ 9</a>
+<a class="btn pulse" style="text-align:center;text-decoration:none" href="https://lastlink.com/p/C4DC4560F/checkout-payment/">Quero o Premium por + R$ 9</a>
 </div>
 <div class="g">🛡️ Garantia de 7 dias · Pix ou cartão · Acesso na hora</div>
 <div class="gar"><div class="sl">🛡️</div><div><b>Risco zero: 7 dias de garantia</b><p>Se não gostar, pede o reembolso em até 7 dias e devolvemos 100% do valor.</p></div></div>
@@ -120,13 +120,13 @@ summary{font-weight:700;cursor:pointer;font-size:16px}details p{color:var(--mut)
 <div style="font-size:19px;font-weight:700;margin:8px 0 14px">Leve o Premium completo</div>
 <div style="color:var(--mut)">De <s>R$ 46,00</s> por</div><div class="pr pop" data-p="oferta" style="color:var(--g)"></div>
 <div style="color:var(--mut);font-size:15px;margin-bottom:8px">Só R$ 3,99 a mais que o Básico</div>
-<a class="btn pulse" style="text-decoration:none" href="#PREMIUM_4099">SIM, QUERO O PREMIUM</a>
-<a id="pno" href="#BASICO" style="display:block;margin-top:12px;padding:15px;border:2px solid #3a4440;border-radius:16px;color:var(--fg);font-size:16px;font-weight:700;text-decoration:none">Não, quero só o Básico por R$ 37</a>
+<a class="btn pulse" style="text-decoration:none" href="https://lastlink.com/p/C26A17254/checkout-payment/">SIM, QUERO O PREMIUM</a>
+<a id="pno" href="https://lastlink.com/p/CF8685018/checkout-payment/" style="display:block;margin-top:12px;padding:15px;border:2px solid #3a4440;border-radius:16px;color:var(--fg);font-size:16px;font-weight:700;text-decoration:none">Não, quero só o Básico por R$ 37</a>
 </div></div>
 </div>
 <script>
 /* PREÇOS: troque "valor" pela parcela que o checkout mostrar (com juros). Enquanto for null, divide sem juros. */
-const PRECOS={premium:{vista:46,parc:12,valor:null},oferta:{vista:40.99,parc:12,valor:null}};
+const PRECOS={premium:{vista:46,parc:9,valor:6.18},oferta:{vista:40.99,parc:8,valor:6.09}}; /* parcelas reais da Lastlink (07/12) */
 const brl=n=>n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 document.querySelectorAll('[data-p]').forEach(el=>{const c=PRECOS[el.dataset.p];const v=c.valor||Math.ceil(c.vista/c.parc*100)/100;
 el.innerHTML='<span class="x">'+c.parc+'x de </span>R$ '+brl(v)+'<span class="vt">ou R$ '+brl(c.vista)+' à vista</span>'});
