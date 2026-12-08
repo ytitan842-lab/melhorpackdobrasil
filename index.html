@@ -125,7 +125,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2880889532296657');
 fbq('track', 'PageView');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="zuptos"]');if(a&&window.fbq){fbq('track','InitiateCheckout');}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="zuptos"],a[href*="lastlink"]');if(a&&window.fbq){var pl=a.href.indexOf('lastlink')>-1?'lastlink':'zuptos';fbq('track','InitiateCheckout',{content_category:pl});try{window.clarity&&clarity('event','ic_'+pl);}catch(_){}}},true);
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
