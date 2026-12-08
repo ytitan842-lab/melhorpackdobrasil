@@ -466,8 +466,10 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
     '434ec252fc10d308':'https://lastlink.com/p/CBF2F0B5E/checkout-payment/', /* Premium R$ 25 */
     'b128f28f0e316d8a':'https://lastlink.com/p/C1A06623D/checkout-payment/'  /* Premium R$ 17,90 */
   };
+  var FORCAR='B'; /* 'B' = 100% Lastlink, 'A' = 100% Zuptos, '' = meio a meio (com AB_ATIVO=true) */
   var g='A';
-  if(AB_ATIVO){ try{ g=localStorage.getItem('ab_ck'); if(g!=='A'&&g!=='B'){ g=Math.random()<.5?'A':'B'; localStorage.setItem('ab_ck',g); } }catch(e){ g='A'; } }
+  if(FORCAR){ g=FORCAR; }
+  else if(AB_ATIVO){ try{ g=localStorage.getItem('ab_ck'); if(g!=='A'&&g!=='B'){ g=Math.random()<.5?'A':'B'; localStorage.setItem('ab_ck',g); } }catch(e){ g='A'; } }
   if(g==='B'){
     document.querySelectorAll('a[href*="app.zuptos.com.br/checkout/"]').forEach(function(a){
       var id=a.getAttribute('href').split('/checkout/')[1].split(/[?#]/)[0];
