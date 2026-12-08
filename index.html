@@ -497,5 +497,20 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
   document.querySelectorAll('.track').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.closest('.play')) return; var bt=tr.querySelector('.play'); if(bt) bt.click();});});
 })();
 </script>
+<script>
+/* Rastreio próprio (grátis): guarda as UTMs do anúncio e repassa para o checkout (Zuptos/Lastlink) */
+(function(){
+  var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  var q=new URLSearchParams(location.search), d={};
+  try{ d=JSON.parse(localStorage.getItem('mp_utm')||'{}'); }catch(e){}
+  var tem=false; K.forEach(function(k){ if(q.get(k)){ tem=true; } });
+  if(tem){ d={}; K.forEach(function(k){ var v=q.get(k); if(v) d[k]=v; }); d.ts=Date.now(); try{ localStorage.setItem('mp_utm',JSON.stringify(d)); }catch(e){} }
+  if(d.ts && Date.now()-d.ts>7*864e5){ d={}; }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="zuptos"],a[href*="lastlink"]'); if(!a) return;
+    try{ var u=new URL(a.href); K.forEach(function(k){ if(d[k]&&!u.searchParams.get(k)) u.searchParams.set(k,d[k]); }); a.href=u.toString(); }catch(_){}
+  },true);
+})();
+</script>
 </body>
 </html>

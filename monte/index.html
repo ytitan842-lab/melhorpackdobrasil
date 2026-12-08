@@ -156,4 +156,19 @@ au=new Audio(t.dataset.src);atual=t;t.classList.add('on');t.querySelector('butto
 au.ontimeupdate=()=>{const d=Math.min(au.duration||30,30);t.querySelector('.pg i').style.width=Math.min(100,au.currentTime/d*100)+'%';if(au.currentTime>=30)parar()};au.onended=parar});
 const DEPO=["depo1.jpg","depo2.jpg","depo3.jpg","depo4.jpg","depo5.jpg","depo6.jpg","depo7.jpg","depo8.jpg","depo9.jpg","depo10.jpg","depo11.jpg","depo12.jpg","depo13.jpg","depo14.jpg"];
 $('prova').innerHTML=DEPO.map(f=>'<img src="../'+f+'" alt="Print de cliente" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\\.jpg$/,\'.webp\')}else{this.remove()}">').join('');
-</script></body></html>
+</script><script>
+/* Rastreio próprio (grátis): guarda as UTMs do anúncio e repassa para o checkout (Zuptos/Lastlink) */
+(function(){
+  var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  var q=new URLSearchParams(location.search), d={};
+  try{ d=JSON.parse(localStorage.getItem('mp_utm')||'{}'); }catch(e){}
+  var tem=false; K.forEach(function(k){ if(q.get(k)){ tem=true; } });
+  if(tem){ d={}; K.forEach(function(k){ var v=q.get(k); if(v) d[k]=v; }); d.ts=Date.now(); try{ localStorage.setItem('mp_utm',JSON.stringify(d)); }catch(e){} }
+  if(d.ts && Date.now()-d.ts>7*864e5){ d={}; }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="zuptos"],a[href*="lastlink"]'); if(!a) return;
+    try{ var u=new URL(a.href); K.forEach(function(k){ if(d[k]&&!u.searchParams.get(k)) u.searchParams.set(k,d[k]); }); a.href=u.toString(); }catch(_){}
+  },true);
+})();
+</script>
+</body></html>
