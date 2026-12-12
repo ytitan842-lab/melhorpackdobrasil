@@ -90,7 +90,8 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
 <div class="pbar"><div class="pers" id="pers" role="group" aria-label="Período">
  <button data-p="hoje">Hoje</button><button data-p="ontem">Ontem</button><button data-p="7d">7 dias</button><button data-p="14d">14 dias</button><button data-p="30d">30 dias</button><button data-p="mes">Mês</button><button data-p="custom">Personalizado</button></div>
  <div class="custom" id="customBox" hidden><input type="date" id="dIni" aria-label="De"><span>–</span><input type="date" id="dFim" aria-label="Até"></div>
- <span class="prange" id="prange"></span></div>
+ <span class="prange" id="prange"></span>
+ <div class="pers" id="plats" role="group" aria-label="Plataforma de venda" hidden></div></div>
 <div class="fresh" id="fresh">Carregando os dados do Meta e das vendas…</div>
 <div class="errs"><p id="errMeta" hidden></p><p id="errVendas" hidden></p></div>
 
@@ -192,12 +193,12 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
 .fgrp,.fcol,.fbot{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
 .fgrp div{font-size:12px;font-weight:700;padding:0 0 8px;display:flex;align-items:center;gap:8px}
 .fgrp div::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35;margin-right:12px}
-.fgrp .g1{grid-column:1/4;color:#38bdf8}.fgrp .g2{grid-column:4/7;color:var(--mut)}.fgrp .g3{grid-column:7/10;color:#4ade80}
+.fgrp .g1{grid-column:1/4;color:#38bdf8}.fgrp .g2{grid-column:4/7;color:var(--mut)}.fgrp .g3{grid-column:7/10;color:#c084fc}
 .fcol div,.fbot div{padding:4px 10px 4px 0;border-left:1px dashed transparent}
 .fcol div:nth-child(4),.fcol div:nth-child(7),.fbot div:nth-child(4),.fbot div:nth-child(7){border-left-color:#ffffff22;padding-left:10px}
 .fcol small{display:block;color:var(--mut);font-size:12px}.fcol .num{font-size:20px}
 .fbot b{display:block;font-size:13px}.fbot small{color:var(--mut);font-size:11px}
-.fbot .am{color:var(--warn)}.fbot .vd{color:var(--ok)}
+.fbot .am{color:var(--warn)}.fbot .vd{color:#c4b5fd}
 #fita{width:100%;height:130px;display:block;margin:6px 0}
 </style>
   <div class="card" id="cardFita" data-oc="fita"><div class="hd"><h2>Do anúncio ao ticket médio</h2><button class="ocb" data-ocb="fita">Ocultar</button></div>
@@ -273,7 +274,8 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
    <div class="card"><div class="hd"><h2>Melhores anúncios</h2><a class="link" href="#campanhas">Ver todos →</a></div><div class="scroll"><table class="tb" id="topAds"></table></div></div>
    <div class="card"><div class="hd"><h2>Últimas vendas</h2><a class="link" href="#vendas">Ver todas →</a></div><ul class="feed" id="feed"></ul></div>
    <div class="card"><div class="hd"><h2>De onde vêm as vendas</h2></div><div class="hbars" id="origem"></div>
-     <div class="hd" style="margin:18px 0 12px"><h2>Forma de pagamento</h2></div><div class="hbars" id="pagto"></div></div>
+     <div class="hd" style="margin:18px 0 12px"><h2>Forma de pagamento</h2></div><div class="hbars" id="pagto"></div>
+     <div class="hd" style="margin:18px 0 12px"><h2>Por plataforma</h2></div><div class="hbars" id="porPlat"></div></div>
   </div>
  </div>
 </section>
@@ -528,7 +530,11 @@ function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:
 function custos(fat,n){return fat*(cfg.taxa+cfg.imp+cfg.custo)/100+n*cfg.fixa}
 function resumo(lista){const ap=lista.filter(s=>s.status==='aprovada'),re=lista.filter(s=>s.status==='reembolso'),cb=lista.filter(s=>s.status==='chargeback'),pe=lista.filter(s=>s.status==='pendente'),rc=lista.filter(s=>s.status==='recusada');
  const soma=a=>a.reduce((t,s)=>t+s.valor,0);const fat=soma(ap);return{ap,re,cb,pe,rc,fat,rv:soma(re)+soma(cb),pend:soma(pe),taxas:custos(fat,ap.length)}}
-function doPeriodo(f=faixa()){return vendas.filter(s=>s.dia>=f[0]&&s.dia<=f[1])}
+let platF=ls.get('ps_plat','');
+const vendasF=()=>platF?vendas.filter(s=>s.plat===platF):vendas;
+function doPeriodo(f=faixa()){return vendasF().filter(s=>s.dia>=f[0]&&s.dia<=f[1])}
+function rPlats(){const ps=[...new Set(vendas.map(s=>s.plat).filter(Boolean))].sort();const el=$('plats');el.hidden=ps.length<1;if(platF&&!ps.includes(platF)&&vendas.length)platF='';
+ el.innerHTML=[['','Todas as plataformas'],...ps.map(p=>[p,p])].map(([v,l])=>`<button data-pl="${esc(v)}" aria-pressed="${platF===v}">${esc(l)}</button>`).join('')}
 function diag(x){if(!x.vendas&&!x.fat){if(x.spend<cfg.cpa)return['Pouco dado','p-mut'];return['Sem venda: pausar','p-bad']}
  if(x.lucro<0)return['Vendendo no prejuízo','p-bad'];if(x.ic&&cfg.ic&&x.spend/x.ic>cfg.ic&&x.roas<cfg.roas)return['Checkout caro','p-warn'];if(x.roas<cfg.roas)return['No limite','p-warn'];return['Dando lucro','p-ok']}
 
@@ -557,7 +563,7 @@ function cel(k,x){switch(k){
  case'freq':return x.freq?dec(x.freq):'—';default:return int(x[k]||0)}}
 
 /* ---------- desenho ---------- */
-function render(){const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
+function render(){rPlats();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
 
 function totais(){const r=resumo(doPeriodo());const g=ads.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','ic','reach','quiz'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,ic:0,reach:0,quiz:0});
@@ -590,7 +596,7 @@ function rPainel(){const T=totais(),A=resumo(doPeriodo(anterior()));const nA=A.a
  $('topAds').innerHTML=`<thead><tr><th>Anúncio</th><th>Diagnóstico</th><th>Gasto</th><th>Vendas</th><th>Lucro</th></tr></thead><tbody>${top.length?top.map(x=>`<tr><td class="nm">${esc(x.name)}<small>${esc(x.sub)}</small></td><td><span class="pill ${x.dg[1]}">${esc(x.dg[0])}</span></td><td>${esc(brl(x.spend))}</td><td>${int(x.vendas)}</td><td class="${x.lucro<0?'neg':'pos'}">${esc(brl(x.lucro))}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${metaAt?'Nenhum anúncio gastou neste período.':'Carregando…'}</td></tr>`}</tbody>`;
  const ult=doPeriodo().slice().sort((a,b)=>b.ts-a.ts).slice(0,6);
  $('feed').innerHTML=ult.length?ult.map(itemVenda).join(''):`<li><span></span><span class="empty">${vendasAt?'Nenhuma venda neste período ainda.':'Carregando as vendas…'}</span><span></span></li>`;
- barrasH('origem',agrupa(T.ap,s=>s.src||'(sem utm_source)'));barrasH('pagto',agrupa(T.ap,s=>s.pag))}
+ barrasH('origem',agrupa(T.ap,s=>s.src||'(sem utm_source)'));barrasH('pagto',agrupa(T.ap,s=>s.pag));barrasH('porPlat',agrupa(T.ap,s=>s.plat||'—'))}
 function linhasNivel(n){const o=nivel;nivel=n;const r=linhas();nivel=o;return r}
 function agrupa(l,f){const m=new Map();for(const s of l){const k=f(s);m.set(k,(m.get(k)||0)+s.valor)}return[...m].sort((a,b)=>b[1]-a[1])}
 function barrasH(id,arr){const mx=Math.max(1,...arr.map(a=>a[1]));$(id).innerHTML=arr.length?arr.slice(0,6).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="num">${esc(brl(v))}</span><div class="t"><i style="width:${v/mx*100}%"></i></div></div>`).join(''):'<div class="empty">Sem vendas aprovadas no período.</div>'}
@@ -668,7 +674,7 @@ function rFita(T){const tent=doPeriodo().filter(s=>s.tipo==='principal'&&['aprov
  const C=[['Impressões',T.impr],['Cliques',T.clicks],['Visitas',T.lpv],['Checkouts',T.ic],['Tentativas',tent.length],['Compras',fr.length],['Order bump',bp.length],['Upsell',up.length]];
  const tk=fr.length?T.fat/fr.length:0;
  const fmtN=v=>v>=1e6?dec(v/1e6,2).replace(/,?0+$/,'')+' mi':int(v);
- $('fcol').innerHTML=C.map(([l,v])=>`<div><small>${l}</small><span class="num">${esc(fmtN(v))}</span></div>`).join('')+`<div><small>Ticket médio</small><span class="num" style="color:var(--ok)">${tk?esc(brl(tk)):'—'}</span></div>`;
+ $('fcol').innerHTML=C.map(([l,v])=>`<div><small>${l}</small><span class="num">${esc(fmtN(v))}</span></div>`).join('')+`<div><small>Ticket médio</small><span class="num" style="color:#c4b5fd">${tk?esc(brl(tk)):'—'}</span></div>`;
  const B=[[T.impr?brl(T.spend/T.impr*1000):'—','por mil impressões'],[T.clicks?brl(T.spend/T.clicks):'—','por clique'],[T.lpv?brl(T.spend/T.lpv):'—','por visita'],[T.ic?brl(T.spend/T.ic):'—','por checkout'],[int(pend),'pendentes','am'],[fr.length?brl(T.spend/fr.length):'—','por compra'],['+'+brl(vB),'em vendas','vd'],['+'+brl(vU),'em vendas','vd'],[fr.length?brl(vF/fr.length):'—','só o produto']];
  $('fbot').innerHTML=B.map(([v,l,c])=>`<div><b class="${c||''}">${esc(v)}</b><small class="${c||''}">${l}</small></div>`).join('');
  $('fitaNote').textContent='Impressões, cliques, visitas e checkouts vêm do Meta. Tentativas são vendas que geraram pagamento (aprovadas, pendentes e recusadas); compras, order bump e upsell vêm das plataformas de venda.';
@@ -682,10 +688,10 @@ function desenhaFita(){const svg=$('fita');if(!svg||!svg.clientWidth||!fitaDados
   if(i)top+=` C${x0},${mid-hs[i-1]/2} ${x0},${mid-h/2} ${x0+tw},${mid-h/2}`;top+=` L${x1-(i<8?tw:0)},${mid-h/2}`;}
  let bp=`L${W},${mid+hs[8]/2}`;for(let i=8;i>=0;i--){const x0=i*cw,h=hs[i];bp+=` L${x0+(i?tw:0)},${mid+h/2}`;if(i)bp+=` C${x0},${mid+h/2} ${x0},${mid+hs[i-1]/2} ${x0-tw},${mid+hs[i-1]/2}`}
  const pills=fitaDados.map((v,i)=>{if(!i)return'';const p=fitaDados[i-1]?v/(i>=6?fitaDados[5]:fitaDados[i-1])*100:0;const x=i*cw+cw*.25;const t=fitaDados[i-1]||i>=6?dec(p,1)+'%':'—';
-  return`<rect x="${x-28}" y="${mid-11}" width="56" height="22" rx="11" fill="#0b1510" stroke="#4ade8066"/><text x="${x}" y="${mid+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#e8fff1">${esc(t)}</text>`}).join('');
+  return`<rect x="${x-28}" y="${mid-11}" width="56" height="22" rx="11" fill="#120b1f" stroke="#c084fc77"/><text x="${x}" y="${mid+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#f3e8ff">${esc(t)}</text>`}).join('');
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- svg.innerHTML=`<defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#15803d" stop-opacity=".55"/><stop offset=".6" stop-color="#22c55e" stop-opacity=".7"/><stop offset=".7" stop-color="#2dd4bf"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>
- <path d="${top} ${bp} Z" fill="url(#fg)" style="filter:drop-shadow(0 0 10px #22c55e66)"/>${[3,6].map(i=>`<line x1="${i*cw}" x2="${i*cw}" y1="0" y2="${H}" stroke="#ffffff22" stroke-dasharray="3 4"/>`).join('')}${pills}`}
+ svg.innerHTML=`<defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#4c1d95" stop-opacity=".6"/><stop offset=".6" stop-color="#7c3aed" stop-opacity=".8"/><stop offset=".7" stop-color="#a855f7"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+ <path d="${top} ${bp} Z" fill="url(#fg)" style="filter:drop-shadow(0 0 10px #a855f788)"/>${[3,6].map(i=>`<line x1="${i*cw}" x2="${i*cw}" y1="0" y2="${H}" stroke="#ffffff22" stroke-dasharray="3 4"/>`).join('')}${pills}`}
 function ocultos(){return ls.get('ps_oculta',{})}
 function aplicaOculto(){const o=ocultos();document.querySelectorAll('[data-oc]').forEach(c=>{const k=c.dataset.oc,f=!!o[k];c.classList.toggle('fechado',f);const b=c.querySelector('[data-ocb]');if(b){b.textContent=f?'Mostrar':'Ocultar';b.setAttribute('aria-expanded',!f)}})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ocb]');if(!b)return;const o=ocultos();o[b.dataset.ocb]=!o[b.dataset.ocb];ls.set('ps_oculta',o);aplicaOculto();requestAnimationFrame(()=>{desenhaFita();desenhaGraf()})});
@@ -729,7 +735,7 @@ function rFunil(){const T=totais();const et=[['Impressões',T.impr],['Cliques no
  const vid=linhasNivel('ad').filter(x=>x.impr>200&&x.plays).sort((a,b)=>b.hook-a.hook).slice(0,6);
  $('hooks').innerHTML=vid.length?vid.map(x=>`<div class="hb"><span>${esc(x.name)}</span><span class="num">Hook ${pct(x.hook)} · Ret. ${pct(x.impr?x.p75/x.impr*100:0)}</span><div class="t"><i style="width:${Math.min(100,x.hook)}%"></i></div></div>`).join(''):'<div class="empty">Sem anúncios de vídeo com mais de 200 impressões no período.</div>'}
 
-function rMeta(){const h=diaRB(new Date());const m=vendas.filter(s=>s.status==='aprovada'&&s.dia>=h.slice(0,8)+'01').reduce((t,s)=>t+s.valor,0);const p=cfg.meta?Math.min(100,m/cfg.meta*100):0;
+function rMeta(){const h=diaRB(new Date());const m=vendasF().filter(s=>s.status==='aprovada'&&s.dia>=h.slice(0,8)+'01').reduce((t,s)=>t+s.valor,0);const p=cfg.meta?Math.min(100,m/cfg.meta*100):0;
  $('sGoal').textContent=cfg.meta?`${brlK(m)} / ${brlK(cfg.meta)}`:'Sem meta';$('sGoalBar').style.width=p+'%';
  $('mGoal').textContent=cfg.meta?`${brl(m)}`:'—';$('mGoalSub').textContent=cfg.meta?`de ${brl(cfg.meta)} · faltam ${brl(Math.max(0,cfg.meta-m))}`:'Defina a meta em Ajustes.';
  $('mPct').textContent=Math.round(p)+'%';$('mRing').setAttribute('stroke-dashoffset',String(289*(1-p/100)))}
@@ -800,6 +806,7 @@ function setPer(p){periodo=p;ls.set('ps_per',p);document.querySelectorAll('#pers
 document.querySelectorAll('#pers button').forEach(b=>b.onclick=()=>setPer(b.dataset.p));
 const cust=()=>{if($('dIni').value&&$('dFim').value){ls.set('ps_custom',[$('dIni').value,$('dFim').value]);setPer('custom')}};$('dIni').onchange=cust;$('dFim').onchange=cust;
 $('fcamp').onchange=e=>{fCamp=e.target.value;rFunilN()};
+$('plats').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;platF=b.dataset.pl;ls.set('ps_plat',platF);vPag=1;render()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{nivel=b.dataset.l;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTabela()});
 $('q').oninput=e=>{busca=e.target.value.trim().toLowerCase();rTabela()};
 $('onlyOn').onclick=()=>{soAtivos=!soAtivos;$('onlyOn').setAttribute('aria-checked',soAtivos);rTabela()};
