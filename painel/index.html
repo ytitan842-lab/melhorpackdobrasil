@@ -86,12 +86,16 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
 .custom{display:flex;gap:6px;align-items:center}.custom[hidden]{display:none}
 .custom input{min-height:40px;border-radius:12px;border:1px solid var(--line);background:#0e0d12;padding:0 10px;font-size:16px;color-scheme:dark}
 .prange{color:var(--mut);font-size:13px}
+.cgl{display:grid;gap:8px}.cgl label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}.cgl label span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cgl small{color:var(--mut)}.cgl select{flex:none}
+#prodNota a{color:#c4b5fd}
 </style>
 <div class="pbar"><div class="pers" id="pers" role="group" aria-label="Período">
  <button data-p="hoje">Hoje</button><button data-p="ontem">Ontem</button><button data-p="7d">7 dias</button><button data-p="14d">14 dias</button><button data-p="30d">30 dias</button><button data-p="mes">Mês</button><button data-p="custom">Personalizado</button></div>
  <div class="custom" id="customBox" hidden><input type="date" id="dIni" aria-label="De"><span>–</span><input type="date" id="dFim" aria-label="Até"></div>
  <span class="prange" id="prange"></span>
- <div class="pers" id="plats" role="group" aria-label="Plataforma de venda" hidden></div></div>
+ <div class="pers" id="plats" role="group" aria-label="Plataforma de venda" hidden></div>
+ <div class="pers" id="prodsF" role="group" aria-label="Produto" hidden></div></div>
+<p class="prange" id="prodNota" hidden style="margin:-4px 0 10px"></p>
 <div class="fresh" id="fresh">Carregando os dados do Meta e das vendas…</div>
 <div class="errs"><p id="errMeta" hidden></p><p id="errVendas" hidden></p></div>
 
@@ -390,6 +394,8 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 </style>
 <section class="view" id="v-ajustes" hidden>
  <div class="grid">
+  <div class="card" id="cgCard"><div class="hd"><div><h2>Campanhas por produto</h2><div class="sub">Diz de qual produto é cada campanha, para o gasto entrar no produto certo.</div></div></div><div id="cgLista" class="cgl"></div>
+   <p class="note">O painel já adivinha pelo nome da campanha e pelas vendas que ela trouxe. Se errar, troque aqui. Fica salvo neste aparelho.</p></div>
   <div class="card" id="pushCard"><div class="hd"><div><h2>Notificações de venda</h2><div class="sub" id="pushSt">Carregando…</div></div><button class="chip" id="pushBt" style="background:var(--p);border-color:var(--p);color:#fff">Ativar neste aparelho</button></div>
    <p class="note" id="iosHint" hidden>No iPhone: abra no Safari, toque em Compartilhar → Adicionar à Tela de Início, abra pelo ícone novo e toque em Ativar.</p>
    <p class="note">Funciona com o painel na tela inicial, igual à Zuptos: a venda aprovada chega no celular no mesmo segundo do webhook.</p></div>
@@ -530,8 +536,23 @@ function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:
 function custos(fat,n){return fat*(cfg.taxa+cfg.imp+cfg.custo)/100+n*cfg.fixa}
 function resumo(lista){const ap=lista.filter(s=>s.status==='aprovada'),re=lista.filter(s=>s.status==='reembolso'),cb=lista.filter(s=>s.status==='chargeback'),pe=lista.filter(s=>s.status==='pendente'),rc=lista.filter(s=>s.status==='recusada');
  const soma=a=>a.reduce((t,s)=>t+s.valor,0);const fat=soma(ap);return{ap,re,cb,pe,rc,fat,rv:soma(re)+soma(cb),pend:soma(pe),taxas:custos(fat,ap.length)}}
-let platF=ls.get('ps_plat','');
-const vendasF=()=>platF?vendas.filter(s=>s.plat===platF):vendas;
+let platF=ls.get('ps_plat',''),prodF=ls.get('ps_prod',''),cgMan=ls.get('ps_cgrp',{}),adsAll=[],prevAll=[],gdiaAll=[];
+function grupoProd(n){n=String(n||'');if(/pack|m[uú]sic|karaok|mod[aã]o|vinheta/i.test(n))return'Música';if(/natal|lembranc|topper|copinho|cart[õo]es|\bkit\b/i.test(n))return'Natal';return n?'Outros':''}
+function grupoCampAuto(){const m={},cont={};const bak=ads;ads=adsAll;
+ for(const s of vendas){if(s.status!=='aprovada')continue;const c=campDa(s);if(!c||!c.cid)continue;const g=grupoProd(s.prod);(cont[c.cid]=cont[c.cid]||{})[g]=(cont[c.cid][g]||0)+1}
+ ads=bak;for(const a of adsAll){if(m[a.cid]!==undefined)continue;const c=cont[a.cid];if(c){m[a.cid]=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0];continue}
+  m[a.cid]=/pack|m[uú]sic|karaok/i.test(a.camp)?'Música':/natal|lembranc|topper/i.test(a.camp)?'Natal':''}
+ return m}
+let cgAuto={};const grupoCamp=cid=>cgMan[cid]!==undefined?cgMan[cid]:(cgAuto[cid]||'');
+function aplicarProd(){cgAuto=grupoCampAuto();const f=a=>!prodF||grupoCamp(a.cid)===prodF;ads=adsAll.filter(f);prevAds=prevAll.filter(f);gdia=prodF?[]:gdiaAll}
+function gruposAll(){return[...new Set([...vendas.map(s=>grupoProd(s.prod)),...Object.values(cgMan),...Object.values(cgAuto)].filter(Boolean))].sort()}
+function rProds(){const gs=gruposAll();const el=$('prodsF');el.hidden=gs.length<1;if(prodF&&!gs.includes(prodF)&&vendas.length){prodF='';ls.set('ps_prod','')}
+ el.innerHTML=[['','Todos os produtos'],...gs.map(g=>[g,g])].map(([v,l])=>`<button data-pr="${esc(v)}" aria-pressed="${prodF===v}">${esc(l)}</button>`).join('');
+ const sem=adsAll.filter(a=>!grupoCamp(a.cid));const gs2=sem.reduce((t,a)=>t+a.spend,0);const n=$('prodNota');
+ n.hidden=!(prodF&&gs2>0);if(!n.hidden)n.innerHTML=`Só o gasto das campanhas de ${esc(prodF)}. ${new Set(sem.map(a=>a.cid)).size} campanha(s) sem produto gastaram ${esc(brl(gs2))} e ficaram de fora — <a href="#ajustes">ligar em Ajustes</a>.`;
+ const camps=[...new Map(adsAll.filter(a=>a.cid).map(a=>[a.cid,a.camp]))];const sp={};adsAll.forEach(a=>sp[a.cid]=(sp[a.cid]||0)+a.spend);const opts=[...new Set([...gs,'Música','Natal','Outros'])];
+ const L=$('cgLista');if(L&&!L.contains(document.activeElement))L.innerHTML=camps.length?camps.sort((a,b)=>(sp[b[0]]||0)-(sp[a[0]]||0)).map(([id,nm])=>{const g=grupoCamp(id);return`<label><span>${esc(nm)}<br><small>${esc(brl(sp[id]||0))} no período${cgMan[id]===undefined&&g?' · adivinhado':''}</small></span><select class="fsel" data-cg="${esc(id)}"><option value="">Sem produto</option>${opts.map(o=>`<option ${o===g?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`}).join(''):'<p class="note">Sem campanhas com gasto no período escolhido.</p>'}
+const vendasF=()=>vendas.filter(s=>(!platF||s.plat===platF)&&(!prodF||grupoProd(s.prod)===prodF));
 function doPeriodo(f=faixa()){return vendasF().filter(s=>s.dia>=f[0]&&s.dia<=f[1])}
 function rPlats(){const ps=[...new Set(vendas.map(s=>s.plat).filter(Boolean))].sort();const el=$('plats');el.hidden=ps.length<1;if(platF&&!ps.includes(platF)&&vendas.length)platF='';
  el.innerHTML=[['','Todas as plataformas'],...ps.map(p=>[p,p])].map(([v,l])=>`<button data-pl="${esc(v)}" aria-pressed="${platF===v}">${esc(l)}</button>`).join('')}
@@ -563,7 +584,7 @@ function cel(k,x){switch(k){
  case'freq':return x.freq?dec(x.freq):'—';default:return int(x[k]||0)}}
 
 /* ---------- desenho ---------- */
-function render(){rPlats();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
+function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
 
 function totais(){const r=resumo(doPeriodo());const g=ads.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','ic','reach','quiz'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,ic:0,reach:0,quiz:0});
@@ -761,11 +782,11 @@ async function mudarNoMeta(id,on,tipo){if(MODO==='mcp'){const base={ad_account_i
 const msgErr=e=>{const c=e&&(e.code||(e.error&&e.error.code));return{needs_reauth:'o login do conector venceu, reconecte em claude.ai → Configurações → Conectores',server_not_connected:'o conector não está ligado na sua conta',approval_required:'falta a sua permissão (toque em Atualizar)'}[c]||(e&&e.message)||'erro desconhecido'};
 function erro(onde,msg){const el=$(onde);if(!msg){el.hidden=true;return}el.hidden=false;el.textContent=msg}
 async function carregarMeta(forcar){if(carregandoM||!mcp)return;carregandoM=true;const p=periodo,f=faixa(),pa=anterior(),k=pa.join();
- try{ads=await metaAds(f[0],f[1]);if(p!==periodo){carregandoM=false;return}metaAt=Date.now();erro('errMeta')}
+ try{adsAll=await metaAds(f[0],f[1]);if(p!==periodo){carregandoM=false;return}metaAt=Date.now();erro('errMeta')}
  catch(e){if(e.message==='senha'){carregandoM=false;sair();return}erro('errMeta','Meta: '+msgErr(e)+'. Tento de novo em 1 minuto.')}
  render();
- const extras=[];if(forcar||k!==prevKey||Date.now()-prevAt>300000)extras.push(metaAds(pa[0],pa[1]).then(r=>{prevAds=r;prevKey=k;prevAt=Date.now()}).catch(()=>{}));
- if(f[0]!==f[1])extras.push(metaDia(f[0],f[1]).then(r=>{gdia=r}).catch(()=>{}));else gdia=[];
+ const extras=[];if(forcar||k!==prevKey||Date.now()-prevAt>300000)extras.push(metaAds(pa[0],pa[1]).then(r=>{prevAll=r;prevKey=k;prevAt=Date.now()}).catch(()=>{}));
+ if(f[0]!==f[1])extras.push(metaDia(f[0],f[1]).then(r=>{gdiaAll=r}).catch(()=>{}));else gdiaAll=[];
  await Promise.all(extras);carregandoM=false;render()}
 async function carregarVendas(){if(!mcp)return;try{const j=await vendasRows();vendas=lerVendas(j);vendasAt=Date.now();erro('errVendas');avisarNovas()}
  catch(e){if(e.message==='senha'){sair();return}erro('errVendas','Vendas: '+msgErr(e)+'. Tento de novo em instantes.')}render()}
@@ -802,10 +823,12 @@ function setEye(){oculto=!oculto;ls.set('ps_oculto',oculto);$('eye').setAttribut
 $('som').onclick=setSom;$('eye').onclick=setEye;$('ref').onclick=atualizar;$('eye').setAttribute('aria-pressed',oculto);
 function setPer(p){periodo=p;ls.set('ps_per',p);document.querySelectorAll('#pers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));$('customBox').hidden=p!=='custom';
  const f=faixa();$('dIni').value=f[0];$('dFim').value=f[1];$('prange').textContent=f[0]===f[1]?f[0].split('-').reverse().join('/'):f.map(d=>d.split('-').reverse().join('/')).join(' – ');
- ads=[];prevAds=[];gdia=[];metaAt=0;render();if(mcp)vigiarMeta()}
+ adsAll=[];prevAll=[];gdiaAll=[];metaAt=0;render();if(mcp)vigiarMeta()}
 document.querySelectorAll('#pers button').forEach(b=>b.onclick=()=>setPer(b.dataset.p));
 const cust=()=>{if($('dIni').value&&$('dFim').value){ls.set('ps_custom',[$('dIni').value,$('dFim').value]);setPer('custom')}};$('dIni').onchange=cust;$('dFim').onchange=cust;
 $('fcamp').onchange=e=>{fCamp=e.target.value;rFunilN()};
+$('prodsF').onclick=e=>{const b=e.target.closest('[data-pr]');if(!b)return;prodF=b.dataset.pr;ls.set('ps_prod',prodF);vPag=1;render()};
+$('cgLista').onchange=e=>{const t=e.target.closest('[data-cg]');if(!t)return;cgMan[t.dataset.cg]=t.value;ls.set('ps_cgrp',cgMan);t.blur();render()};
 $('plats').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;platF=b.dataset.pl;ls.set('ps_plat',platF);vPag=1;render()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{nivel=b.dataset.l;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTabela()});
 $('q').oninput=e=>{busca=e.target.value.trim().toLowerCase();rTabela()};
