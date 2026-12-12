@@ -837,7 +837,7 @@ aplicaOculto();
 setPer(['hoje','ontem','7d','14d','30d','mes','custom'].includes(periodo)?periodo:'hoje');rota();
 
 /* ---------- login e notificações ---------- */
-let OSapp='';
+let OSapp='',OSpronto=false,OSerro='';
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function sair(){senha='';ls.set('ps_senha','');mcp=null;clearInterval(tMeta);clearInterval(tVendas);$('login').hidden=false;frescor()}
 async function entrar(s){senha=s;$('lerr').textContent='Entrando…';
@@ -845,13 +845,22 @@ async function entrar(s){senha=s;$('lerr').textContent='Entrando…';
  catch(e){senha='';$('login').hidden=false;$('lerr').textContent=e.message==='senha'?'Senha errada.':'Não consegui falar com o servidor do painel ('+e.message+').'}}
 $('lform').onsubmit=e=>{e.preventDefault();entrar($('lpass').value)};
 function iniciarPush(app){OSapp=app||'';if(!OSapp){$('pushSt').textContent='As notificações ainda não foram ligadas no servidor.';return}
- window.OneSignalDeferred=window.OneSignalDeferred||[];const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
- OneSignalDeferred.push(async OS=>{try{await OS.init({appId:OSapp,serviceWorkerPath:'painel/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/painel/'}});OS.User.PushSubscription.addEventListener('change',estadoPush);estadoPush()}catch(e){$('pushSt').textContent='Notificações: '+(e.message||e)}})}
+ $('pushSt').textContent='Carregando notificações…';window.OneSignalDeferred=window.OneSignalDeferred||[];const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;sc.onerror=()=>{OSerro='Não consegui carregar o OneSignal (internet ou bloqueador).';$('pushSt').textContent=OSerro};document.head.appendChild(sc);
+ setTimeout(()=>{if(!OSpronto&&!OSerro){OSerro='O OneSignal não respondeu. Feche o app e abra de novo.';$('pushSt').textContent=OSerro}},15000);
+ OneSignalDeferred.push(async OS=>{try{await OS.init({appId:OSapp,serviceWorkerPath:'painel/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/painel/'}});OSpronto=true;OSerro='';OS.User.PushSubscription.addEventListener('change',estadoPush);estadoPush()}catch(e){OSerro='Notificações: '+(e.message||e);$('pushSt').textContent=OSerro}})}
 function estadoPush(){if(!window.OneSignalDeferred)return;OneSignalDeferred.push(OS=>{const on=!!(OS.Notifications.permission&&OS.User.PushSubscription.optedIn);
  $('pushSt').textContent=on?'Ligadas neste aparelho. Toda venda aprovada chega aqui na hora, mesmo com o painel fechado.':'Desligadas neste aparelho.';$('pushBt').hidden=on})}
 function ativarPush(){if(ios&&!instalado){aviso('Primeiro instale o painel','No Safari: Compartilhar → Adicionar à Tela de Início. Abra pelo ícone e toque em Ativar.');return}
- if(!OSapp){aviso('Ainda não dá','As notificações ainda não foram ligadas no servidor.');return}
- OneSignalDeferred.push(async OS=>{try{await OS.Notifications.requestPermission();await OS.User.PushSubscription.optIn();estadoPush()}catch(e){aviso('Não deu certo',(e&&e.message)||'O aparelho recusou.')}})}
+ if(!OSapp){aviso('Ainda não dá','As notificações ainda não foram ligadas no servidor. Feche o app e abra de novo.');return}
+ if(!('Notification' in window)){aviso('Sem suporte','Este navegador não aceita notificações. Use o Chrome no Android ou o ícone da tela inicial no iPhone.');return}
+ if(OSerro){aviso('Não deu certo',OSerro);return}
+ $('pushSt').textContent='Pedindo permissão…';
+ Promise.resolve(Notification.requestPermission()).then(p=>{
+  if(p!=='granted'){$('pushSt').textContent='Notificações bloqueadas neste aparelho.';aviso('Permissão bloqueada','Libere nas configurações do celular: Apps → (Chrome ou Painel Salute) → Notificações → Permitir. Depois toque em Ativar de novo.');return}
+  $('pushSt').textContent='Ligando neste aparelho…';let fim=false;
+  setTimeout(()=>{if(!fim){$('pushSt').textContent='O OneSignal não respondeu. Feche o app, abra de novo e toque em Ativar.';aviso('Demorou demais','Feche o app, abra de novo e toque em Ativar.')}},15000);
+  OneSignalDeferred.push(async OS=>{try{await OS.User.PushSubscription.optIn();fim=true;estadoPush();aviso('Pronto!','Notificações ligadas. Toda venda aprovada chega aqui.')}catch(e){fim=true;$('pushSt').textContent='Notificações: '+((e&&e.message)||e);aviso('Não deu certo',(e&&e.message)||'O aparelho recusou.')}})
+ }).catch(e=>aviso('Não deu certo',(e&&e.message)||String(e)))}
 $('pushBt').onclick=ativarPush;
 $('iosHint').hidden=!(ios&&!instalado);
 (async()=>{let h=null;try{h=window.claude?await window.claude.use('mcp'):null}catch{h=null}
