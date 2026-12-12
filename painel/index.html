@@ -518,7 +518,7 @@ function comprador(r){if(r[13]!==undefined||r[14]!==undefined)return{nome:String
 function lerVendas(p){const v=(p&&(p.values||(p.content&&p.content.values)))||[];
  return v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
   const tipo=/upsell/i.test(prod+' '+ev)?'upsell':/bump/i.test(prod+' '+ev)?'bump':'principal';
-  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,...comprador(r)}}).filter(s=>s.dia)}
+  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,...comprador(r)}}).filter(s=>s.dia&&!/^\[TESTE\]/i.test(s.prod))}
 
 function anuncioDa(s){const c=String(s.cont||'').trim();if(c){const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));if(idc){const a=ads.find(a=>a.id===idc);if(a)return a}const nm=ps[0].toLowerCase();const a=ads.find(a=>a.name.toLowerCase()===nm);if(a)return a}return null}
 function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:ad.id};const c=String(s.camp||'');const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));
