@@ -126,7 +126,8 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
 .hm{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#ffffffb3}.hm b{color:#fff}
 .hf{font-size:12px;color:#ffffff80;margin-top:8px}
 .hc{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px}
-#heroLine{width:100%;height:150px;display:block;overflow:visible}
+#heroLine{width:100%;height:150px;display:block;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.htip{position:absolute;top:0;transform:translateX(-50%);background:#0d0a16ee;border:1px solid #a855f788;border-radius:12px;padding:6px 10px;font-size:12px;color:#fff;white-space:nowrap;pointer-events:none;box-shadow:0 0 18px #a855f755;z-index:3}.htip b{font-size:14px}.htip small{display:block;color:#c9bfe6;font-size:11px;text-align:left}
 .hc small{text-align:right;font-size:12px;color:#ffffff99}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.hc{min-height:110px}#heroLine{height:110px}}
 /* celular: anel de meta */
@@ -183,7 +184,7 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
    <div class="hx"><div class="hl"><span class="hic" id="heroIc"></span><span id="heroLab">Lucro no período</span></div>
     <div class="big" id="heroBig">—</div><div class="hm" id="heroMeta"></div>
     <div class="hf">Faturamento − reembolsos − anúncios − taxas e impostos</div></div>
-   <div class="hc"><svg id="heroLine" aria-hidden="true"></svg><small id="heroCap">faturamento por hora</small></div>
+   <div class="hc"><svg id="heroLine" role="img" aria-label="Faturamento no período: toque para ver cada ponto"></svg><div class="htip" id="heroTip" hidden></div><small id="heroCap">faturamento por hora · toque no gráfico</small></div>
   </div>
 <style>
 .ocb{min-height:36px;border:1px solid var(--line);background:#ffffff0a;border-radius:999px;padding:0 12px;font-weight:700;font-size:12px;color:var(--mut)}
@@ -648,9 +649,18 @@ function desenhaHero(){const svg=$('heroLine');if(!svg||!svg.clientWidth)return;
  const loss=$('hero').classList.contains('loss'),c=loss?'#fb7185':'#c084fc',g=loss?'#e11d48':'#a855f7';
  const x=i=>4+(n<2?0:i/(n-1))*(W-12),y=val=>Hh-8-(val/mx)*(Hh-24);let p='';
  for(let i=0;i<n;i++){if(!i){p=`M${x(0)},${y(v[0])}`;continue}const cx=(x(i-1)+x(i))/2;p+=` C${cx},${y(v[i-1])} ${cx},${y(v[i])} ${x(i)},${y(v[i])}`}
- const last=n-1;$('heroCap').textContent='faturamento por '+(n===24?'hora':'dia');
+ const last=n-1;$('heroCap').textContent='faturamento por '+(n===24?'hora':'dia')+' · toque no gráfico';heroSt={x,y,v,n,Hh,W,rot:s.rot,cnt:s.n,c,g};
  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
- svg.innerHTML=n?`<defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${g}" stop-opacity=".45"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></linearGradient></defs><path d="${p} L${x(last)},${Hh} L${x(0)},${Hh}Z" fill="url(#hg)"/><path d="${p}" fill="none" stroke="${g}" stroke-width="7" opacity=".35" style="filter:blur(6px)"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="${x(last)}" cy="${y(v[last])}" r="9" fill="${g}" opacity=".35"/><circle cx="${x(last)}" cy="${y(v[last])}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`:''}
+ svg.innerHTML=n?`<defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${g}" stop-opacity=".45"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></linearGradient></defs><path d="${p} L${x(last)},${Hh} L${x(0)},${Hh}Z" fill="url(#hg)"/><path d="${p}" fill="none" stroke="${g}" stroke-width="7" opacity=".35" style="filter:blur(6px)"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="${x(last)}" cy="${y(v[last])}" r="9" fill="${g}" opacity=".35"/><circle cx="${x(last)}" cy="${y(v[last])}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>${v.map((val,i)=>val>0&&i!==last?`<circle cx="${x(i)}" cy="${y(val)}" r="2.5" fill="${c}"/>`:'').join('')}<g id="heroSel"></g>`:'';heroMarca(heroI)}
+let heroSt=null,heroI=-1;
+function heroMarca(i){const G=document.getElementById('heroSel'),T=$('heroTip');const S=heroSt;if(!G||!S||i<0||i>=S.n){if(G)G.innerHTML='';T.hidden=true;heroI=-1;return}heroI=i;
+ const X=S.x(i),Y=S.y(S.v[i]);G.innerHTML=`<line x1="${X}" x2="${X}" y1="0" y2="${S.Hh}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 3"/><circle cx="${X}" cy="${Y}" r="10" fill="${S.g}" opacity=".4"/><circle cx="${X}" cy="${Y}" r="5.5" fill="#fff" stroke="${S.c}" stroke-width="3"/>`;
+ const q=S.cnt[i]||0,lb=S.n===24?S.rot[i].replace('h','')+'h–'+(parseInt(S.rot[i])+1)+'h':S.rot[i];
+ T.innerHTML=`<small>${esc(lb)}</small><b>${oculto?'R$ •••':esc(brl(S.v[i]))}</b><small>${q} venda${q===1?'':'s'}</small>`;T.hidden=false;
+ const w=T.offsetWidth||90;T.style.left=Math.min(Math.max(X,w/2),S.W-w/2)+'px';const h=T.offsetHeight||56;T.style.top=(Y-h-14>=-20?Y-h-14:Y+16)+'px'}
+function heroToque(e){const S=heroSt;if(!S||!S.n)return;const r=$('heroLine').getBoundingClientRect();const i=Math.round((e.clientX-r.left-4)/(S.W-12)*(S.n-1));heroMarca(Math.max(0,Math.min(S.n-1,i)))}
+$('heroLine').addEventListener('pointerdown',heroToque);$('heroLine').addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)heroToque(e)});$('heroLine').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')heroMarca(-1)});
+document.addEventListener('pointerdown',e=>{if(heroI>=0&&!e.target.closest('#heroLine'))heroMarca(-1)});
 const ro=new ResizeObserver(()=>{desenhaGraf();desenhaHero();desenhaVdia();desenhaFita()});ro.observe($('chart'));ro.observe($('heroLine'));ro.observe($('vdia'));ro.observe($('fita'));
 function rDonut(ap){const g=agrupa(ap,s=>s.prod||'Produto');const tot=g.reduce((t,a)=>t+a[1],0);let top=g.slice(0,5);if(g.length>5)top.push(['Outros',g.slice(5).reduce((t,a)=>t+a[1],0)]);
  if(!tot){$('donut').innerHTML='<div class="empty" style="grid-column:1/-1">Sem vendas aprovadas no período.</div>';return}
