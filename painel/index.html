@@ -597,7 +597,7 @@ $('cfYes').onclick=async()=>{$('conf').hidden=true;if(!pend||!mcp)return;const{i
 function aviso(t,s){const T=$('toast');T.innerHTML=`<div><b>${esc(t)}</b>${esc(s)}</div>`;T.classList.add('show');clearTimeout(aviso.t);aviso.t=setTimeout(()=>T.classList.remove('show'),7000)}
 function avisarNovas(){const k=s=>(s.id||s.ts.getTime())+'|'+s.status;const ch=vendas.filter(s=>s.status==='aprovada').map(k);
  if(vistos===null){vistos=new Set(ch);return}const nv=vendas.filter(s=>s.status==='aprovada'&&!vistos.has(k(s)));ch.forEach(x=>vistos.add(x));
- nv.forEach((s,i)=>setTimeout(()=>{aviso('Venda aprovada! '+brl(s.valor),(s.prod||'Produto')+' · '+s.plat);tocar();document.title='Venda! '+brl(s.valor);setTimeout(()=>document.title='Painel Salute',8000)},i*8000))}
+ nv.forEach((s,i)=>setTimeout(()=>{aviso('Venda aprovada! | Kauasalute','Valor: '+brl(s.valor));tocar();document.title='Venda! '+brl(s.valor);setTimeout(()=>document.title='Painel Salute',8000)},i*8000))}
 function tocar(){if(!somOn||!ctx)return;try{[880,1320,1760].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);const t=ctx.currentTime+i*.15;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.35)})}catch{}}
 
 /* ---------- controles ---------- */
