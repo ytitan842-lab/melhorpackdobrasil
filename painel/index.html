@@ -330,9 +330,29 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 <section class="view" id="v-vendas" hidden>
  <div class="grid">
   <div class="kpis2" id="vKpis"></div>
+<style>
+.vl{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.vr{display:grid;grid-template-columns:44px minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.8fr) minmax(0,1.1fr);gap:12px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.vr:last-child{border:0}.vr:hover{background:#8b5cf60f}
+.vr .who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vr .who small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr .val{font-weight:800;font-size:17px;white-space:nowrap}.vr .st{font-weight:800}
+.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-bad{color:var(--bad)}.c-mut{color:var(--mut)}
+.vr .pg{display:flex;align-items:center;gap:8px;font-weight:700}.vr .pg svg{width:22px;height:22px;flex:none}
+.vr .org{color:var(--mut);font-size:12px;overflow:hidden}.vr .org span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:820px){.vr{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"av who val" "av st pg" "av org org";gap:6px 12px}
+ .vr .av{grid-area:av;align-self:start}.vr .who{grid-area:who}.vr .val{grid-area:val;text-align:right}.vr .st{grid-area:st}.vr .pg{grid-area:pg;justify-content:flex-end}.vr .org{grid-area:org}}
+.pagi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.pagi p{flex-basis:100%;margin:0 0 4px;color:var(--mut)}.pagi p b{color:var(--ink)}
+.pagi button{min-width:48px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#ffffff08;font-weight:700;font-size:16px}
+.pagi button[aria-current=true]{background:linear-gradient(135deg,#a78bfa,#7c3aed);border-color:#a78bfa;color:#fff;box-shadow:0 0 14px #8b5cf677}
+.pagi button:disabled{opacity:.35}
+</style>
   <div class="card">
    <div class="tools" id="stF" role="group" aria-label="Status"></div>
-   <div class="scroll"><table class="tb" id="vTab"></table></div>
+   <div class="tools"><input class="search" id="vq" type="search" placeholder="Buscar por nome, e-mail, produto ou anúncio…" aria-label="Buscar venda">
+    <select class="fsel" id="vpg" aria-label="Forma de pagamento"><option value="">Todas as formas</option><option>Pix</option><option>Cartão</option><option>Boleto</option></select></div>
+   <ul class="vl" id="vList"></ul>
+   <div class="pagi" id="vPag"></div>
   </div>
  </div>
 </section>
@@ -470,7 +490,7 @@ const CORES=['#8b5cf6','#c4b5fd','#6d28d9','#f0abfc','#ec4899','#38bdf8','#4b3f6
 const CFG0={meta:10000,taxa:0,fixa:0,imp:0,custo:0,cpa:30,ic:8,roas:1.3};
 let cfg={...CFG0,...ls.get('ps_cfg',{})};
 let periodo=ls.get('ps_per','hoje'),nivel='ad',ordem={k:'spend',d:-1},soAtivos=false,busca='',graf='fat',stFiltro='todas';
-let cols=ls.get('ps_cols',null),fCamp='';
+let cols=ls.get('ps_cols',null),fCamp='',vBusca='',vPag=1;
 let ads=[],vendas=[],metaAt=0,vendasAt=0,mcp=null,pararMeta=null,vistos=null,somOn=false,ctx=null,ocupado=new Set();
 
 /* ---------- datas ---------- */
@@ -490,10 +510,15 @@ function lerMeta(p){let e=p&&p.ad_entities!==undefined?p.ad_entities:p;if(typeof
 function normSt(s){s=String(s||'').toLowerCase();if(/charge/.test(s))return'chargeback';if(/reemb|refund|estorn/.test(s))return'reembolso';if(/aprov|paid|pago|approved|complete/.test(s))return'aprovada';if(/recus|refus|negad|cancel|expir/.test(s))return'recusada';if(/pend|aguard|wait|boleto|pix gerado|gerad/.test(s))return'pendente';return s||'outro'}
 function pagto(raw,ev){let t='';try{const o=JSON.parse(raw);const ach=(x,d=0)=>{if(!x||typeof x!=='object'||d>5)return'';for(const[k,v]of Object.entries(x)){if(/payment.?(method|type)|metodo|forma.?pag|billing.?type/i.test(k)&&typeof v==='string')return v;const r=ach(v,d+1);if(r)return r}return''};t=ach(o)}catch{t=String(raw||'')}
  t=(t+' '+(ev||'')).toLowerCase();if(/pix/.test(t))return'Pix';if(/cart|card|credit/.test(t))return'Cartão';if(/boleto|billet/.test(t))return'Boleto';return'Não informado'}
+function comprador(r){if(r[13]!==undefined||r[14]!==undefined)return{nome:String(r[13]||''),email:String(r[14]||'')};
+ let o=null;try{o=JSON.parse(r[12]);if(o&&typeof o.raw==='string')o=JSON.parse(o.raw)}catch{o=null}if(!o)return{nome:'',email:''};
+ const L=[];const ach=(x,pre,d)=>{if(!x||d>7)return;if(typeof x!=='object'){L.push([pre.toLowerCase(),x]);return}for(const[k,v]of Object.entries(x))ach(v,pre?pre+'.'+k:k,d+1)};ach(o,'',0);
+ const pega=rs=>{for(const re of rs){const f=L.find(([k,v])=>re.test(k)&&v);if(f)return String(f[1])}return''};
+ return{nome:pega([/(buyer|customer|cliente|comprador|client)\.(full_?name|name|nome)$/,/(^|\.)(customer|buyer)_?name$/]),email:pega([/(buyer|customer|cliente|comprador|client)\.e?-?mail$/,/(^|\.)e?-?mail$/])}}
 function lerVendas(p){const v=(p&&(p.values||(p.content&&p.content.values)))||[];
  return v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
   const tipo=/upsell/i.test(prod+' '+ev)?'upsell':/bump/i.test(prod+' '+ev)?'bump':'principal';
-  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo}}).filter(s=>s.dia)}
+  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,...comprador(r)}}).filter(s=>s.dia)}
 
 function anuncioDa(s){const c=String(s.cont||'').trim();if(c){const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));if(idc){const a=ads.find(a=>a.id===idc);if(a)return a}const nm=ps[0].toLowerCase();const a=ads.find(a=>a.name.toLowerCase()===nm);if(a)return a}return null}
 function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:ad.id};const c=String(s.camp||'');const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));
@@ -682,10 +707,20 @@ function rVendas(){const pv=doPeriodo(),R=resumo(pv);const tot=pv.length;
  $('vKpis').innerHTML=[['Aprovadas',int(R.ap.length)+' · '+brl(R.fat)],['Pendentes',int(R.pe.length)+' · '+brl(R.pend)],['Recusadas',int(R.rc.length)],['Reembolsos',int(R.re.length)],['Chargebacks',int(R.cb.length)],['Aprovação',(R.ap.length+R.pe.length+R.rc.length)?pct(R.ap.length/(R.ap.length+R.pe.length+R.rc.length)*100):'—']].map(([l,v])=>`<div class="kpi"><small>${l}</small><span class="num">${esc(v)}</span></div>`).join('');
  const sts=['todas','aprovada','pendente','recusada','reembolso','chargeback'];
  $('stF').innerHTML=sts.map(s=>`<button class="chip" data-st="${s}" aria-pressed="${stFiltro===s}">${s==='todas'?'Todas ('+tot+')':esc(STL[s][0])+' ('+pv.filter(x=>x.status===s).length+')'}</button>`).join('');
- const l=pv.filter(s=>stFiltro==='todas'||s.status===stFiltro).sort((a,b)=>b.ts-a.ts);
- $('vTab').innerHTML=`<thead><tr><th>Quando</th><th>Produto</th><th>Status</th><th>Valor</th><th>Pagamento</th><th>Tipo</th><th>Plataforma</th><th>Anúncio / origem</th><th>Campanha</th></tr></thead><tbody>${l.length?l.slice(0,300).map(s=>{const st=STL[s.status]||[s.status,'p-mut'];const ad=anuncioDa(s);
-  return`<tr><td>${esc(ddmm(s.ts)+' '+hhmm(s.ts))}</td><td class="nm">${esc(s.prod)}</td><td><span class="pill ${st[1]}">${esc(st[0])}</span></td><td>${esc(brl(s.valor))}</td><td>${esc(s.pag)}</td><td>${s.tipo==='principal'?'Principal':s.tipo==='bump'?'Order bump':'Upsell'}</td><td>${esc(s.plat)}</td><td class="nm">${esc(ad?ad.name:(s.cont||s.src||'—'))}</td><td class="nm">${esc(ad?ad.camp:s.camp||'—')}</td></tr>`}).join(''):`<tr><td colspan="9" class="empty">${vendasAt?'Nenhuma venda com esse filtro no período.':'Carregando as vendas…'}</td></tr>`}</tbody>`}
-
+ const q=vBusca,fp=$('vpg').value;
+ const l=pv.filter(s=>(stFiltro==='todas'||s.status===stFiltro)&&(!fp||s.pag===fp)&&(!q||(s.nome+' '+s.email+' '+s.prod+' '+s.cont+' '+s.src).toLowerCase().includes(q))).sort((a,b)=>b.ts-a.ts);
+ const POR=20,np=Math.max(1,Math.ceil(l.length/POR));if(vPag>np)vPag=np;const pg=l.slice((vPag-1)*POR,vPag*POR);
+ const ST={aprovada:['Pago','c-ok','+'],pendente:['Pendente','c-warn','+'],recusada:['Recusado','c-mut',''],reembolso:['Reembolsado','c-bad','−'],chargeback:['Chargeback','c-bad','−']};
+ const IC={Pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l4 4-4 4-4-4zM12 13.5l4 4-4 4-4-4zM2.5 12l4-4 4 4-4 4zM13.5 12l4-4 4 4-4 4z"/></svg>',Cartão:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',Boleto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14"/></svg>'};
+ $('vList').innerHTML=pg.length?pg.map(s=>{const st=ST[s.status]||[s.status,'c-mut',''];const ad=anuncioDa(s);const nome=oculto?'Cliente •••':(s.nome||'Comprador'),mail=oculto?'':s.email;
+  const ini=(s.nome||s.prod||'C').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  return`<li class="vr"><span class="av">${esc(ini)}</span><div class="who"><b>${esc(nome)}</b>${mail?`<small>${esc(mail)}</small>`:''}<small>${esc(s.prod||'Produto')}${s.tipo!=='principal'?' · '+(s.tipo==='bump'?'order bump':'upsell'):''}</small></div>
+  <span class="val ${st[1]}">${st[2]}${esc(brl(s.valor))}</span><span class="st ${st[1]}">${esc(st[0])}</span>
+  <span class="pg">${IC[s.pag]||''}${esc(s.pag==='Não informado'?'—':s.pag)}</span>
+  <div class="org"><span>${esc(ddmm(s.ts)+' às '+hhmm(s.ts)+' · '+s.plat)}</span><span>${esc(ad?ad.name:(s.cont?s.cont.split('|')[0]:s.src||'sem anúncio'))}</span></div></li>`}).join(''):`<li class="vr"><span></span><span class="empty">${vendasAt?'Nenhuma venda com esse filtro no período.':'Carregando as vendas…'}</span></li>`;
+ const ini=Math.max(1,Math.min(vPag-2,np-4)),fim=Math.min(np,ini+4);let bt=`<button data-pg="${vPag-1}" ${vPag<=1?'disabled':''} aria-label="Página anterior">‹</button>`;
+ for(let i=ini;i<=fim;i++)bt+=`<button data-pg="${i}" aria-current="${i===vPag}">${i}</button>`;bt+=`<button data-pg="${vPag+1}" ${vPag>=np?'disabled':''} aria-label="Próxima página">›</button>`;
+ $('vPag').innerHTML=`<p>Encontramos um total de <b>${int(l.length)}</b> venda${l.length===1?'':'s'}</p>`+(np>1?bt:'')}
 function rFunil(){const T=totais();const et=[['Impressões',T.impr],['Cliques no link',T.clicks],['Viu a página',T.lpv],['Checkout (IC)',T.ic],['Vendas',T.n]];const mx=Math.max(1,et[0][1]);
  if($('funil'))$('funil').innerHTML=et.map(([l,v],i)=>{const w=i?Math.max(v/mx*100,v?6:0):100;const pass=i&&et[i-1][1]?pct(v/et[i-1][1]*100)+' passam':'';return`<div class="fs"><span>${l}</span><div class="t"><i style="width:${w}%">${int(v)}</i></div><span class="c">${pass}</span></div>`}).join('');
  const ap=vendas.filter(s=>s.status==='aprovada'&&s.dia>=faixa()[0]&&s.dia<=faixa()[1]);const h=[...Array(24)].map((_,i)=>ap.filter(s=>horaRB(s.ts)===i).length);const hm=Math.max(1,...h);const best=h.indexOf(Math.max(...h));
@@ -771,7 +806,9 @@ $('onlyOn').onclick=()=>{soAtivos=!soAtivos;$('onlyOn').setAttribute('aria-check
 $('colsBt').onclick=()=>{const b=$('colsbox');b.hidden=!b.hidden;$('colsBt').setAttribute('aria-expanded',!b.hidden)};
 $('colsbox').onchange=e=>{const v=e.target.value;cols=e.target.checked?[...cols,v]:cols.filter(c=>c!==v);ls.set('ps_cols',cols);rTabela()};
 $('tab').onclick=e=>{const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;ordem=ordem.k===k?{k,d:-ordem.d}:{k,d:-1};rTabela();return}const t=e.target.closest('[data-t]');if(t&&!t.disabled)pedir(t.dataset.t)};
-$('stF').onclick=e=>{const b=e.target.closest('[data-st]');if(b){stFiltro=b.dataset.st;rVendas()}};
+$('stF').onclick=e=>{const b=e.target.closest('[data-st]');if(b){stFiltro=b.dataset.st;vPag=1;rVendas()}};
+$('vq').oninput=e=>{vBusca=e.target.value.trim().toLowerCase();vPag=1;rVendas()};$('vpg').onchange=()=>{vPag=1;rVendas()};
+$('vPag').onclick=e=>{const b=e.target.closest('[data-pg]');if(b&&!b.disabled){vPag=+b.dataset.pg;rVendas();$('vList').scrollIntoView({block:'start',behavior:'smooth'})}};
 $('csv').onclick=async()=>{const vis=COLS.filter(c=>cols.includes(c[0]));const r=linhas();const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
  const txt=[['Nome',...vis.map(c=>c[1])].map(q).join(';'),...r.map(x=>[x.name,...vis.map(c=>c[0]==='dg'?x.dg[0]:c[0]==='status'?(STATUS[x.status]||x.status):typeof x[c[0]]==='number'?dec(x[c[0]]):x[c[0]])].map(q).join(';'))].join('\n');
  try{await navigator.clipboard.writeText(txt);aviso('CSV copiado','Cole no Google Planilhas ou no Excel.')}catch{aviso('Não consegui copiar','Seu navegador bloqueou a área de transferência.')}};
