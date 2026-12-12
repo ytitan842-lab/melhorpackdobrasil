@@ -466,7 +466,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 
 <script>
 {
-const API='';/* URL do Apps Script (termina em /exec) */
+const API='https://script.google.com/macros/s/AKfycbwPZvnU8ENlQEWSNzlmuPWhMfQaiSQbz0jMVr50jb8Y5oFcnGMMHYC2u9IfyZgPRd8/exec';/* URL do Apps Script (termina em /exec) */
 const CONTA='29750393067886268',CID='PainelSaluteLive2026';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -511,10 +511,10 @@ function normSt(s){s=String(s||'').toLowerCase();if(/charge/.test(s))return'char
 function pagto(raw,ev){let t='';try{const o=JSON.parse(raw);const ach=(x,d=0)=>{if(!x||typeof x!=='object'||d>5)return'';for(const[k,v]of Object.entries(x)){if(/payment.?(method|type)|metodo|forma.?pag|billing.?type/i.test(k)&&typeof v==='string')return v;const r=ach(v,d+1);if(r)return r}return''};t=ach(o)}catch{t=String(raw||'')}
  t=(t+' '+(ev||'')).toLowerCase();if(/pix/.test(t))return'Pix';if(/cart|card|credit/.test(t))return'Cartão';if(/boleto|billet/.test(t))return'Boleto';return'Não informado'}
 function comprador(r){if(r[13]!==undefined||r[14]!==undefined)return{nome:String(r[13]||''),email:String(r[14]||'')};
- let o=null;try{o=JSON.parse(r[12]);if(o&&typeof o.raw==='string')o=JSON.parse(o.raw)}catch{o=null}if(!o)return{nome:'',email:''};
+ let o=null,top=null;try{top=JSON.parse(r[12]);o=top&&top.raw?(typeof top.raw==='string'?JSON.parse(top.raw):top.raw):top}catch{o=null}if(!o)return{nome:'',email:''};if(top&&(top.nome||top.email))return{nome:top.nome||'',email:top.email||''};
  const L=[];const ach=(x,pre,d)=>{if(!x||d>7)return;if(typeof x!=='object'){L.push([pre.toLowerCase(),x]);return}for(const[k,v]of Object.entries(x))ach(v,pre?pre+'.'+k:k,d+1)};ach(o,'',0);
  const pega=rs=>{for(const re of rs){const f=L.find(([k,v])=>re.test(k)&&v);if(f)return String(f[1])}return''};
- return{nome:pega([/(buyer|customer|cliente|comprador|client)\.(full_?name|name|nome)$/,/(^|\.)(customer|buyer)_?name$/]),email:pega([/(buyer|customer|cliente|comprador|client)\.e?-?mail$/,/(^|\.)e?-?mail$/])}}
+ const lim=x=>/^\*+$/.test(x)?'':x;if(o.nome||o.email)return{nome:lim(o.nome||''),email:lim(o.email||'')};return{nome:lim(pega([/(buyer|customer|cliente|comprador|client)\.(full_?name|name|nome)$/,/(^|\.)(customer|buyer)_?name$/])),email:lim(pega([/(buyer|customer|cliente|comprador|client)\.e?-?mail$/,/(^|\.)e?-?mail$/]))}}
 function lerVendas(p){const v=(p&&(p.values||(p.content&&p.content.values)))||[];
  return v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
   const tipo=/upsell/i.test(prod+' '+ev)?'upsell':/bump/i.test(prod+' '+ev)?'bump':'principal';
