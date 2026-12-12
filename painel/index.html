@@ -180,6 +180,37 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
     <div class="hf">Faturamento − reembolsos − anúncios − taxas e impostos</div></div>
    <div class="hc"><svg id="heroLine" aria-hidden="true"></svg><small id="heroCap">faturamento por hora</small></div>
   </div>
+<style>
+.ocb{min-height:36px;border:1px solid var(--line);background:#ffffff0a;border-radius:999px;padding:0 12px;font-weight:700;font-size:12px;color:var(--mut)}
+.fechado .cbody{display:none}.fechado{padding-bottom:14px}.fechado .hd{margin-bottom:0}
+.resumo{display:flex;flex-wrap:wrap;gap:10px 0;align-items:stretch;margin-bottom:16px}
+.ll{border-radius:16px;padding:12px 18px;border:1px solid #4ade8088;background:linear-gradient(160deg,#123322,#0c1410);box-shadow:0 0 22px #22c55e30,inset 0 1px 0 #ffffff14;margin-right:12px}
+.ll.neg{border-color:#fb718588;background:linear-gradient(160deg,#33121b,#140c0f);box-shadow:0 0 22px #e11d4830}
+.ll small,.rs small{display:block;color:var(--mut);font-size:12px}.ll .num{font-size:26px;color:var(--ok)}.ll.neg .num{color:var(--bad)}
+.rs{padding:6px 16px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}.rs .num{font-size:16px}
+.fx{min-width:880px}
+.fgrp,.fcol,.fbot{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.fgrp div{font-size:12px;font-weight:700;padding:0 0 8px;display:flex;align-items:center;gap:8px}
+.fgrp div::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35;margin-right:12px}
+.fgrp .g1{grid-column:1/4;color:#38bdf8}.fgrp .g2{grid-column:4/7;color:var(--mut)}.fgrp .g3{grid-column:7/10;color:#4ade80}
+.fcol div,.fbot div{padding:4px 10px 4px 0;border-left:1px dashed transparent}
+.fcol div:nth-child(4),.fcol div:nth-child(7),.fbot div:nth-child(4),.fbot div:nth-child(7){border-left-color:#ffffff22;padding-left:10px}
+.fcol small{display:block;color:var(--mut);font-size:12px}.fcol .num{font-size:20px}
+.fbot b{display:block;font-size:13px}.fbot small{color:var(--mut);font-size:11px}
+.fbot .am{color:var(--warn)}.fbot .vd{color:var(--ok)}
+#fita{width:100%;height:130px;display:block;margin:6px 0}
+</style>
+  <div class="card" id="cardFita" data-oc="fita"><div class="hd"><h2>Do anúncio ao ticket médio</h2><button class="ocb" data-ocb="fita">Ocultar</button></div>
+   <div class="cbody">
+    <div class="resumo" id="resumoF"></div>
+    <div class="scroll"><div class="fx">
+     <div class="fgrp"><div class="g1">Anúncio e página</div><div class="g2">Checkout e pagamento</div><div class="g3">Depois da compra</div></div>
+     <div class="fcol" id="fcol"></div>
+     <svg id="fita" aria-hidden="true"></svg>
+     <div class="fbot" id="fbot"></div>
+    </div></div>
+    <p class="note" id="fitaNote"></p>
+   </div></div>
   <div class="m-only card"><div class="ringc">
     <div class="ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" stroke="#2e1d55" stroke-width="12" fill="none"/><circle id="mRing" cx="55" cy="55" r="46" stroke="url(#gr)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs></svg><b id="mPct">0%</b></div>
     <div><p>Meta do mês</p><div class="num" id="mGoal">—</div><p id="mGoalSub">Defina a meta em Ajustes.</p></div>
@@ -227,9 +258,9 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
     <div class="oc rd"><h3>GASTARAM E NÃO VENDERAM</h3><div id="olGasto"></div></div>
    </div></div>
 
-  <div class="card"><div class="hd"><div><h2 style="display:inline">Funil</h2><span class="sub" style="margin-left:8px">do anúncio até a compra</span></div><select class="fsel" id="fcamp" aria-label="Campanha do funil"><option value="">Todas as campanhas</option></select></div>
-   <div class="fnhd"><span></span><span>PASSARAM</span><span>CUSTO POR PESSOA</span></div><div id="funilN"></div>
-   <p class="note" id="funilNote"></p></div>
+  <div class="card" data-oc="degraus"><div class="hd"><div><h2 style="display:inline">Funil</h2><span class="sub" style="margin-left:8px">do anúncio até a compra</span></div><div style="display:flex;gap:8px;align-items:center"><select class="fsel" id="fcamp" aria-label="Campanha do funil"><option value="">Todas as campanhas</option></select><button class="ocb" data-ocb="degraus">Ocultar</button></div></div>
+   <div class="cbody"><div class="fnhd"><span></span><span>PASSARAM</span><span>CUSTO POR PESSOA</span></div><div id="funilN"></div>
+   <p class="note" id="funilNote"></p></div></div>
 
   <div class="row2">
    <div class="card"><div class="hd"><div><h2>Receita × gasto</h2><div class="sub" id="chartSub"></div></div>
@@ -529,7 +560,7 @@ function rPainel(){const T=totais(),A=resumo(doPeriodo(anterior()));const nA=A.a
  const PI=['<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>','<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6l2-3M14 6l2-3"/>','<path d="M12 3c4 5 5 8 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-7 1-10z"/>'];
  const top4=[...pr].sort((a,b)=>b[1].v-a[1].v).slice(0,4);$('prods').hidden=!top4.length;
  $('prods').innerHTML=top4.map(([k,o],i)=>`<a class="prod" href="#vendas"><span class="bub">${ic(PI[i%4])}</span><span><b>${esc(k)}</b><small>${o.n} venda${o.n===1?'':'s'} · ${esc(brl(o.v))} · ${esc([...o.pl].filter(Boolean).join(', ')||'—')}</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>`).join('');
- desenhaGraf();desenhaVdia();rDonut(T.ap);rOlhar(T);rFunilN();
+ desenhaGraf();desenhaVdia();rDonut(T.ap);rOlhar(T);rFunilN();rFita(T);
  const top=linhasNivel('ad').filter(x=>x.id!=='-'&&(x.spend||x.vendas)).sort((a,b)=>b.lucro-a.lucro).slice(0,6);
  $('topAds').innerHTML=`<thead><tr><th>Anúncio</th><th>Diagnóstico</th><th>Gasto</th><th>Vendas</th><th>Lucro</th></tr></thead><tbody>${top.length?top.map(x=>`<tr><td class="nm">${esc(x.name)}<small>${esc(x.sub)}</small></td><td><span class="pill ${x.dg[1]}">${esc(x.dg[0])}</span></td><td>${esc(brl(x.spend))}</td><td>${int(x.vendas)}</td><td class="${x.lucro<0?'neg':'pos'}">${esc(brl(x.lucro))}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${metaAt?'Nenhum anúncio gastou neste período.':'Carregando…'}</td></tr>`}</tbody>`;
  const ult=doPeriodo().slice().sort((a,b)=>b.ts-a.ts).slice(0,6);
@@ -568,7 +599,7 @@ function desenhaHero(){const svg=$('heroLine');if(!svg||!svg.clientWidth)return;
  const last=n-1;$('heroCap').textContent='faturamento por '+(n===24?'hora':'dia');
  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
  svg.innerHTML=n?`<defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${g}" stop-opacity=".45"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></linearGradient></defs><path d="${p} L${x(last)},${Hh} L${x(0)},${Hh}Z" fill="url(#hg)"/><path d="${p}" fill="none" stroke="${g}" stroke-width="7" opacity=".35" style="filter:blur(6px)"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="${x(last)}" cy="${y(v[last])}" r="9" fill="${g}" opacity=".35"/><circle cx="${x(last)}" cy="${y(v[last])}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`:''}
-const ro=new ResizeObserver(()=>{desenhaGraf();desenhaHero();desenhaVdia()});ro.observe($('chart'));ro.observe($('heroLine'));ro.observe($('vdia'));
+const ro=new ResizeObserver(()=>{desenhaGraf();desenhaHero();desenhaVdia();desenhaFita()});ro.observe($('chart'));ro.observe($('heroLine'));ro.observe($('vdia'));ro.observe($('fita'));
 function rDonut(ap){const g=agrupa(ap,s=>s.prod||'Produto');const tot=g.reduce((t,a)=>t+a[1],0);let top=g.slice(0,5);if(g.length>5)top.push(['Outros',g.slice(5).reduce((t,a)=>t+a[1],0)]);
  if(!tot){$('donut').innerHTML='<div class="empty" style="grid-column:1/-1">Sem vendas aprovadas no período.</div>';return}
  let a0=0;const R=60,C=2*Math.PI*R;const arcs=top.map(([k,v],i)=>{const f=v/tot,s=`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${CORES[i]}" stroke-width="26" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-a0*C}" transform="rotate(-90 75 75)"/>`;a0+=f;return s}).join('');
@@ -603,6 +634,36 @@ function desenhaVdia(){const svg=$('vdia');if(!svg||!svg.clientWidth)return;cons
  const step=Math.ceil(n/Math.max(2,Math.floor((W-L)/44)));
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  svg.innerHTML=`<defs><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs>${grid}`+v.map((val,i)=>val?`<rect x="${L+i*bw+bw*.18}" y="${y(val)}" width="${bw*.64}" height="${H-B-y(val)}" rx="3" fill="url(#gb)" style="filter:drop-shadow(0 0 5px #22c55e88)"><title>${esc(s.rot[i])}: ${val}</title></rect>`:'').join('')+s.rot.map((r,i)=>i%step?'':`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#a89cc8">${esc(r)}</text>`).join('')}
+function rFita(T){const tent=doPeriodo().filter(s=>s.tipo==='principal'&&['aprovada','pendente','recusada'].includes(s.status)),pend=tent.filter(s=>s.status==='pendente').length;
+ const bp=T.ap.filter(s=>s.tipo==='bump'),up=T.ap.filter(s=>s.tipo==='upsell'),fr=T.ap.filter(s=>s.tipo==='principal');
+ const soma=a=>a.reduce((t,s)=>t+s.valor,0),vB=soma(bp),vU=soma(up),vF=soma(fr),liq=T.fat-T.rv,luc=T.lucro;
+ $('resumoF').innerHTML=`<div class="ll ${luc<0?'neg':''}"><small>Lucro líquido</small><span class="num">${luc>=0?'+':''}${esc(brl(luc))}</span></div>`+
+  [['Receita líquida',brl(liq)],['Investimento',brl(T.spend)],['ROI líquido real',T.spend?dec(liq/T.spend)+'x':'—'],['CPA real',fr.length?brl(T.spend/fr.length):'—'],['Vendas de front',int(fr.length)]]
+  .map(([l,v],i)=>`<div class="rs"><small>${l}</small><span class="num" ${i===2&&T.spend?`style="color:${liq/T.spend>=1?'var(--ok)':'var(--bad)'}"`:''}>${esc(v)}</span></div>`).join('');
+ const C=[['Impressões',T.impr],['Cliques',T.clicks],['Visitas',T.lpv],['Checkouts',T.ic],['Tentativas',tent.length],['Compras',fr.length],['Order bump',bp.length],['Upsell',up.length]];
+ const tk=fr.length?T.fat/fr.length:0;
+ const fmtN=v=>v>=1e6?dec(v/1e6,2).replace(/,?0+$/,'')+' mi':int(v);
+ $('fcol').innerHTML=C.map(([l,v])=>`<div><small>${l}</small><span class="num">${esc(fmtN(v))}</span></div>`).join('')+`<div><small>Ticket médio</small><span class="num" style="color:var(--ok)">${tk?esc(brl(tk)):'—'}</span></div>`;
+ const B=[[T.impr?brl(T.spend/T.impr*1000):'—','por mil impressões'],[T.clicks?brl(T.spend/T.clicks):'—','por clique'],[T.lpv?brl(T.spend/T.lpv):'—','por visita'],[T.ic?brl(T.spend/T.ic):'—','por checkout'],[int(pend),'pendentes','am'],[fr.length?brl(T.spend/fr.length):'—','por compra'],['+'+brl(vB),'em vendas','vd'],['+'+brl(vU),'em vendas','vd'],[fr.length?brl(vF/fr.length):'—','só o produto']];
+ $('fbot').innerHTML=B.map(([v,l,c])=>`<div><b class="${c||''}">${esc(v)}</b><small class="${c||''}">${l}</small></div>`).join('');
+ $('fitaNote').textContent='Impressões, cliques, visitas e checkouts vêm do Meta. Tentativas são vendas que geraram pagamento (aprovadas, pendentes e recusadas); compras, order bump e upsell vêm das plataformas de venda.';
+ fitaDados=C.map(c=>c[1]);desenhaFita()}
+let fitaDados=[];
+function desenhaFita(){const svg=$('fita');if(!svg||!svg.clientWidth||!fitaDados.length)return;const W=svg.clientWidth,H=130,cw=W/9,mid=H/2,mx=Math.max(1,...fitaDados);
+ const ht=v=>v?14+96*(Math.log10(v+1)/Math.log10(mx+1)):10;
+ const hs=fitaDados.slice(0,6).map(ht);const hc=hs[5];for(let i=6;i<9;i++)hs.push(hc);
+ const tw=Math.min(28,cw*.3);let top=`M0,${mid-hs[0]/2}`,bot=[];
+ for(let i=0;i<9;i++){const x0=i*cw,x1=(i+1)*cw,h=hs[i];
+  if(i)top+=` C${x0},${mid-hs[i-1]/2} ${x0},${mid-h/2} ${x0+tw},${mid-h/2}`;top+=` L${x1-(i<8?tw:0)},${mid-h/2}`;}
+ let bp=`L${W},${mid+hs[8]/2}`;for(let i=8;i>=0;i--){const x0=i*cw,h=hs[i];bp+=` L${x0+(i?tw:0)},${mid+h/2}`;if(i)bp+=` C${x0},${mid+h/2} ${x0},${mid+hs[i-1]/2} ${x0-tw},${mid+hs[i-1]/2}`}
+ const pills=fitaDados.map((v,i)=>{if(!i)return'';const p=fitaDados[i-1]?v/(i>=6?fitaDados[5]:fitaDados[i-1])*100:0;const x=i*cw+cw*.25;const t=fitaDados[i-1]||i>=6?dec(p,1)+'%':'—';
+  return`<rect x="${x-28}" y="${mid-11}" width="56" height="22" rx="11" fill="#0b1510" stroke="#4ade8066"/><text x="${x}" y="${mid+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#e8fff1">${esc(t)}</text>`}).join('');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#15803d" stop-opacity=".55"/><stop offset=".6" stop-color="#22c55e" stop-opacity=".7"/><stop offset=".7" stop-color="#2dd4bf"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>
+ <path d="${top} ${bp} Z" fill="url(#fg)" style="filter:drop-shadow(0 0 10px #22c55e66)"/>${[3,6].map(i=>`<line x1="${i*cw}" x2="${i*cw}" y1="0" y2="${H}" stroke="#ffffff22" stroke-dasharray="3 4"/>`).join('')}${pills}`}
+function ocultos(){return ls.get('ps_oculta',{})}
+function aplicaOculto(){const o=ocultos();document.querySelectorAll('[data-oc]').forEach(c=>{const k=c.dataset.oc,f=!!o[k];c.classList.toggle('fechado',f);const b=c.querySelector('[data-ocb]');if(b){b.textContent=f?'Mostrar':'Ocultar';b.setAttribute('aria-expanded',!f)}})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ocb]');if(!b)return;const o=ocultos();o[b.dataset.ocb]=!o[b.dataset.ocb];ls.set('ps_oculta',o);aplicaOculto();requestAnimationFrame(()=>{desenhaFita();desenhaGraf()})});
 function rTabela(){let r=linhas();const cnt=n=>new Set(ads.map(a=>n==='ad'?a.id:n==='adset'?a.sid:a.cid)).size;$('nC').textContent=cnt('campaign');$('nS').textContent=cnt('adset');$('nA').textContent=cnt('ad');
  if(soAtivos)r=r.filter(x=>x.status==='ACTIVE');if(busca)r=r.filter(x=>(x.name+' '+x.sub).toLowerCase().includes(busca));
  r=r.filter(x=>x.spend||x.vendas||x.status==='ACTIVE');
@@ -728,6 +789,7 @@ function rota(){const v=vista();for(const s of document.querySelectorAll('.view'
  $('greet').textContent=TIT[v]?'Painel Salute':(h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,');$('vtitle').textContent=TIT[v]||'Senhor Salute';
  render();if(v==='painel')requestAnimationFrame(desenhaGraf);window.scrollTo(0,0)}
 addEventListener('hashchange',rota);
+aplicaOculto();
 setPer(['hoje','ontem','7d','14d','30d','mes','custom'].includes(periodo)?periodo:'hoje');rota();
 
 /* ---------- login e notificações ---------- */
