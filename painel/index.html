@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#09080c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Salute">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Painel Salute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA: layout do celular (ref. 1) e do PC (ref. 2), tudo escuro com roxo Zuptos. */
+:root{color-scheme:dark;--p:#8b5cf6;--p2:#c4b5fd;--pl:#2a1b4d;--ink:#f5f3fa;--mut:#9b95ad;--line:#ffffff14;--card:#17151d;--soft:#0e0d12;--ok:#4ade80;--okl:#0f2e1f;--warn:#fbbf24;--warnl:#33260b;--bad:#f87171;--badl:#3a1220;--frame:#08050f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(90% 40% at 50% -8%,#3b157055 0,transparent 70%) fixed #09080c;color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.scroll{overflow-x:auto}.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:1fr;min-height:100vh}
+.side{display:none}
+@media(min-width:1024px){
+ body{background:#060509}
+ .app{grid-template-columns:240px minmax(0,1fr);padding:14px 14px 14px 0}
+ .side{display:flex;flex-direction:column;gap:6px;padding:18px 16px;color:#cfc9e0;position:sticky;top:0;height:calc(100vh - 28px)}
+ .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:#fff;padding:4px 10px 22px}
+ .logo b{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--p),#c084fc);display:grid;place-items:center;font-size:17px}
+ .side a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:inherit;text-decoration:none;font-weight:600;min-height:44px}
+ .side a:hover{background:#1f1536}
+ .side a[aria-current=page]{background:linear-gradient(90deg,#7c3aed,#5b21b6);color:#fff;box-shadow:0 6px 18px #7c3aed55}.side a[aria-current=page] svg{color:#fff!important}.side a[aria-current=page] svg{color:var(--p2)}
+ .goalbox{margin-top:auto;background:radial-gradient(90% 70% at 85% 0,#ffffff0f 0,transparent 55%),linear-gradient(165deg,#1d1b24,#0f0e14);border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff14,0 12px 30px #0009;border-radius:16px;padding:16px;color:#e9e4f7}
+ .goalbox small{display:block;color:#a69fbd;font-size:13px}.goalbox .num{font-size:20px;color:#fff;margin:4px 0 10px}
+ .bar{height:8px;background:#2d2540;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),#c084fc);border-radius:9px}
+ .main{background:radial-gradient(70% 40% at 60% 0,#2a124d66 0,transparent 70%),#0b0a0f;border:1px solid #ffffff12;border-radius:24px;min-height:calc(100vh - 28px)}
+}
+</style>
+<div class="app">
+<nav class="side" aria-label="Menu">
+  <div class="logo"><b>S</b>Salute</div>
+  <a href="#painel" data-v="painel"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Painel</a>
+  <a href="#campanhas" data-v="campanhas"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6L6 10zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>Campanhas</a>
+  <a href="#vendas" data-v="vendas"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2M9 20h.01M18 20h.01"/></svg>Vendas</a>
+  <a href="#funil" data-v="funil"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>Funil e horários</a>
+  <a href="#ajustes" data-v="ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes e regras</a>
+  <div class="goalbox"><small>Meta do mês</small><div class="num" id="sGoal">—</div><div class="bar"><i id="sGoalBar" style="width:0"></i></div></div>
+</nav>
+
+<main class="main">
+<style>
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 16px 6px}
+.hello small{display:block;color:var(--mut);font-size:14px}.hello h1{margin:0;font-size:26px;line-height:1.1;font-weight:800}
+.ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.ico{width:44px;padding:0;justify-content:center}
+select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a89cc8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.fresh{color:var(--mut);font-size:13px;padding:0 16px}
+.view{padding:12px 16px 110px}
+@media(min-width:1024px){.top{padding:22px 28px 6px}.fresh{padding:0 28px}.view{padding:16px 28px 32px}.hello h1{font-size:32px}}
+.errs p{margin:8px 16px 0;padding:12px 14px;border-radius:12px;background:var(--badl);color:#fecaca;font-size:14px}
+.errs button{margin-left:8px;min-height:36px;border:0;border-radius:9px;background:var(--p);color:#fff;padding:0 12px;font-weight:600}
+@media(min-width:1024px){.errs p{margin:8px 28px 0}}
+</style>
+<header class="top">
+  <div class="hello"><small id="greet">Olá,</small><h1 id="vtitle">Senhor Salute</h1></div>
+  <div class="ctrls">
+    <select class="chip" id="per" aria-label="Período">
+      <option value="hoje">Hoje</option><option value="ontem">Ontem</option><option value="7d">Últimos 7 dias</option><option value="mes">Este mês</option><option value="30d">Últimos 30 dias</option>
+    </select>
+    <button class="chip ico" id="eye" aria-pressed="false" title="Ocultar valores" aria-label="Ocultar valores"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="chip ico" id="som" aria-pressed="false" title="Som de venda" aria-label="Som de venda"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>
+    <button class="chip ico" id="ref" title="Atualizar agora" aria-label="Atualizar agora"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg></button>
+  </div>
+</header>
+<div class="fresh" id="fresh">Carregando os dados do Meta e das vendas…</div>
+<div class="errs"><p id="errMeta" hidden></p><p id="errVendas" hidden></p></div>
+
+<!-- ============ PAINEL ============ -->
+<style>
+.card{background:radial-gradient(90% 70% at 85% 0,#ffffff0f 0,transparent 55%),linear-gradient(165deg,#1d1b24,#0f0e14);border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff14,0 12px 30px #0009;border-radius:20px;padding:18px}
+.card h2{margin:0;font-size:16px;font-weight:700}.card .sub{color:var(--mut);font-size:13px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grid{display:grid;gap:14px}
+.m-only{display:block}.d-only{display:none}
+@media(min-width:1024px){.m-only{display:none}.d-only{display:block}}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.prods[hidden]{display:none}
+.prod{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px;border-radius:18px;color:var(--ink);text-decoration:none;min-height:64px;background:radial-gradient(90% 70% at 85% 0,#ffffff0f 0,transparent 55%),linear-gradient(165deg,#1d1b24,#0f0e14);border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff14,0 12px 30px #0009}
+.prod .bub{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#ffffff0d;border:1px solid #ffffff1a}
+.prod b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prod small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prod>svg:last-child{width:28px;height:28px;padding:6px;border-radius:50%;background:#ffffff0d;border:1px solid #ffffff14}
+@media(max-width:1023px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.prods{grid-template-columns:1fr}}
+.hero{--h1:#a855f7;--h2:#7c3aed;--hd:#1b0b33;position:relative;overflow:hidden;border-radius:24px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;align-items:end;min-height:220px;
+ background:radial-gradient(55% 90% at 55% 20%,#ffffff12 0,transparent 60%),radial-gradient(70% 120% at 0 100%,color-mix(in srgb,var(--h2) 45%,transparent) 0,transparent 65%),linear-gradient(135deg,color-mix(in srgb,var(--h2) 55%,#000) 0,var(--hd) 55%,#0a0610 100%);
+ border:1px solid color-mix(in srgb,var(--h1) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--h1) 18%,transparent),0 0 50px color-mix(in srgb,var(--h2) 35%,transparent),inset 0 1px 0 #ffffff22}
+.hero.loss{--h1:#fb7185;--h2:#e11d48;--hd:#2a0a12}
+.hl{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.hic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#ffffff14;border:1px solid #ffffff22}.hic svg{width:17px;height:17px}
+.big{font-size:clamp(42px,7vw,68px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:14px 0 10px;white-space:nowrap;text-shadow:0 0 28px color-mix(in srgb,var(--h1) 55%,transparent)}
+.big small{font-size:.38em;letter-spacing:0;margin-right:4px;color:#ffffffb3}
+.hm{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#ffffffb3}.hm b{color:#fff}
+.hf{font-size:12px;color:#ffffff80;margin-top:8px}
+.hc{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px}
+#heroLine{width:100%;height:150px;display:block;overflow:visible}
+.hc small{text-align:right;font-size:12px;color:#ffffff99}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hc{min-height:110px}#heroLine{height:110px}}
+/* celular: anel de meta */
+.ringc{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.ring{position:relative;width:110px;height:110px}.ring svg{width:110px;height:110px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800}
+.ringc p{margin:2px 0;color:var(--mut);font-size:14px}.ringc .num{font-size:20px;color:var(--ink)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini{display:flex;gap:12px;align-items:center}
+.mini .bub{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.mini{padding:14px}.mini small{display:block;color:var(--mut);font-size:12px}.mini .num{font-size:16px;white-space:normal}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.quick a{text-decoration:none;color:var(--ink);font-size:12px;font-weight:600;display:grid;justify-items:center;gap:6px;min-height:44px}
+.quick span{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+/* PC: cartões de KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{border-radius:20px;padding:18px;background:radial-gradient(90% 70% at 85% 0,#ffffff0f 0,transparent 55%),linear-gradient(165deg,#1d1b24,#0f0e14);border:1px solid #ffffff14;box-shadow:inset 0 1px 0 #ffffff14,0 12px 30px #0009;position:relative;overflow:hidden}
+.kpi .bub{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ffffff0d;border:1px solid #ffffff14;color:var(--p2);flex:none}.kpi .bub svg{width:17px;height:17px}.kh{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.kpi small{color:var(--mut);font-weight:600;font-size:13px}.kpi .num{font-size:28px;display:block;margin:2px 0}
+.kpi.dark{background:linear-gradient(135deg,#8b5cf6 0,#6d28d9 45%,#3b0f8a 100%);border-color:#a78bfa66;color:#fff;box-shadow:0 12px 34px #7c3aed66}.kpi.dark small,.kpi.dark .chg{color:#d9cffb}.kpi.dark .bub{background:#ffffff1f;color:#fff}
+.kpi svg.spark{position:absolute;right:14px;top:22px;width:44%;height:56px}
+.chg{font-size:13px;color:var(--mut)}.up{color:var(--ok);font-weight:700}.dn{color:var(--bad);font-weight:700}
+.kpis2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.kpis2 .kpi{padding:14px 16px}.kpis2 .num{font-size:20px}
+@media(max-width:1023px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .num{font-size:19px}.kpis2{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis2 .num{font-size:17px}}
+.row2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
+.row3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:1023px){.row2,.row3{grid-template-columns:1fr}}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:36px;font-weight:600;font-size:13px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--p);color:#fff}
+#chart{width:100%;height:240px;display:block}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.donut svg{width:150px;height:150px}
+.leg{list-style:none;margin:0;padding:0;font-size:13px}.leg li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0}
+.leg i{width:10px;height:10px;border-radius:3px}.leg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbars{display:grid;gap:10px}.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13px}
+.hb .t{height:8px;border-radius:9px;background:#ffffff12;grid-column:1/-1;overflow:hidden}.hb .t i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#c084fc);border-radius:9px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.feed li:last-child{border:0}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--pl);color:var(--p2)}
+.feed small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed .r{text-align:right}.feed .r .num{display:block}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-ok{background:var(--okl);color:var(--ok)}.p-warn{background:var(--warnl);color:var(--warn)}.p-bad{background:var(--badl);color:var(--bad)}.p-mut{background:#ffffff10;color:var(--mut)}.p-pur{background:var(--pl);color:var(--p2)}
+.empty{color:var(--mut);font-size:14px;padding:14px 0}
+.link{color:var(--p2);font-weight:700;text-decoration:none;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section class="view" id="v-painel">
+ <div class="grid">
+  <div class="prods" id="prods" hidden></div>
+  <div class="hero" id="hero">
+   <div class="hx"><div class="hl"><span class="hic" id="heroIc"></span><span id="heroLab">Lucro no período</span></div>
+    <div class="big" id="heroBig">—</div><div class="hm" id="heroMeta"></div>
+    <div class="hf">Faturamento − reembolsos − anúncios − taxas e impostos</div></div>
+   <div class="hc"><svg id="heroLine" aria-hidden="true"></svg><small id="heroCap">faturamento por hora</small></div>
+  </div>
+  <div class="m-only card"><div class="ringc">
+    <div class="ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" stroke="#2e1d55" stroke-width="12" fill="none"/><circle id="mRing" cx="55" cy="55" r="46" stroke="url(#gr)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="289"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs></svg><b id="mPct">0%</b></div>
+    <div><p>Meta do mês</p><div class="num" id="mGoal">—</div><p id="mGoalSub">Defina a meta em Ajustes.</p></div>
+  </div></div>
+  <div class="m-only card"><div class="hd"><h2>Atalhos</h2></div><div class="quick">
+    <a href="#campanhas"><span style="background:#2e1d55;color:#c4b5fd"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6L6 10zM16 8a5 5 0 0 1 0 8"/></svg></span>Campanhas</a>
+    <a href="#vendas"><span style="background:#3a1f10;color:#fb923c"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2"/></svg></span>Vendas</a>
+    <a href="#funil"><span style="background:#0c2a3d;color:#38bdf8"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg></span>Funil</a>
+    <a href="#ajustes"><span style="background:#3b1030;color:#f472b6"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/></svg></span>Regras</a>
+  </div></div>
+
+  <div class="kpis" id="dKpis"></div>
+  <div class="kpis2" id="kpis2"></div>
+
+  <div class="row2">
+   <div class="card"><div class="hd"><div><h2>Faturamento</h2><div class="sub" id="chartSub"></div></div>
+     <div class="seg" role="group" aria-label="Gráfico"><button data-c="fat" aria-pressed="true">Faturamento</button><button data-c="vendas" aria-pressed="false">Vendas</button></div></div>
+     <svg id="chart" role="img" aria-label="Gráfico de faturamento"></svg></div>
+   <div class="card"><div class="hd"><h2>Vendas por produto</h2></div><div class="donut" id="donut"></div></div>
+  </div>
+  <div class="row3">
+   <div class="card"><div class="hd"><h2>Melhores anúncios</h2><a class="link" href="#campanhas">Ver todos →</a></div><div class="scroll"><table class="tb" id="topAds"></table></div></div>
+   <div class="card"><div class="hd"><h2>Últimas vendas</h2><a class="link" href="#vendas">Ver todas →</a></div><ul class="feed" id="feed"></ul></div>
+   <div class="card"><div class="hd"><h2>De onde vêm as vendas</h2></div><div class="hbars" id="origem"></div>
+     <div class="hd" style="margin:18px 0 12px"><h2>Forma de pagamento</h2></div><div class="hbars" id="pagto"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CAMPANHAS ============ -->
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;font-weight:700;display:inline-flex;gap:8px;align-items:center}
+.tabs button[aria-pressed=true]{background:var(--p);color:#fff;border-color:var(--p)}
+.tabs em{font-style:normal;font-size:12px;background:#ffffff22;color:inherit;border-radius:999px;padding:1px 8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px}
+.sw{position:relative;width:42px;height:24px;border-radius:99px;background:#3a2f55;border:0;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0003}
+.sw[aria-checked=true]{background:var(--p);box-shadow:0 0 12px #8b5cf688}.sw[aria-checked=true]::after{transform:translateX(18px)}
+.sw:disabled{opacity:.5}
+.swl{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px}
+table.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{font-size:11px;color:var(--mut);font-weight:700;text-align:right;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;text-transform:none;background:#18161e;position:sticky;top:0}
+.tb th button{border:0;background:none;font-weight:700;color:inherit;padding:0;min-height:28px}
+.tb th[aria-sort] button{color:var(--p2)}
+.tb td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tb th:first-child,.tb td:first-child,.tb th:nth-child(2),.tb td:nth-child(2){text-align:left}
+.tb td.nm{min-width:180px;max-width:280px;white-space:normal}.tb td.nm small{display:block;color:var(--mut);font-size:11px}
+.tb tfoot td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
+.tb tr:hover td{background:#8b5cf614}
+.neg{color:var(--bad);font-weight:700}.pos{color:var(--ok);font-weight:700}
+.rb{display:inline-block;min-width:46px;text-align:center;padding:2px 8px;border-radius:8px;font-weight:700}
+.colsbox{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.colsbox label{display:inline-flex;gap:6px;align-items:center;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;min-height:36px}
+.colsbox input{width:16px;height:16px;accent-color:var(--p)}
+.note{color:var(--mut);font-size:13px;margin:10px 2px 0}
+</style>
+<section class="view" id="v-campanhas" hidden>
+ <div class="card">
+  <div class="tabs" role="group" aria-label="Nível">
+   <button data-l="campaign" aria-pressed="false">Campanhas <em id="nC">0</em></button>
+   <button data-l="adset" aria-pressed="false">Conjuntos <em id="nS">0</em></button>
+   <button data-l="ad" aria-pressed="true">Anúncios <em id="nA">0</em></button>
+  </div>
+  <div class="tools">
+   <input class="search" id="q" type="search" placeholder="Buscar pelo nome…" aria-label="Buscar">
+   <span class="swl">Apenas ativos <button class="sw" id="onlyOn" role="switch" aria-checked="false" aria-label="Apenas ativos"></button></span>
+   <button class="chip" id="colsBt" aria-expanded="false">Colunas</button>
+   <button class="chip" id="csv">Copiar CSV</button>
+   <a class="chip" id="verMeta" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=29750393067886268" style="text-decoration:none">Ver na Meta ↗</a>
+  </div>
+  <div class="colsbox" id="colsbox" hidden></div>
+  <div class="scroll"><table class="tb" id="tab"></table></div>
+  <p class="note">O botão liga e desliga de verdade no Meta (pede confirmação). Vendas ligadas ao anúncio pelo utm_content; a campanha também pelo utm_campaign. Diagnóstico pelas regras da aba Ajustes.</p>
+ </div>
+</section>
+
+<!-- ============ VENDAS ============ -->
+<section class="view" id="v-vendas" hidden>
+ <div class="grid">
+  <div class="kpis2" id="vKpis"></div>
+  <div class="card">
+   <div class="tools" id="stF" role="group" aria-label="Status"></div>
+   <div class="scroll"><table class="tb" id="vTab"></table></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ FUNIL ============ -->
+<style>
+.fun{display:grid;gap:10px}
+.fs{display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:14px}
+.fs .t{height:38px;background:#ffffff0d;border-radius:10px;overflow:hidden}.fs .t i{display:flex;align-items:center;height:100%;background:linear-gradient(90deg,var(--p),#c084fc);border-radius:10px;color:#fff;font-weight:700;padding-left:10px;font-size:13px;white-space:nowrap}
+.fs .c{text-align:right;color:var(--mut);font-size:13px}
+.hours{display:flex;align-items:flex-end;gap:3px;height:160px}
+.hours div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.hours i{display:block;width:100%;background:linear-gradient(180deg,#c084fc,#7c3aed);border-radius:4px 4px 0 0;min-height:2px}.hours i.z{background:#2d2347}
+.hours span{font-size:10px;color:var(--mut)}
+@media(max-width:600px){.hours div:nth-child(odd) span{visibility:hidden}.fs{grid-template-columns:90px minmax(0,1fr) 70px}}
+</style>
+<section class="view" id="v-funil" hidden>
+ <div class="grid">
+  <div class="card"><div class="hd"><div><h2>Funil do período</h2><div class="sub">Do anúncio até a venda, com a taxa de passagem de cada etapa.</div></div></div><div class="fun" id="funil"></div></div>
+  <div class="row2">
+   <div class="card"><div class="hd"><div><h2>Melhores horários para vender</h2><div class="sub" id="hrSub">Vendas aprovadas por hora do dia.</div></div></div><div class="hours" id="hours"></div></div>
+   <div class="card"><div class="hd"><h2>Criativos (vídeo)</h2></div><div class="hbars" id="hooks"></div><p class="note">Hook = quem deu play ÷ impressões. Retenção = quem viu 75% ÷ impressões.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ AJUSTES ============ -->
+<style>
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.form input{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--soft)}
+.form small{color:var(--mut);font-weight:400;font-size:12px}
+.saved{color:var(--ok);font-weight:700;font-size:13px}
+</style>
+<section class="view" id="v-ajustes" hidden>
+ <div class="grid">
+  <div class="card"><div class="hd"><div><h2>Notificações de venda</h2><div class="sub" id="pushSt">Carregando…</div></div><button class="chip" id="pushBt" style="background:var(--p);border-color:var(--p);color:#fff">Ativar neste aparelho</button></div>
+   <p class="note" id="iosHint" hidden>No iPhone: abra no Safari, toque em Compartilhar → Adicionar à Tela de Início, abra pelo ícone novo e toque em Ativar.</p>
+   <p class="note">Funciona com o painel na tela inicial, igual à Zuptos: a venda aprovada chega no celular no mesmo segundo do webhook.</p></div>
+  <div class="card"><div class="hd"><h2>Meta e custos</h2><span class="saved" id="saved"></span></div>
+   <div class="form">
+    <label>Meta de faturamento do mês (R$)<input id="cfMeta" type="number" min="0" step="100" inputmode="decimal"><small>Aparece no anel e na barra lateral.</small></label>
+    <label>Taxa da plataforma (%)<input id="cfTaxa" type="number" min="0" step="0.01" inputmode="decimal"><small>Ex.: taxa da Zuptos por venda.</small></label>
+    <label>Taxa fixa por venda (R$)<input id="cfFixa" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Imposto (%)<input id="cfImp" type="number" min="0" step="0.01" inputmode="decimal"><small>Sobre o faturamento.</small></label>
+    <label>Custo do produto (%)<input id="cfCusto" type="number" min="0" step="0.01" inputmode="decimal"><small>Entrega, ferramentas, coprodução.</small></label>
+   </div></div>
+  <div class="card"><div class="hd"><div><h2>Regras do diagnóstico</h2><div class="sub">Método Kevones: dá tempo de rodar, mas corta quem gasta sem vender.</div></div></div>
+   <div class="form">
+    <label>CPA máximo (R$)<input id="cfCpa" type="number" min="0" step="0.5" inputmode="decimal"><small>Gastou isso sem venda → "Sem venda: pausar".</small></label>
+    <label>Custo por checkout máximo (R$)<input id="cfIc" type="number" min="0" step="0.5" inputmode="decimal"><small>Acima disso → alerta de checkout caro.</small></label>
+    <label>ROAS mínimo saudável<input id="cfRoas" type="number" min="0" step="0.05" inputmode="decimal"><small>Abaixo disso, mesmo no lucro → "No limite".</small></label>
+   </div>
+   <p class="note">Os ajustes ficam salvos só neste navegador.</p></div>
+ </div>
+</section>
+</main>
+</div>
+
+<!-- barra inferior do celular -->
+<style>
+.bnav{position:fixed;left:0;right:0;bottom:0;background:#0d0c12f0;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -6px 20px rgba(90,60,160,.08)}
+.bnav a,.bnav button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;border:0;background:none;min-height:48px;align-content:center}
+.bnav a[aria-current=page]{color:var(--p2)}
+.fab{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#7c3aed)!important;color:#fff!important;margin:-26px auto 0;box-shadow:0 8px 20px rgba(124,58,237,.45)}
+.fab svg{width:26px;height:26px}
+@media(min-width:1024px){.bnav{display:none}}
+.sheet{position:fixed;inset:0;background:#05030bcc;display:grid;align-items:end;z-index:9}
+.sheet[hidden]{display:none}
+.sheet .box{background:#15131b;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:8px;max-width:520px;width:100%;margin:0 auto}
+@media(min-width:700px){.sheet{align-items:center}.sheet .box{border-radius:24px}}
+.sheet h3{margin:0 0 6px;font-size:18px}
+.sheet .act{min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:14px;font-weight:700;text-align:left;padding:0 16px;display:flex;gap:12px;align-items:center}
+.sheet .row{display:flex;gap:8px}.sheet .row button{flex:1;min-height:48px;border-radius:14px;font-weight:700;border:0}
+.toast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;max-width:min(92vw,460px);top:16px;transform:translateY(-180%);background:linear-gradient(135deg,#7c3aed,#4c1d95);border:1px solid #a78bfa66;color:#fff;padding:14px 20px;border-radius:16px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .35s;z-index:10;display:flex;gap:12px;align-items:center}
+.toast.show{transform:none}.toast b{display:block;font-size:18px;color:#fff}
+</style>
+<nav class="bnav" aria-label="Menu do celular">
+  <a href="#painel" data-v="painel"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#campanhas" data-v="campanhas"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6L6 10zM16 8a5 5 0 0 1 0 8"/></svg>Campanhas</a>
+  <button class="fab" id="fab" aria-label="Ações rápidas"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <a href="#vendas" data-v="vendas"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2M9 20h.01M18 20h.01"/></svg>Vendas</a>
+  <a href="#funil" data-v="funil"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>Funil</a>
+</nav>
+<div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <h3 id="shT">Ações rápidas</h3>
+  <button class="act" data-a="ref">Atualizar agora</button>
+  <button class="act" data-a="som">Ligar/desligar som de venda</button>
+  <button class="act" data-a="eye">Mostrar/ocultar valores</button>
+  <button class="act" data-a="push">Ativar notificações de venda</button>
+  <button class="act" data-a="ajustes">Ajustes e regras</button>
+  <a class="act" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=29750393067886268" style="text-decoration:none;color:inherit">Criar campanha no Meta ↗</a>
+  <div class="row"><button data-a="x" style="background:var(--soft)">Fechar</button></div>
+</div></div>
+<div class="sheet" id="conf" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="cfT">
+  <h3 id="cfT">Confirmar</h3><p id="cfTx" style="margin:0 0 8px;color:var(--mut)"></p>
+  <div class="row"><button id="cfNo" style="background:var(--soft)">Cancelar</button><button id="cfYes" style="background:var(--p);color:#fff">Confirmar</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<style>
+.login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 50% 0,#3b157088,transparent 70%),#09080c}
+.login[hidden]{display:none}
+.lbox{width:min(100%,380px);display:grid;gap:14px;padding:26px;border-radius:24px;background:linear-gradient(165deg,#1d1b24,#0f0e14);border:1px solid #a855f755;box-shadow:0 0 50px #7c3aed33}
+.logo2{display:flex;gap:10px;align-items:center;font-weight:800;font-size:22px}.logo2 b{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#c084fc);display:grid;place-items:center}
+.lbox label{display:grid;gap:6px;font-weight:600}.lbox input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0e0d12;padding:0 14px;font-size:16px}
+.lbox button{min-height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;font-weight:800;font-size:16px}
+.lbox p{margin:0;color:var(--mut);font-size:14px;min-height:20px}
+</style>
+<div class="login" id="login" hidden><form class="lbox" id="lform"><div class="logo2"><b>S</b>Painel Salute</div>
+ <label>Senha<input id="lpass" type="password" autocomplete="current-password" required></label>
+ <button>Entrar</button><p id="lerr"></p></form></div>
+
+<script>
+{
+const API='';/* URL do Apps Script (termina em /exec) */
+const CONTA='29750393067886268',CID='PainelSaluteLive2026';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let oculto=ls.get('ps_oculto',false);
+const brl=v=>oculto?'R$ •••':(v<0?'−':'')+'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brlK=v=>oculto?'R$ •••':'R$ '+(Math.abs(v)>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+'k':Math.round(v).toLocaleString('pt-BR'));
+const int=v=>Math.round(v).toLocaleString('pt-BR');
+const dec=(v,n=2)=>v.toFixed(n).replace('.',',');
+const pct=v=>dec(v,1)+'%';
+const num=v=>{if(v==null||v==='')return 0;if(typeof v==='number')return v;if(typeof v==='object')return num(v.value);let s=String(v).replace(/[^\d,.-]/g,'');if(s.includes(',')&&s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isNaN(n)?0:n};
+const TZ='America/Rio_Branco';
+const diaRB=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);
+const horaRB=d=>+new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(d);
+const hhmm=d=>new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).format(d);
+const ddmm=d=>new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,day:'2-digit',month:'2-digit'}).format(d);
+const addDia=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const STATUS={ACTIVE:'Ativo',PAUSED:'Pausado',CAMPAIGN_PAUSED:'Pausado pela campanha',ADSET_PAUSED:'Pausado pelo conjunto',DISAPPROVED:'Reprovado',WITH_ISSUES:'Com problema',PENDING_REVIEW:'Em análise',IN_PROCESS:'Processando',ARCHIVED:'Arquivado'};
+const CORES=['#8b5cf6','#c4b5fd','#6d28d9','#f0abfc','#ec4899','#38bdf8','#4b3f66'];
+
+const CFG0={meta:10000,taxa:0,fixa:0,imp:0,custo:0,cpa:30,ic:8,roas:1.3};
+let cfg={...CFG0,...ls.get('ps_cfg',{})};
+let periodo=ls.get('ps_per','hoje'),nivel='ad',ordem={k:'spend',d:-1},soAtivos=false,busca='',graf='fat',stFiltro='todas';
+let cols=ls.get('ps_cols',null);
+let ads=[],vendas=[],metaAt=0,vendasAt=0,mcp=null,pararMeta=null,vistos=null,somOn=false,ctx=null,ocupado=new Set();
+
+/* ---------- datas ---------- */
+function faixa(p=periodo){const h=diaRB(new Date());
+ if(p==='hoje')return[h,h];if(p==='ontem'){const o=addDia(h,-1);return[o,o]}
+ if(p==='7d')return[addDia(h,-6),h];if(p==='30d')return[addDia(h,-29),h];return[h.slice(0,8)+'01',h]}
+function anterior(){const[a,b]=faixa();const n=Math.round((new Date(b)-new Date(a))/864e5)+1;return[addDia(a,-n),addDia(a,-1)]}
+const lblPer={hoje:'hoje',ontem:'ontem','7d':'nos últimos 7 dias',mes:'neste mês','30d':'nos últimos 30 dias'};
+
+/* ---------- leitura ---------- */
+function entradaMeta(){const[a,b]=faixa();const e={ad_account_id:CONTA,level:'ad',limit:1000,
+ fields:['id','name','campaign_id','campaign_name','adset_id','adset_name','effective_status','status','amount_spent','impressions','reach','frequency','cpm','link_click','landing_page_view','omni_initiated_checkout','omni_purchase','video_play_actions','video_p75_watched_actions'],
+ reporting_purpose:['metric_lookup'],include_additional_context:false,advertiser_job:'report_measure_or_look_up',advertiser_request:'quero que o nosso dashboard atualize sozinho a cada 2 ou 3 minutos',client_conversation_id:CID};
+ if(periodo==='hoje')e.date_preset='today';else if(periodo==='ontem')e.date_preset='yesterday';else e.time_range=JSON.stringify({since:a,until:b});return e}
+function lerMeta(p){let e=p&&p.ad_entities!==undefined?p.ad_entities:p;if(typeof e==='string'){try{e=JSON.parse(e)}catch{e=[]}}if(!Array.isArray(e))throw new Error('Resposta do Meta em formato inesperado');
+ return e.map(a=>({id:String(a.id),name:a.name||'(sem nome)',cid:String(a.campaign_id||''),camp:a.campaign_name||'',sid:String(a.adset_id||''),set:a.adset_name||'',status:a.effective_status||'',raw:a.status||'',spend:num(a.amount_spent),impr:num(a.impressions),reach:num(a.reach),clicks:num(a.link_click),lpv:num(a.landing_page_view),ic:num(a.omni_initiated_checkout),pix:num(a.omni_purchase),plays:num(a.video_play_actions),p75:num(a.video_p75_watched_actions)}))}
+function normSt(s){s=String(s||'').toLowerCase();if(/charge/.test(s))return'chargeback';if(/reemb|refund|estorn/.test(s))return'reembolso';if(/aprov|paid|pago|approved|complete/.test(s))return'aprovada';if(/recus|refus|negad|cancel|expir/.test(s))return'recusada';if(/pend|aguard|wait|boleto|pix gerado|gerad/.test(s))return'pendente';return s||'outro'}
+function pagto(raw,ev){let t='';try{const o=JSON.parse(raw);const ach=(x,d=0)=>{if(!x||typeof x!=='object'||d>5)return'';for(const[k,v]of Object.entries(x)){if(/payment.?(method|type)|metodo|forma.?pag|billing.?type/i.test(k)&&typeof v==='string')return v;const r=ach(v,d+1);if(r)return r}return''};t=ach(o)}catch{t=String(raw||'')}
+ t=(t+' '+(ev||'')).toLowerCase();if(/pix/.test(t))return'Pix';if(/cart|card|credit/.test(t))return'Cartão';if(/boleto|billet/.test(t))return'Boleto';return'Não informado'}
+function lerVendas(p){const v=(p&&(p.values||(p.content&&p.content.values)))||[];
+ return v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
+  const tipo=/upsell/i.test(prod+' '+ev)?'upsell':/bump/i.test(prod+' '+ev)?'bump':'principal';
+  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo}}).filter(s=>s.dia)}
+
+function anuncioDa(s){const c=String(s.cont||'').trim();if(c){const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));if(idc){const a=ads.find(a=>a.id===idc);if(a)return a}const nm=ps[0].toLowerCase();const a=ads.find(a=>a.name.toLowerCase()===nm);if(a)return a}return null}
+function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:ad.id};const c=String(s.camp||'');const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));
+ const a=ads.find(a=>(idc&&a.cid===idc)||(ps[0]&&a.camp.toLowerCase()===ps[0].toLowerCase()));return a?{cid:a.cid,sid:'',aid:''}:null}
+
+/* ---------- contas ---------- */
+function custos(fat,n){return fat*(cfg.taxa+cfg.imp+cfg.custo)/100+n*cfg.fixa}
+function resumo(lista){const ap=lista.filter(s=>s.status==='aprovada'),re=lista.filter(s=>s.status==='reembolso'),cb=lista.filter(s=>s.status==='chargeback'),pe=lista.filter(s=>s.status==='pendente'),rc=lista.filter(s=>s.status==='recusada');
+ const soma=a=>a.reduce((t,s)=>t+s.valor,0);const fat=soma(ap);return{ap,re,cb,pe,rc,fat,rv:soma(re)+soma(cb),pend:soma(pe),taxas:custos(fat,ap.length)}}
+function doPeriodo(f=faixa()){return vendas.filter(s=>s.dia>=f[0]&&s.dia<=f[1])}
+function diag(x){if(!x.vendas&&!x.fat){if(x.spend<cfg.cpa)return['Pouco dado','p-mut'];return['Sem venda: pausar','p-bad']}
+ if(x.lucro<0)return['Vendendo no prejuízo','p-bad'];if(x.ic&&cfg.ic&&x.spend/x.ic>cfg.ic&&x.roas<cfg.roas)return['Checkout caro','p-warn'];if(x.roas<cfg.roas)return['No limite','p-warn'];return['Dando lucro','p-ok']}
+
+function linhas(){const pv=doPeriodo();const base=new Map();
+ const chave=a=>nivel==='ad'?a.id:nivel==='adset'?a.sid:a.cid;
+ for(const a of ads){const k=chave(a);if(!base.has(k))base.set(k,{id:k,name:nivel==='ad'?a.name:nivel==='adset'?a.set:a.camp,sub:nivel==='ad'?a.camp+' › '+a.set:nivel==='adset'?a.camp:'',stArr:[],spend:0,impr:0,reach:0,clicks:0,lpv:0,ic:0,plays:0,p75:0,vendas:0,fat:0,bump:0,up:0,taxas:0,rv:0});
+  const l=base.get(k);l.stArr.push(a.status);for(const f of['spend','impr','reach','clicks','lpv','ic','plays','p75'])l[f]+=a[f]}
+ const sem={id:'-',name:'Sem anúncio identificado',sub:'Venda sem utm que bata com o Meta',stArr:[],spend:0,impr:0,reach:0,clicks:0,lpv:0,ic:0,plays:0,p75:0,vendas:0,fat:0,bump:0,up:0,taxas:0,rv:0};
+ for(const s of pv){if(s.status!=='aprovada'&&s.status!=='reembolso'&&s.status!=='chargeback')continue;const m=campDa(s);let l=sem;
+  if(m){const k=nivel==='ad'?m.aid:nivel==='adset'?m.sid:m.cid;if(k&&base.has(k))l=base.get(k)}
+  if(s.status==='aprovada'){if(s.tipo==='principal')l.vendas++;else if(s.tipo==='bump')l.bump++;else l.up++;l.fat+=s.valor;l.taxas+=custos(s.valor,1)}else l.rv+=s.valor}
+ const out=[...base.values()];if(sem.vendas||sem.fat)out.push(sem);
+ for(const x of out){x.status=x.stArr.includes('ACTIVE')?'ACTIVE':x.stArr[0]||'';x.lucro=x.fat-x.rv-x.taxas-x.spend;x.roas=x.spend?x.fat/x.spend:0;x.cpa=x.vendas?x.spend/x.vendas:0;x.ctr=x.impr?x.clicks/x.impr*100:0;x.cpc=x.clicks?x.spend/x.clicks:0;x.cpm=x.impr?x.spend/x.impr*1000:0;x.freq=x.reach?x.impr/x.reach:0;x.cic=x.ic?x.spend/x.ic:0;x.margem=x.fat?x.lucro/x.fat*100:0;x.roi=x.spend?x.lucro/x.spend*100:0;x.hook=x.impr?x.plays/x.impr*100:0;x.lpic=x.lpv?x.ic/x.lpv*100:0;x.conv=x.lpv?x.vendas/x.lpv*100:0;x.dg=x.id==='-'?['—','p-mut']:diag(x)}
+ return out}
+
+/* ---------- colunas ---------- */
+const COLS=[['status','Veiculação',0],['spend','Gasto',1],['lucro','Lucro',1],['roas','ROAS',1],['vendas','Vendas',1],['cpa','CPA',1],['fat','Faturamento',1],['dg','Diagnóstico',1],['margem','Margem',1],['roi','ROI',0],['ctr','CTR',1],['cpc','CPC',1],['cpm','CPM',1],['freq','Frequência',0],['hook','Hook',0],['clicks','Cliques',0],['lpv','Página',1],['ic','Checkout (IC)',1],['cic','Custo/IC',1],['lpic','Página→IC',0],['conv','Conv. página',0],['bump','Order bumps',1],['up','Upsells',1]];
+if(!cols)cols=COLS.filter(c=>c[2]).map(c=>c[0]);
+function cel(k,x){switch(k){
+ case'status':return x.status?`<span class="pill ${x.status==='ACTIVE'?'p-ok':'p-mut'}">${esc(STATUS[x.status]||x.status)}</span>`:'';
+ case'spend':case'fat':case'cpa':case'cpc':case'cpm':case'cic':return x[k]?esc(brl(x[k])):'—';
+ case'lucro':return`<span class="${x.lucro<0?'neg':'pos'}">${esc(brl(x.lucro))}</span>`;
+ case'roas':return x.spend?`<span class="rb ${x.roas>=cfg.roas?'p-ok':x.roas>=1?'p-warn':'p-bad'}">${dec(x.roas)}</span>`:'—';
+ case'dg':return`<span class="pill ${x.dg[1]}">${esc(x.dg[0])}</span>`;
+ case'margem':case'roi':case'ctr':case'hook':case'lpic':case'conv':return x[k]||x.spend?pct(x[k]):'—';
+ case'freq':return x.freq?dec(x.freq):'—';default:return int(x[k]||0)}}
+
+/* ---------- desenho ---------- */
+function render(){const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
+function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
+
+function totais(){const r=resumo(doPeriodo());const g=ads.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','ic','reach'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,ic:0,reach:0});
+ const n=r.ap.filter(s=>s.tipo==='principal').length;const lucro=r.fat-r.rv-r.taxas-g.spend;return{...r,...g,n,lucro}}
+function var_(a,b){if(!b)return'';const d=(a-b)/b*100;return`<span class="${d>=0?'up':'dn'}">${d>=0?'↑':'↓'} ${dec(Math.abs(d),1)}%</span> vs período anterior`}
+
+function rPainel(){const T=totais(),A=resumo(doPeriodo(anterior()));const nA=A.ap.filter(s=>s.tipo==='principal').length;
+ const roas=T.spend?T.fat/T.spend:0,cpa=T.n?T.spend/T.n:0,tm=T.ap.length?T.fat/T.ap.length:0,aprov=(T.ap.length+T.pe.length+T.rc.length)?T.ap.length/(T.ap.length+T.pe.length+T.rc.length)*100:0;
+ const ic=(p,c)=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+ const liq=T.fat-T.rv,loss=T.lucro<0;
+ const H=$('hero');H.classList.toggle('loss',loss); $('heroLab').textContent=(loss?'Prejuízo':'Lucro')+' no período';
+ $('heroIc').innerHTML=ic(loss?'<path d="M3 7l6 6 4-4 8 8M21 11v6h-6"/>':'<path d="M3 17l6-6 4 4 8-8M21 13V7h-6"/>');
+ $('heroBig').innerHTML=oculto?'R$ •••':`${loss?'−':''}<small>R$</small>${esc(Math.abs(T.lucro).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}))}`;
+ $('heroMeta').innerHTML=`<span>Margem <b>${T.fat?esc(pct(T.lucro/T.fat*100)):'—'}</b></span><span>ROAS <b>${T.spend?dec(roas)+'x':'—'}</b></span><span>ROI <b>${T.spend?esc(pct(T.lucro/T.spend*100)):'—'}</b></span><span>Faturamento <b>${esc(brl(T.fat))}</b></span>`;
+ desenhaHero();
+ $('dKpis').innerHTML=[
+  ['Faturamento líquido',brl(liq),var_(T.fat,A.fat)||'só vendas aprovadas, menos reembolsos','<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',''],
+  ['Gasto com anúncios',brl(T.spend),`${int(T.clicks)} cliques · CTR ${T.impr?pct(T.clicks/T.impr*100):'—'}`,'<path d="M3 10v4h3l6 4V6L6 10z"/>',''],
+  ['Taxas e impostos',T.taxas?'−'+brl(T.taxas):brl(0),`plataforma ${dec(cfg.taxa,1)}% · imposto ${dec(cfg.imp,1)}% · custo ${dec(cfg.custo,1)}%`,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',T.taxas?'neg':''],
+  ['Vendas',int(T.n),var_(T.n,nA)||`CPA ${cpa?brl(cpa):'—'}`,'<path d="M3 4h2l2.4 11h11L21 7H6.2"/>','']
+ ].map(([l,v,sub,pth,cl])=>`<div class="kpi"><div class="kh"><span class="bub">${ic(pth)}</span><small>${l}</small></div><span class="num ${cl}">${esc(v)}</span><div class="chg">${sub}</div></div>`).join('');
+ const k2=[['ROAS',T.spend?dec(roas):'—'],['CPA',cpa?brl(cpa):'—'],['ROI',T.spend?pct(T.lucro/T.spend*100):'—'],['Ticket médio',tm?brl(tm):'—'],['Checkouts (IC)',int(T.ic)+(T.ic?' · '+brl(T.spend/T.ic):'')],['Taxa de aprovação',(T.ap.length+T.pe.length+T.rc.length)?pct(aprov):'—'],['Pendentes',brl(T.pend)],['Reembolsos + chargeback',brl(T.rv)],['Order bumps',int(T.ap.filter(s=>s.tipo==='bump').length)],['Upsells',int(T.ap.filter(s=>s.tipo==='upsell').length)],['Custo por página',T.lpv?brl(T.spend/T.lpv):'—'],['Custo por clique',T.clicks?brl(T.spend/T.clicks):'—']];
+ $('kpis2').innerHTML=k2.map(([l,v])=>`<div class="kpi"><small>${esc(l)}</small><span class="num">${esc(v)}</span></div>`).join('');
+ const pr=new Map();for(const x of T.ap){const k=x.prod||'Produto';const o=pr.get(k)||{n:0,v:0,pl:new Set()};o.n++;o.v+=x.valor;o.pl.add(x.plat);pr.set(k,o)}
+ const PI=['<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>','<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6l2-3M14 6l2-3"/>','<path d="M12 3c4 5 5 8 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-7 1-10z"/>'];
+ const top4=[...pr].sort((a,b)=>b[1].v-a[1].v).slice(0,4);$('prods').hidden=!top4.length;
+ $('prods').innerHTML=top4.map(([k,o],i)=>`<a class="prod" href="#vendas"><span class="bub">${ic(PI[i%4])}</span><span><b>${esc(k)}</b><small>${o.n} venda${o.n===1?'':'s'} · ${esc(brl(o.v))} · ${esc([...o.pl].filter(Boolean).join(', ')||'—')}</small></span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>`).join('');
+ desenhaGraf();rDonut(T.ap);
+ const top=linhasNivel('ad').filter(x=>x.id!=='-'&&(x.spend||x.vendas)).sort((a,b)=>b.lucro-a.lucro).slice(0,6);
+ $('topAds').innerHTML=`<thead><tr><th>Anúncio</th><th>Diagnóstico</th><th>Gasto</th><th>Vendas</th><th>Lucro</th></tr></thead><tbody>${top.length?top.map(x=>`<tr><td class="nm">${esc(x.name)}<small>${esc(x.sub)}</small></td><td><span class="pill ${x.dg[1]}">${esc(x.dg[0])}</span></td><td>${esc(brl(x.spend))}</td><td>${int(x.vendas)}</td><td class="${x.lucro<0?'neg':'pos'}">${esc(brl(x.lucro))}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">${metaAt?'Nenhum anúncio gastou neste período.':'Carregando…'}</td></tr>`}</tbody>`;
+ const ult=doPeriodo().slice().sort((a,b)=>b.ts-a.ts).slice(0,6);
+ $('feed').innerHTML=ult.length?ult.map(itemVenda).join(''):`<li><span></span><span class="empty">${vendasAt?'Nenhuma venda neste período ainda.':'Carregando as vendas…'}</span><span></span></li>`;
+ barrasH('origem',agrupa(T.ap,s=>s.src||'(sem utm_source)'));barrasH('pagto',agrupa(T.ap,s=>s.pag))}
+function linhasNivel(n){const o=nivel;nivel=n;const r=linhas();nivel=o;return r}
+function agrupa(l,f){const m=new Map();for(const s of l){const k=f(s);m.set(k,(m.get(k)||0)+s.valor)}return[...m].sort((a,b)=>b[1]-a[1])}
+function barrasH(id,arr){const mx=Math.max(1,...arr.map(a=>a[1]));$(id).innerHTML=arr.length?arr.slice(0,6).map(([k,v])=>`<div class="hb"><span>${esc(k)}</span><span class="num">${esc(brl(v))}</span><div class="t"><i style="width:${v/mx*100}%"></i></div></div>`).join(''):'<div class="empty">Sem vendas aprovadas no período.</div>'}
+const STL={aprovada:['Aprovada','p-ok'],pendente:['Pendente','p-warn'],reembolso:['Reembolso','p-bad'],chargeback:['Chargeback','p-bad'],recusada:['Recusada','p-mut']};
+function itemVenda(s){const st=STL[s.status]||[s.status,'p-mut'];const ad=anuncioDa(s);const ini=(s.prod||'P').trim().slice(0,2).toUpperCase();
+ return`<li><span class="av">${esc(ini)}</span><span>${esc(s.prod||'Produto')}<small>${esc((periodo==='hoje'||periodo==='ontem'?hhmm(s.ts):ddmm(s.ts)+' '+hhmm(s.ts))+' · '+(ad?ad.name:s.cont?s.cont.split('|')[0]:s.src||'sem anúncio'))}</small></span><span class="r"><span class="num ${s.status==='reembolso'||s.status==='chargeback'?'neg':''}">${esc(brl(s.valor))}</span><span class="pill ${st[1]}">${esc(st[0])}</span></span></li>`}
+
+function serie(){const ap=doPeriodo().filter(s=>s.status==='aprovada');const[a,b]=faixa();let rot,dias;
+ if(a===b){rot=[...Array(24)].map((_,h)=>h+'h');return{rot,fat:rot.map((_,h)=>ap.filter(s=>horaRB(s.ts)===h).reduce((t,s)=>t+s.valor,0)),n:rot.map((_,h)=>ap.filter(s=>horaRB(s.ts)===h&&s.tipo==='principal').length)}}
+ dias=[];for(let d=a;d<=b;d=addDia(d,1))dias.push(d);rot=dias.map(d=>d.slice(8)+'/'+d.slice(5,7));
+ return{rot,fat:dias.map(d=>ap.filter(s=>s.dia===d).reduce((t,s)=>t+s.valor,0)),n:dias.map(d=>ap.filter(s=>s.dia===d&&s.tipo==='principal').length)}}
+function sparkPts(){const s=serie();return{fat:s.fat,n:s.n}}
+function spark(v,c){if(!v.length||!v.some(x=>x))return'';const mx=Math.max(...v),w=100,h=40;const pts=v.map((y,i)=>`${(i/(v.length-1||1)*w).toFixed(1)},${(h-y/mx*(h-4)-2).toFixed(1)}`).join(' ');
+ return`<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+function desenhaGraf(){const svg=$('chart');if(!svg||!svg.clientWidth)return;const s=serie(),v=graf==='fat'?s.fat:s.n,W=svg.clientWidth,H=240,L=48,B=24,R=8,T=12;
+ const mx=Math.max(1,...v),n=v.length,x=i=>L+(n<2?0:i/(n-1))*(W-L-R),y=val=>T+(1-val/mx)*(H-T-B);
+ const tot=v.reduce((a,b)=>a+b,0);$('chartSub').textContent=(graf==='fat'?brl(tot):int(tot)+' vendas')+' '+lblPer[periodo]+(n===24?', por hora':', por dia');
+ let p='';for(let i=0;i<n;i++){if(!i){p+=`M${x(0)},${y(v[0])}`;continue}const cx=(x(i-1)+x(i))/2;p+=` C${cx},${y(v[i-1])} ${cx},${y(v[i])} ${x(i)},${y(v[i])}`}
+ const grid=[0,.5,1].map(f=>`<line x1="${L}" x2="${W-R}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="#2d2347"/><text x="${L-6}" y="${y(mx*f)+4}" text-anchor="end" font-size="11" fill="#a89cc8">${esc(graf==='fat'?brlK(mx*f):int(mx*f))}</text>`).join('');
+ const step=Math.ceil(n/Math.max(2,Math.floor((W-L)/48)));const lab=s.rot.map((r,i)=>i%step?'':`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#a89cc8">${esc(r)}</text>`).join('');
+ const im=v.indexOf(mx);const pk=tot?`<circle cx="${x(im)}" cy="${y(v[im])}" r="5" fill="#7c3aed" stroke="#fff" stroke-width="2"/><rect x="${Math.min(Math.max(x(im)-44,L),W-R-88)}" y="${Math.max(y(v[im])-34,0)}" width="88" height="24" rx="8" fill="#7c3aed"/><text x="${Math.min(Math.max(x(im),L+44),W-R-44)}" y="${Math.max(y(v[im])-18,16)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${esc(graf==='fat'?brlK(v[im]):int(v[im])+' vendas')}</text>`:'';
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><linearGradient id="ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".55"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></linearGradient></defs>${grid}${n?`<path d="${p} L${x(n-1)},${H-B} L${x(0)},${H-B}Z" fill="url(#ar)"/><path d="${p}" fill="none" stroke="#c084fc" stroke-width="2.5" style="filter:drop-shadow(0 0 6px #a855f7)"/>`:''}${lab}${pk}`}
+function desenhaHero(){const svg=$('heroLine');if(!svg||!svg.clientWidth)return;const s=serie(),v=s.fat,W=svg.clientWidth,Hh=svg.clientHeight||150,n=v.length,mx=Math.max(1,...v);
+ const loss=$('hero').classList.contains('loss'),c=loss?'#fb7185':'#c084fc',g=loss?'#e11d48':'#a855f7';
+ const x=i=>4+(n<2?0:i/(n-1))*(W-12),y=val=>Hh-8-(val/mx)*(Hh-24);let p='';
+ for(let i=0;i<n;i++){if(!i){p=`M${x(0)},${y(v[0])}`;continue}const cx=(x(i-1)+x(i))/2;p+=` C${cx},${y(v[i-1])} ${cx},${y(v[i])} ${x(i)},${y(v[i])}`}
+ const last=n-1;$('heroCap').textContent='faturamento por '+(n===24?'hora':'dia');
+ svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+ svg.innerHTML=n?`<defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${g}" stop-opacity=".45"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></linearGradient></defs><path d="${p} L${x(last)},${Hh} L${x(0)},${Hh}Z" fill="url(#hg)"/><path d="${p}" fill="none" stroke="${g}" stroke-width="7" opacity=".35" style="filter:blur(6px)"/><path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="${x(last)}" cy="${y(v[last])}" r="9" fill="${g}" opacity=".35"/><circle cx="${x(last)}" cy="${y(v[last])}" r="5" fill="${c}" stroke="#fff" stroke-width="2"/>`:''}
+const ro=new ResizeObserver(()=>{desenhaGraf();desenhaHero()});ro.observe($('chart'));ro.observe($('heroLine'));
+function rDonut(ap){const g=agrupa(ap,s=>s.prod||'Produto');const tot=g.reduce((t,a)=>t+a[1],0);let top=g.slice(0,5);if(g.length>5)top.push(['Outros',g.slice(5).reduce((t,a)=>t+a[1],0)]);
+ if(!tot){$('donut').innerHTML='<div class="empty" style="grid-column:1/-1">Sem vendas aprovadas no período.</div>';return}
+ let a0=0;const R=60,C=2*Math.PI*R;const arcs=top.map(([k,v],i)=>{const f=v/tot,s=`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${CORES[i]}" stroke-width="26" stroke-dasharray="${f*C} ${C}" stroke-dashoffset="${-a0*C}" transform="rotate(-90 75 75)"/>`;a0+=f;return s}).join('');
+ $('donut').innerHTML=`<svg viewBox="0 0 150 150" role="img" aria-label="Vendas por produto">${arcs}<text x="75" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#f4f0ff">${esc(brlK(tot))}</text><text x="75" y="90" text-anchor="middle" font-size="10" fill="#a89cc8">faturamento</text></svg><ul class="leg">${top.map(([k,v],i)=>`<li><i style="background:${CORES[i]}"></i><span>${esc(k)}</span><b>${pct(v/tot*100)}</b></li>`).join('')}</ul>`}
+
+function rTabela(){let r=linhas();const cnt=n=>new Set(ads.map(a=>n==='ad'?a.id:n==='adset'?a.sid:a.cid)).size;$('nC').textContent=cnt('campaign');$('nS').textContent=cnt('adset');$('nA').textContent=cnt('ad');
+ if(soAtivos)r=r.filter(x=>x.status==='ACTIVE');if(busca)r=r.filter(x=>(x.name+' '+x.sub).toLowerCase().includes(busca));
+ r=r.filter(x=>x.spend||x.vendas||x.status==='ACTIVE');
+ r.sort((a,b)=>{const k=ordem.k;const va=k==='dg'?a.dg[0]:k==='name'?a.name:a[k],vb=k==='dg'?b.dg[0]:k==='name'?b.name:b[k];return(va>vb?1:va<vb?-1:0)*ordem.d});
+ const vis=COLS.filter(c=>cols.includes(c[0]));
+ const th=(k,l)=>`<th${ordem.k===k?` aria-sort="${ordem.d>0?'ascending':'descending'}"`:''}><button data-s="${k}">${l}${ordem.k===k?(ordem.d>0?' ↑':' ↓'):''}</button></th>`;
+ const tot=r.reduce((t,x)=>{for(const f of['spend','fat','lucro','vendas','clicks','lpv','ic','impr','bump','up'])t[f]+=x[f];return t},{spend:0,fat:0,lucro:0,vendas:0,clicks:0,lpv:0,ic:0,impr:0,bump:0,up:0});
+ const nomeN={ad:'anúncios',adset:'conjuntos',campaign:'campanhas'}[nivel];
+ const ft=k=>({spend:brl(tot.spend),fat:brl(tot.fat),lucro:brl(tot.lucro),vendas:int(tot.vendas),roas:tot.spend?dec(tot.fat/tot.spend):'—',cpa:tot.vendas?brl(tot.spend/tot.vendas):'—',clicks:int(tot.clicks),lpv:int(tot.lpv),ic:int(tot.ic),cic:tot.ic?brl(tot.spend/tot.ic):'—',ctr:tot.impr?pct(tot.clicks/tot.impr*100):'—',bump:int(tot.bump),up:int(tot.up),margem:tot.fat?pct(tot.lucro/tot.fat*100):'—'})[k]||'';
+ $('tab').innerHTML=`<thead><tr><th></th>${th('name','Nome')}${vis.map(c=>th(c[0],c[1])).join('')}</tr></thead><tbody>${r.length?r.map(x=>{const pode=x.id!=='-',on=x.status==='ACTIVE'||(x.stArr.includes('ACTIVE'));
+  return`<tr><td>${pode?`<button class="sw" role="switch" aria-checked="${on}" aria-label="${on?'Pausar':'Ativar'} ${esc(x.name)}" data-t="${esc(x.id)}" ${ocupado.has(x.id)?'disabled':''}></button>`:''}</td><td class="nm">${esc(x.name)}<small>${esc(x.sub)}</small></td>${vis.map(c=>`<td>${cel(c[0],x)}</td>`).join('')}</tr>`}).join(''):`<tr><td colspan="${vis.length+2}" class="empty">${metaAt?'Nada encontrado neste período.':'Carregando…'}</td></tr>`}</tbody>
+  <tfoot><tr><td></td><td>Total (${r.length} ${nomeN})</td>${vis.map(c=>`<td>${esc(ft(c[0]))}</td>`).join('')}</tr></tfoot>`;
+ $('colsbox').innerHTML=COLS.map(c=>`<label><input type="checkbox" value="${c[0]}" ${cols.includes(c[0])?'checked':''}>${c[1]}</label>`).join('')}
+
+function rVendas(){const pv=doPeriodo(),R=resumo(pv);const tot=pv.length;
+ $('vKpis').innerHTML=[['Aprovadas',int(R.ap.length)+' · '+brl(R.fat)],['Pendentes',int(R.pe.length)+' · '+brl(R.pend)],['Recusadas',int(R.rc.length)],['Reembolsos',int(R.re.length)],['Chargebacks',int(R.cb.length)],['Aprovação',(R.ap.length+R.pe.length+R.rc.length)?pct(R.ap.length/(R.ap.length+R.pe.length+R.rc.length)*100):'—']].map(([l,v])=>`<div class="kpi"><small>${l}</small><span class="num">${esc(v)}</span></div>`).join('');
+ const sts=['todas','aprovada','pendente','recusada','reembolso','chargeback'];
+ $('stF').innerHTML=sts.map(s=>`<button class="chip" data-st="${s}" aria-pressed="${stFiltro===s}">${s==='todas'?'Todas ('+tot+')':esc(STL[s][0])+' ('+pv.filter(x=>x.status===s).length+')'}</button>`).join('');
+ const l=pv.filter(s=>stFiltro==='todas'||s.status===stFiltro).sort((a,b)=>b.ts-a.ts);
+ $('vTab').innerHTML=`<thead><tr><th>Quando</th><th>Produto</th><th>Status</th><th>Valor</th><th>Pagamento</th><th>Tipo</th><th>Plataforma</th><th>Anúncio / origem</th><th>Campanha</th></tr></thead><tbody>${l.length?l.slice(0,300).map(s=>{const st=STL[s.status]||[s.status,'p-mut'];const ad=anuncioDa(s);
+  return`<tr><td>${esc(ddmm(s.ts)+' '+hhmm(s.ts))}</td><td class="nm">${esc(s.prod)}</td><td><span class="pill ${st[1]}">${esc(st[0])}</span></td><td>${esc(brl(s.valor))}</td><td>${esc(s.pag)}</td><td>${s.tipo==='principal'?'Principal':s.tipo==='bump'?'Order bump':'Upsell'}</td><td>${esc(s.plat)}</td><td class="nm">${esc(ad?ad.name:(s.cont||s.src||'—'))}</td><td class="nm">${esc(ad?ad.camp:s.camp||'—')}</td></tr>`}).join(''):`<tr><td colspan="9" class="empty">${vendasAt?'Nenhuma venda com esse filtro no período.':'Carregando as vendas…'}</td></tr>`}</tbody>`}
+
+function rFunil(){const T=totais();const et=[['Impressões',T.impr],['Cliques no link',T.clicks],['Viu a página',T.lpv],['Checkout (IC)',T.ic],['Vendas',T.n]];const mx=Math.max(1,et[0][1]);
+ $('funil').innerHTML=et.map(([l,v],i)=>{const w=i?Math.max(v/mx*100,v?6:0):100;const pass=i&&et[i-1][1]?pct(v/et[i-1][1]*100)+' passam':'';return`<div class="fs"><span>${l}</span><div class="t"><i style="width:${w}%">${int(v)}</i></div><span class="c">${pass}</span></div>`}).join('');
+ const ap=vendas.filter(s=>s.status==='aprovada'&&s.dia>=faixa()[0]&&s.dia<=faixa()[1]);const h=[...Array(24)].map((_,i)=>ap.filter(s=>horaRB(s.ts)===i).length);const hm=Math.max(1,...h);const best=h.indexOf(Math.max(...h));
+ $('hrSub').textContent=ap.length?`Pico às ${best}h ${lblPer[periodo]} (${h[best]} venda${h[best]===1?'':'s'}). Bom horário para olhar as campanhas.`:'Ainda sem vendas aprovadas no período.';
+ $('hours').innerHTML=h.map((v,i)=>`<div title="${i}h: ${v} venda${v===1?'':'s'}"><i class="${v?'':'z'}" style="height:${v?Math.max(4,v/hm*100):2}%"></i><span>${i}</span></div>`).join('');
+ const vid=linhasNivel('ad').filter(x=>x.impr>200&&x.plays).sort((a,b)=>b.hook-a.hook).slice(0,6);
+ $('hooks').innerHTML=vid.length?vid.map(x=>`<div class="hb"><span>${esc(x.name)}</span><span class="num">Hook ${pct(x.hook)} · Ret. ${pct(x.impr?x.p75/x.impr*100:0)}</span><div class="t"><i style="width:${Math.min(100,x.hook)}%"></i></div></div>`).join(''):'<div class="empty">Sem anúncios de vídeo com mais de 200 impressões no período.</div>'}
+
+function rMeta(){const h=diaRB(new Date());const m=vendas.filter(s=>s.status==='aprovada'&&s.dia>=h.slice(0,8)+'01').reduce((t,s)=>t+s.valor,0);const p=cfg.meta?Math.min(100,m/cfg.meta*100):0;
+ $('sGoal').textContent=cfg.meta?`${brlK(m)} / ${brlK(cfg.meta)}`:'Sem meta';$('sGoalBar').style.width=p+'%';
+ $('mGoal').textContent=cfg.meta?`${brl(m)}`:'—';$('mGoalSub').textContent=cfg.meta?`de ${brl(cfg.meta)} · faltam ${brl(Math.max(0,cfg.meta-m))}`:'Defina a meta em Ajustes.';
+ $('mPct').textContent=Math.round(p)+'%';$('mRing').setAttribute('stroke-dashoffset',String(289*(1-p/100)))}
+
+function frescor(){const f=t=>{if(!t)return'aguardando';const s=Math.round((Date.now()-t)/1000);return s<60?'agora':`há ${Math.round(s/60)} min`};
+ $('fresh').textContent=!mcp?'Entre com a senha para ver os dados.':`Vendas ${f(vendasAt)} · Meta ${f(metaAt)} · ao vivo (vendas a cada 15 s, Meta a cada 1 min)`}
+setInterval(frescor,15000);
+
+/* ---------- servidor (Apps Script) ---------- */
+let senha=ls.get('ps_senha',''),tMeta=null,tVendas=null,carregandoM=false;
+async function api(params){const u=new URL(API);for(const[k,v]of Object.entries({...params,senha}))u.searchParams.set(k,v);const r=await fetch(u,{cache:'no-store'});const j=await r.json();if(j.erro)throw new Error(j.erro);return j}
+async function apiPost(body){const r=await fetch(API,{method:'POST',body:JSON.stringify({...body,senha})});const j=await r.json();if(j.erro)throw new Error(j.erro);return j}
+function erro(onde,msg){const el=$(onde);if(!msg){el.hidden=true;return}el.hidden=false;el.textContent=msg}
+async function carregarMeta(){if(carregandoM||!mcp)return;carregandoM=true;const p=periodo,[a,b]=faixa();
+ try{const j=await api({acao:'meta',ini:a,fim:b});if(p===periodo){ads=lerMeta(j);metaAt=j.at||Date.now();erro('errMeta')}}
+ catch(e){if(e.message==='senha'){carregandoM=false;sair();return}erro('errMeta','Meta: '+e.message+'. Tento de novo em 1 minuto.')}
+ carregandoM=false;render()}
+async function carregarVendas(){if(!mcp)return;try{const j=await api({acao:'vendas'});vendas=lerVendas(j);vendasAt=j.at||Date.now();erro('errVendas');avisarNovas()}
+ catch(e){if(e.message==='senha'){sair();return}erro('errVendas','Vendas: '+e.message+'. Tento de novo em 15 segundos.')}render()}
+function vigiarMeta(){clearInterval(tMeta);carregarMeta();tMeta=setInterval(()=>{if(!document.hidden)carregarMeta()},60000)}
+function vigiarVendas(){clearInterval(tVendas);carregarVendas();tVendas=setInterval(()=>{if(!document.hidden)carregarVendas()},15000)}
+async function atualizar(){if(!mcp)return;$('fresh').textContent='Atualizando…';await Promise.all([carregarMeta(),carregarVendas()])}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp){carregarVendas();if(Date.now()-metaAt>30000)carregarMeta()}});
+
+/* ---------- ligar / pausar ---------- */
+let pend=null;
+function pedir(id){const r=linhas().find(x=>x.id===id);if(!r)return;const on=r.stArr.includes('ACTIVE');const tipo={ad:'o anúncio',adset:'o conjunto',campaign:'a campanha'}[nivel];
+ pend={id,on,tipo:nivel==='adset'?'ad_set':nivel};$('cfT').textContent=on?'Pausar no Meta?':'Ativar no Meta?';
+ $('cfTx').textContent=on?`Vou pausar ${tipo} "${r.name}" agora. Ele para de gastar.`:`Vou ativar ${tipo} "${r.name}". Ele volta a gastar${nivel!=='campaign'?' (se o nível de cima também estiver ativo)':''}.`;
+ $('cfYes').textContent=on?'Pausar':'Ativar';$('conf').hidden=false;$('cfYes').focus()}
+$('cfNo').onclick=()=>{$('conf').hidden=true;pend=null};
+$('cfYes').onclick=async()=>{$('conf').hidden=true;if(!pend||!mcp)return;const{id,on,tipo}=pend;pend=null;ocupado.add(id);render();
+ const base={ad_account_id:CONTA,entity_id:id,entity_type:tipo,client_conversation_id:CID,advertiser_job:'update_existing_campaigns',advertiser_request:on?'pausar pelo painel':'ativar pelo painel'};
+ try{await apiPost({acao:'status',id,status:on?'PAUSED':'ACTIVE'});
+  for(const a of ads){const k=tipo==='ad'?a.id:tipo==='ad_set'?a.sid:a.cid;if(k===id)a.status=on?'PAUSED':'ACTIVE'}
+  aviso(on?'Pausado no Meta':'Ativado no Meta','A tabela confirma em até 1 minuto.')}
+ catch(e){aviso('Não deu certo',(e&&e.message)||'O Meta recusou a mudança.')}
+ ocupado.delete(id);render();setTimeout(()=>{if(mcp)vigiarMeta()},4000)};
+
+/* ---------- avisos de venda ---------- */
+function aviso(t,s){const T=$('toast');T.innerHTML=`<div><b>${esc(t)}</b>${esc(s)}</div>`;T.classList.add('show');clearTimeout(aviso.t);aviso.t=setTimeout(()=>T.classList.remove('show'),7000)}
+function avisarNovas(){const k=s=>(s.id||s.ts.getTime())+'|'+s.status;const ch=vendas.filter(s=>s.status==='aprovada').map(k);
+ if(vistos===null){vistos=new Set(ch);return}const nv=vendas.filter(s=>s.status==='aprovada'&&!vistos.has(k(s)));ch.forEach(x=>vistos.add(x));
+ nv.forEach((s,i)=>setTimeout(()=>{aviso('Venda aprovada! '+brl(s.valor),(s.prod||'Produto')+' · '+s.plat);tocar();document.title='Venda! '+brl(s.valor);setTimeout(()=>document.title='Painel Salute',8000)},i*8000))}
+function tocar(){if(!somOn||!ctx)return;try{[880,1320,1760].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);const t=ctx.currentTime+i*.15;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.35)})}catch{}}
+
+/* ---------- controles ---------- */
+function setSom(){somOn=!somOn;$('som').setAttribute('aria-pressed',somOn);if(somOn){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();tocar()}catch{}}aviso(somOn?'Som de venda ligado':'Som de venda desligado','Deixe esta aba aberta para ouvir.')}
+function setEye(){oculto=!oculto;ls.set('ps_oculto',oculto);$('eye').setAttribute('aria-pressed',oculto);render()}
+$('som').onclick=setSom;$('eye').onclick=setEye;$('ref').onclick=atualizar;$('eye').setAttribute('aria-pressed',oculto);
+$('per').value=periodo;$('per').onchange=e=>{periodo=e.target.value;ls.set('ps_per',periodo);ads=[];metaAt=0;render();if(mcp)vigiarMeta()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{graf=b.dataset.c;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));desenhaGraf()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{nivel=b.dataset.l;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));rTabela()});
+$('q').oninput=e=>{busca=e.target.value.trim().toLowerCase();rTabela()};
+$('onlyOn').onclick=()=>{soAtivos=!soAtivos;$('onlyOn').setAttribute('aria-checked',soAtivos);rTabela()};
+$('colsBt').onclick=()=>{const b=$('colsbox');b.hidden=!b.hidden;$('colsBt').setAttribute('aria-expanded',!b.hidden)};
+$('colsbox').onchange=e=>{const v=e.target.value;cols=e.target.checked?[...cols,v]:cols.filter(c=>c!==v);ls.set('ps_cols',cols);rTabela()};
+$('tab').onclick=e=>{const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;ordem=ordem.k===k?{k,d:-ordem.d}:{k,d:-1};rTabela();return}const t=e.target.closest('[data-t]');if(t&&!t.disabled)pedir(t.dataset.t)};
+$('stF').onclick=e=>{const b=e.target.closest('[data-st]');if(b){stFiltro=b.dataset.st;rVendas()}};
+$('csv').onclick=async()=>{const vis=COLS.filter(c=>cols.includes(c[0]));const r=linhas();const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+ const txt=[['Nome',...vis.map(c=>c[1])].map(q).join(';'),...r.map(x=>[x.name,...vis.map(c=>c[0]==='dg'?x.dg[0]:c[0]==='status'?(STATUS[x.status]||x.status):typeof x[c[0]]==='number'?dec(x[c[0]]):x[c[0]])].map(q).join(';'))].join('\n');
+ try{await navigator.clipboard.writeText(txt);aviso('CSV copiado','Cole no Google Planilhas ou no Excel.')}catch{aviso('Não consegui copiar','Seu navegador bloqueou a área de transferência.')}};
+const F={cfMeta:'meta',cfTaxa:'taxa',cfFixa:'fixa',cfImp:'imp',cfCusto:'custo',cfCpa:'cpa',cfIc:'ic',cfRoas:'roas'};
+for(const[id,k]of Object.entries(F)){$(id).value=cfg[k];$(id).oninput=e=>{cfg[k]=Math.max(0,num(e.target.value));ls.set('ps_cfg',cfg);$('saved').textContent='Salvo';clearTimeout(F.t);F.t=setTimeout(()=>$('saved').textContent='',1500);rMeta()}}
+$('fab').onclick=()=>{$('sheet').hidden=false};
+$('sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(e.target===$('sheet')||a)$('sheet').hidden=true;if(!a)return;({ref:atualizar,som:setSom,eye:setEye,push:ativarPush,ajustes:()=>location.hash='ajustes',x:()=>{}})[a.dataset.a]()};
+$('conf').onclick=e=>{if(e.target===$('conf')){$('conf').hidden=true;pend=null}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sheet').hidden=true;$('conf').hidden=true;pend=null}});
+
+const TIT={painel:null,campanhas:'Campanhas',vendas:'Vendas',funil:'Funil e horários',ajustes:'Ajustes e regras'};
+function rota(){const v=vista();for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
+ document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const h=+new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(new Date());
+ $('greet').textContent=TIT[v]?'Painel Salute':(h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,');$('vtitle').textContent=TIT[v]||'Senhor Salute';
+ render();if(v==='painel')requestAnimationFrame(desenhaGraf);window.scrollTo(0,0)}
+addEventListener('hashchange',rota);rota();
+
+/* ---------- login e notificações ---------- */
+let OSapp='';
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function sair(){senha='';ls.set('ps_senha','');mcp=null;clearInterval(tMeta);clearInterval(tVendas);$('login').hidden=false;frescor()}
+async function entrar(s){senha=s;$('lerr').textContent='Entrando…';
+ try{const c=await api({acao:'config'});ls.set('ps_senha',s);$('login').hidden=true;mcp=true;iniciarPush(c.onesignal);vigiarMeta();vigiarVendas();frescor()}
+ catch(e){senha='';$('login').hidden=false;$('lerr').textContent=e.message==='senha'?'Senha errada.':'Não consegui falar com o servidor do painel ('+e.message+').'}}
+$('lform').onsubmit=e=>{e.preventDefault();entrar($('lpass').value)};
+function iniciarPush(app){OSapp=app||'';if(!OSapp){$('pushSt').textContent='As notificações ainda não foram ligadas no servidor.';return}
+ window.OneSignalDeferred=window.OneSignalDeferred||[];const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
+ OneSignalDeferred.push(async OS=>{try{await OS.init({appId:OSapp,serviceWorkerPath:'painel/OneSignalSDKWorker.js',serviceWorkerParam:{scope:'/painel/'}});OS.User.PushSubscription.addEventListener('change',estadoPush);estadoPush()}catch(e){$('pushSt').textContent='Notificações: '+(e.message||e)}})}
+function estadoPush(){if(!window.OneSignalDeferred)return;OneSignalDeferred.push(OS=>{const on=!!(OS.Notifications.permission&&OS.User.PushSubscription.optedIn);
+ $('pushSt').textContent=on?'Ligadas neste aparelho. Toda venda aprovada chega aqui na hora, mesmo com o painel fechado.':'Desligadas neste aparelho.';$('pushBt').hidden=on})}
+function ativarPush(){if(ios&&!instalado){aviso('Primeiro instale o painel','No Safari: Compartilhar → Adicionar à Tela de Início. Abra pelo ícone e toque em Ativar.');return}
+ if(!OSapp){aviso('Ainda não dá','As notificações ainda não foram ligadas no servidor.');return}
+ OneSignalDeferred.push(async OS=>{try{await OS.Notifications.requestPermission();await OS.User.PushSubscription.optIn();estadoPush()}catch(e){aviso('Não deu certo',(e&&e.message)||'O aparelho recusou.')}})}
+$('pushBt').onclick=ativarPush;
+$('iosHint').hidden=!(ios&&!instalado);
+if(!API){$('login').hidden=false;$('lerr').textContent='O servidor do painel ainda está sendo ligado.';}
+else if(senha)entrar(senha);else $('login').hidden=false;
+}
+</script>
+</body>
+</html>
