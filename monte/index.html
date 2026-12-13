@@ -51,7 +51,6 @@ summary{font-weight:700;cursor:pointer;font-size:16px}details p{color:var(--mut)
 fbq('init','2880889532296657');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lastlink"],a[href*="zuptos"]');if(a&&a.id!=='bb'&&window.fbq){fbq('track','InitiateCheckout',{content_category:'quiz'});try{window.clarity&&clarity('event','ic_quiz');}catch(_){}}},true);
 </script>
-<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids async defer></script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zki0plem0w");</script>
 </head><body><div class="w">
 <div class="top"><span class="logo">O Melhor Pack <b>do Brasil</b></span><span id="st">1 de 6</span></div>
@@ -87,11 +86,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section id="s5" hidden>
 <h1>Ouve um <em>pedacinho</em> antes</h1>
 <p class="s">Toca aí. Liga o som. 🔊</p>
-<div class="tr" data-src="../amostra4.mp3"><button>▶</button><div class="ti"><b>Som Automotivo</b><div class="pg"><i></i></div></div></div>
-<div class="tr" data-src="../amostra3.mp3"><button>▶</button><div class="ti"><b>Piseiro</b><div class="pg"><i></i></div></div></div>
-<div class="tr" data-src="../amostra2.mp3"><button>▶</button><div class="ti"><b>Funk</b><div class="pg"><i></i></div></div></div>
-<div class="tr" data-src="../amostra5.mp3"><button>▶</button><div class="ti"><b>Sertanejo Raiz</b><div class="pg"><i></i></div></div></div>
-<div class="tr" data-src="../amostra1.mp3"><button>▶</button><div class="ti"><b>Agro Bass</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="a/amostra4.mp3"><button>▶</button><div class="ti"><b>Som Automotivo</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="a/amostra3.mp3"><button>▶</button><div class="ti"><b>Piseiro</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="a/amostra2.mp3"><button>▶</button><div class="ti"><b>Funk</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="a/amostra5.mp3"><button>▶</button><div class="ti"><b>Sertanejo Raiz</b><div class="pg"><i></i></div></div></div>
+<div class="tr" data-src="a/amostra1.mp3"><button>▶</button><div class="ti"><b>Agro Bass</b><div class="pg"><i></i></div></div></div>
 <button class="btn pulse" id="b5">Gostei, ver meu pack</button>
 </section>
 
@@ -154,8 +153,8 @@ let au=null,atual=null;function parar(){if(au){au.pause();au=null}document.query
 document.querySelectorAll('.tr').forEach(t=>t.querySelector('button').onclick=()=>{const era=atual===t&&au;parar();atual=null;if(era)return;
 au=new Audio(t.dataset.src);atual=t;t.classList.add('on');t.querySelector('button').textContent='❚❚';au.play().catch(()=>{});
 au.ontimeupdate=()=>{const d=Math.min(au.duration||30,30);t.querySelector('.pg i').style.width=Math.min(100,au.currentTime/d*100)+'%';if(au.currentTime>=30)parar()};au.onended=parar});
-const DEPO=["depo1.jpg","depo2.jpg","depo3.jpg","depo4.jpg","depo5.jpg","depo6.jpg","depo7.jpg","depo8.jpg","depo9.jpg","depo10.jpg","depo11.jpg","depo12.jpg","depo13.jpg","depo14.jpg"];
-$('prova').innerHTML=DEPO.map(f=>'<img src="../'+f+'" alt="Print de cliente" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\\.jpg$/,\'.webp\')}else{this.remove()}">').join('');
+const DEPO=[1,2,3,4,5,6,7,8,9,10,11,12,13,14];
+$('prova').innerHTML=DEPO.map(n=>'<img src="d/depo'+n+'.webp" alt="Print de cliente" loading="lazy" decoding="async" width="360" height="600" onerror="this.remove()">').join('');
 </script><script>
 /* Rastreio próprio (grátis): guarda as UTMs do anúncio e repassa para o checkout (Zuptos/Lastlink) */
 (function(){
