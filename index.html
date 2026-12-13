@@ -100,11 +100,12 @@
   .tracks .play{width:54px;height:54px;font-size:22px}
   .swipe{color:var(--mut);font-size:12px;text-align:center;margin:-2px 0 14px}
   /* Popup oferta */
-  .ov{position:fixed;inset:0;background:rgba(5,4,12,.85);display:none;align-items:center;justify-content:center;z-index:99;padding:18px}
+  .ov{position:fixed;inset:0;background:rgba(5,4,12,.85);display:none;align-items:flex-start;justify-content:center;z-index:99;padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .ov.show{display:flex}
   .pop{background:var(--card);border:2px solid var(--neon);box-shadow:0 0 40px rgba(255,43,214,.45);border-radius:22px;max-width:420px;width:100%;padding:26px 22px;text-align:center;position:relative;animation:pop .25s ease}
   @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
-  .pop .x{position:absolute;top:10px;right:14px;background:none;border:none;color:var(--mut);font-size:22px;cursor:pointer}
+  .pop{margin:auto}.pop .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+  .pop .pimg{max-height:30vh;width:auto;max-width:62%}
   .pop .tit{font-size:24px;font-weight:900;line-height:1.2}
   .pop .ptxt{color:var(--mut);margin:10px 0 4px;font-weight:600}
   .pop .pimg{width:62%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;margin:12px auto 4px;display:block}
