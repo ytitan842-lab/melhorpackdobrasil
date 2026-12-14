@@ -183,7 +183,7 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
   <div class="hero" id="hero">
    <div class="hx"><div class="hl"><span class="hic" id="heroIc"></span><span id="heroLab">Lucro no período</span></div>
     <div class="big" id="heroBig">—</div><div class="hm" id="heroMeta"></div>
-    <div class="hf">Faturamento − reembolsos − anúncios − taxas e impostos</div></div>
+    <div class="hf">Faturamento − reembolsos − anúncios − taxas − API</div></div>
    <div class="hc"><svg id="heroLine" role="img" aria-label="Faturamento no período: toque para ver cada ponto"></svg><div class="htip" id="heroTip" hidden></div><small id="heroCap">faturamento por hora · toque no gráfico</small></div>
   </div>
 <style>
@@ -403,8 +403,13 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
   <div class="card"><div class="hd"><h2>Meta e custos</h2><span class="saved" id="saved"></span></div>
    <div class="form">
     <label>Meta de faturamento do mês (R$)<input id="cfMeta" type="number" min="0" step="100" inputmode="decimal"><small>Aparece no anel e na barra lateral.</small></label>
-    <label>Taxa da plataforma (%)<input id="cfTaxa" type="number" min="0" step="0.01" inputmode="decimal"><small>Ex.: taxa da Zuptos por venda.</small></label>
-    <label>Taxa fixa por venda (R$)<input id="cfFixa" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Lastlink: taxa por venda (%)<input id="cfTLL" type="number" min="0" step="0.01" inputmode="decimal"><small>Veja no financeiro da Lastlink.</small></label>
+    <label>Lastlink: taxa fixa por venda (R$)<input id="cfFLL" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Zuptos: taxa por venda (%)<input id="cfTZP" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Zuptos: taxa fixa por venda (R$)<input id="cfFZP" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Outras plataformas: taxa (%)<input id="cfTaxa" type="number" min="0" step="0.01" inputmode="decimal"><small>Vendas que não são da Lastlink nem da Zuptos.</small></label>
+    <label>Outras plataformas: taxa fixa (R$)<input id="cfFixa" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Custos de API (IA) por mês (R$)<input id="cfApi" type="number" min="0" step="1" inputmode="decimal"><small>Claude, ElevenLabs e outras IAs. Entra no lucro dividido por dia.</small></label>
     <label>Imposto (%)<input id="cfImp" type="number" min="0" step="0.01" inputmode="decimal"><small>Sobre o faturamento.</small></label>
     <label>Custo do produto (%)<input id="cfCusto" type="number" min="0" step="0.01" inputmode="decimal"><small>Entrega, ferramentas, coprodução.</small></label>
    </div></div>
@@ -496,7 +501,7 @@ const addDia=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate(
 const STATUS={ACTIVE:'Ativo',PAUSED:'Pausado',CAMPAIGN_PAUSED:'Pausado pela campanha',ADSET_PAUSED:'Pausado pelo conjunto',DISAPPROVED:'Reprovado',WITH_ISSUES:'Com problema',PENDING_REVIEW:'Em análise',IN_PROCESS:'Processando',ARCHIVED:'Arquivado'};
 const CORES=['#8b5cf6','#c4b5fd','#6d28d9','#f0abfc','#ec4899','#38bdf8','#4b3f66'];
 
-const CFG0={meta:10000,taxa:0,fixa:0,imp:0,custo:0,cpa:30,ic:8,roas:1.3};
+const CFG0={meta:10000,taxa:0,fixa:0,imp:0,custo:0,cpa:30,ic:8,roas:1.3,tLL:0,fLL:0,tZP:0,fZP:0,api:0};
 let cfg={...CFG0,...ls.get('ps_cfg',{})};
 let periodo=ls.get('ps_per','hoje'),nivel='ad',ordem={k:'spend',d:-1},soAtivos=false,busca='',graf='fat',stFiltro='todas';
 let cols=ls.get('ps_cols',null),fCamp='',vBusca='',vPag=1;
@@ -534,9 +539,12 @@ function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:
  const a=ads.find(a=>(idc&&a.cid===idc)||(ps[0]&&a.camp.toLowerCase()===ps[0].toLowerCase()));return a?{cid:a.cid,sid:'',aid:''}:null}
 
 /* ---------- contas ---------- */
-function custos(fat,n){return fat*(cfg.taxa+cfg.imp+cfg.custo)/100+n*cfg.fixa}
+function taxaPlat(v,plat){const p=String(plat||'').toLowerCase();const z=/zup/.test(p),l=/last/.test(p);return v*(z?cfg.tZP:l?cfg.tLL:cfg.taxa)/100+(z?cfg.fZP:l?cfg.fLL:cfg.fixa)}
+function custos(fat,n,plat){return fat*(cfg.imp+cfg.custo)/100+(plat===undefined?fat*cfg.taxa/100+n*cfg.fixa:taxaPlat(fat,plat))}
+function diasFaixa(f=faixa()){const a=new Date(f[0]+'T12:00:00'),b=new Date(f[1]+'T12:00:00');return Math.max(1,Math.round((b-a)/864e5)+1)}
+function apiPer(f){return (cfg.api||0)/30*diasFaixa(f)}
 function resumo(lista){const ap=lista.filter(s=>s.status==='aprovada'),re=lista.filter(s=>s.status==='reembolso'),cb=lista.filter(s=>s.status==='chargeback'),pe=lista.filter(s=>s.status==='pendente'),rc=lista.filter(s=>s.status==='recusada');
- const soma=a=>a.reduce((t,s)=>t+s.valor,0);const fat=soma(ap);return{ap,re,cb,pe,rc,fat,rv:soma(re)+soma(cb),pend:soma(pe),taxas:custos(fat,ap.length)}}
+ const soma=a=>a.reduce((t,s)=>t+s.valor,0);const fat=soma(ap);const plat=ap.reduce((t,s)=>t+taxaPlat(s.valor,s.plat),0),imp=fat*(cfg.imp+cfg.custo)/100;return{ap,re,cb,pe,rc,fat,rv:soma(re)+soma(cb),pend:soma(pe),plat,imp,taxas:plat+imp}}
 let platF=ls.get('ps_plat',''),prodF=ls.get('ps_prod',''),cgMan=ls.get('ps_cgrp',{}),adsAll=[],prevAll=[],gdiaAll=[];
 function grupoProd(n){n=String(n||'');if(/pack|m[uú]sic|karaok|mod[aã]o|vinheta/i.test(n))return'Música';if(/natal|lembranc|topper|copinho|cart[õo]es|\bkit\b/i.test(n))return'Natal';return n?'Outros':''}
 function grupoCampAuto(){const m={},cont={};const bak=ads;ads=adsAll;
@@ -567,7 +575,7 @@ function linhas(){const pv=doPeriodo();const base=new Map();
  const sem={id:'-',name:'Sem anúncio identificado',sub:'Venda sem utm que bata com o Meta',stArr:[],spend:0,impr:0,reach:0,clicks:0,lpv:0,ic:0,plays:0,p75:0,vendas:0,fat:0,bump:0,up:0,taxas:0,rv:0};
  for(const s of pv){if(s.status!=='aprovada'&&s.status!=='reembolso'&&s.status!=='chargeback')continue;const m=campDa(s);let l=sem;
   if(m){const k=nivel==='ad'?m.aid:nivel==='adset'?m.sid:m.cid;if(k&&base.has(k))l=base.get(k)}
-  if(s.status==='aprovada'){if(s.tipo==='principal')l.vendas++;else if(s.tipo==='bump')l.bump++;else l.up++;l.fat+=s.valor;l.taxas+=custos(s.valor,1)}else l.rv+=s.valor}
+  if(s.status==='aprovada'){if(s.tipo==='principal')l.vendas++;else if(s.tipo==='bump')l.bump++;else l.up++;l.fat+=s.valor;l.taxas+=custos(s.valor,1,s.plat)}else l.rv+=s.valor}
  const out=[...base.values()];if(sem.vendas||sem.fat)out.push(sem);
  for(const x of out){x.status=x.stArr.includes('ACTIVE')?'ACTIVE':x.stArr[0]||'';x.lucro=x.fat-x.rv-x.taxas-x.spend;x.roas=x.spend?x.fat/x.spend:0;x.cpa=x.vendas?x.spend/x.vendas:0;x.ctr=x.impr?x.clicks/x.impr*100:0;x.cpc=x.clicks?x.spend/x.clicks:0;x.cpm=x.impr?x.spend/x.impr*1000:0;x.freq=x.reach?x.impr/x.reach:0;x.cic=x.ic?x.spend/x.ic:0;x.margem=x.fat?x.lucro/x.fat*100:0;x.roi=x.spend?x.lucro/x.spend*100:0;x.hook=x.impr?x.plays/x.impr*100:0;x.lpic=x.lpv?x.ic/x.lpv*100:0;x.conv=x.lpv?x.vendas/x.lpv*100:0;x.dg=x.id==='-'?['—','p-mut']:diag(x)}
  return out}
@@ -589,7 +597,7 @@ function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
 
 function totais(){const r=resumo(doPeriodo());const g=ads.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','ic','reach','quiz'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,ic:0,reach:0,quiz:0});
- const n=r.ap.filter(s=>s.tipo==='principal').length;const lucro=r.fat-r.rv-r.taxas-g.spend;return{...r,...g,n,lucro}}
+ const n=r.ap.filter(s=>s.tipo==='principal').length;const api=apiPer();const lucro=r.fat-r.rv-r.taxas-g.spend-api;return{...r,...g,n,api,lucro}}
 function var_(a,b){if(!b)return'';const d=(a-b)/b*100;return`<span class="${d>=0?'up':'dn'}">${d>=0?'↑':'↓'} ${dec(Math.abs(d),1)}%</span> vs período anterior`}
 
 function rPainel(){const T=totais(),A=resumo(doPeriodo(anterior()));const nA=A.ap.filter(s=>s.tipo==='principal').length;
@@ -604,10 +612,10 @@ function rPainel(){const T=totais(),A=resumo(doPeriodo(anterior()));const nA=A.a
  $('dKpis').innerHTML=[
   ['Faturamento líquido',brl(liq),var_(T.fat,A.fat)||'só vendas aprovadas, menos reembolsos','<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',''],
   ['Gasto com anúncios',brl(T.spend),var_(T.spend,prevAds.reduce((t,a)=>t+a.spend,0))||`${int(T.clicks)} cliques · CTR ${T.impr?pct(T.clicks/T.impr*100):'—'}`,'<path d="M3 10v4h3l6 4V6L6 10z"/>',''],
-  ['Taxas e impostos',T.taxas?'−'+brl(T.taxas):brl(0),`plataforma ${dec(cfg.taxa,1)}% · imposto ${dec(cfg.imp,1)}% · custo ${dec(cfg.custo,1)}%`,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',T.taxas?'neg':''],
-  ['Vendas',int(T.n),var_(T.n,nA)||`CPA ${cpa?brl(cpa):'—'}`,'<path d="M3 4h2l2.4 11h11L21 7H6.2"/>','']
+  ['Custos de API (IA)',T.api?'−'+brl(T.api):brl(0),cfg.api?`${brl(cfg.api)}/mês · ${diasFaixa()} dia(s) do período`:'Defina o gasto mensal em Ajustes','<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',T.api?'neg':''],
+  ['Taxas das plataformas',T.taxas?'−'+brl(T.taxas):brl(0),(cfg.tLL||cfg.fLL||cfg.tZP||cfg.fZP||cfg.taxa||cfg.fixa)?`Lastlink · Zuptos${T.imp?' · imposto '+brl(T.imp):''}`:'Defina as taxas em Ajustes','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',T.taxas?'neg':'']
  ].map(([l,v,sub,pth,cl])=>`<div class="kpi"><div class="kh"><span class="bub">${ic(pth)}</span><small>${l}</small></div><span class="num ${cl}">${esc(v)}</span><div class="chg">${sub}</div></div>`).join('');
- const k2=[['ROAS',T.spend?dec(roas):'—'],['CPA',cpa?brl(cpa):'—'],['ROI',T.spend?pct(T.lucro/T.spend*100):'—'],['Ticket médio',tm?brl(tm):'—'],['Checkouts (IC)',int(T.ic)+(T.ic?' · '+brl(T.spend/T.ic):'')],['Taxa de aprovação',(T.ap.length+T.pe.length+T.rc.length)?pct(aprov):'—'],['Pendentes',brl(T.pend)],['Reembolsos + chargeback',brl(T.rv)],['Order bumps',int(T.ap.filter(s=>s.tipo==='bump').length)],['Upsells',int(T.ap.filter(s=>s.tipo==='upsell').length)],['Custo por página',T.lpv?brl(T.spend/T.lpv):'—'],['Custo por clique',T.clicks?brl(T.spend/T.clicks):'—']];
+ const k2=[['Vendas',int(T.n)+(cpa?' · CPA '+brl(cpa):'')],['ROAS',T.spend?dec(roas):'—'],['CPA',cpa?brl(cpa):'—'],['ROI',T.spend?pct(T.lucro/T.spend*100):'—'],['Ticket médio',tm?brl(tm):'—'],['Checkouts (IC)',int(T.ic)+(T.ic?' · '+brl(T.spend/T.ic):'')],['Taxa de aprovação',(T.ap.length+T.pe.length+T.rc.length)?pct(aprov):'—'],['Pendentes',brl(T.pend)],['Reembolsos + chargeback',brl(T.rv)],['Order bumps',int(T.ap.filter(s=>s.tipo==='bump').length)],['Upsells',int(T.ap.filter(s=>s.tipo==='upsell').length)],['Custo por página',T.lpv?brl(T.spend/T.lpv):'—'],['Custo por clique',T.clicks?brl(T.spend/T.clicks):'—']];
  $('kpis2').innerHTML=k2.map(([l,v])=>`<div class="kpi"><small>${esc(l)}</small><span class="num">${esc(v)}</span></div>`).join('');
  const pr=new Map();for(const x of T.ap){const k=x.prod||'Produto';const o=pr.get(k)||{n:0,v:0,pl:new Set()};o.n++;o.v+=x.valor;o.pl.add(x.plat);pr.set(k,o)}
  const PI=['<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>','<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>','<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6l2-3M14 6l2-3"/>','<path d="M12 3c4 5 5 8 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-7 1-10z"/>'];
@@ -852,8 +860,8 @@ $('vPag').onclick=e=>{const b=e.target.closest('[data-pg]');if(b&&!b.disabled){v
 $('csv').onclick=async()=>{const vis=COLS.filter(c=>cols.includes(c[0]));const r=linhas();const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
  const txt=[['Nome',...vis.map(c=>c[1])].map(q).join(';'),...r.map(x=>[x.name,...vis.map(c=>c[0]==='dg'?x.dg[0]:c[0]==='status'?(STATUS[x.status]||x.status):typeof x[c[0]]==='number'?dec(x[c[0]]):x[c[0]])].map(q).join(';'))].join('\n');
  try{await navigator.clipboard.writeText(txt);aviso('CSV copiado','Cole no Google Planilhas ou no Excel.')}catch{aviso('Não consegui copiar','Seu navegador bloqueou a área de transferência.')}};
-const F={cfMeta:'meta',cfTaxa:'taxa',cfFixa:'fixa',cfImp:'imp',cfCusto:'custo',cfCpa:'cpa',cfIc:'ic',cfRoas:'roas'};
-for(const[id,k]of Object.entries(F)){$(id).value=cfg[k];$(id).oninput=e=>{cfg[k]=Math.max(0,num(e.target.value));ls.set('ps_cfg',cfg);$('saved').textContent='Salvo';clearTimeout(F.t);F.t=setTimeout(()=>$('saved').textContent='',1500);rMeta()}}
+const F={cfMeta:'meta',cfTLL:'tLL',cfFLL:'fLL',cfTZP:'tZP',cfFZP:'fZP',cfApi:'api',cfTaxa:'taxa',cfFixa:'fixa',cfImp:'imp',cfCusto:'custo',cfCpa:'cpa',cfIc:'ic',cfRoas:'roas'};
+for(const[id,k]of Object.entries(F)){$(id).value=cfg[k];$(id).oninput=e=>{cfg[k]=Math.max(0,num(e.target.value));ls.set('ps_cfg',cfg);$('saved').textContent='Salvo';clearTimeout(F.t);F.t=setTimeout(()=>$('saved').textContent='',1500);rMeta();if(typeof render==='function')render()}}
 $('fab').onclick=()=>{$('sheet').hidden=false};
 $('sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(e.target===$('sheet')||a)$('sheet').hidden=true;if(!a)return;({ref:atualizar,som:setSom,eye:setEye,push:ativarPush,ajustes:()=>location.hash='ajustes',x:()=>{}})[a.dataset.a]()};
 $('conf').onclick=e=>{if(e.target===$('conf')){$('conf').hidden=true;pend=null}};
