@@ -593,6 +593,9 @@ function cel(k,x){switch(k){
  case'freq':return x.freq?dec(x.freq):'—';default:return int(x[k]||0)}}
 
 /* ---------- desenho ---------- */
+/* atualização automática: se publicar versão nova, o app recarrega sozinho */
+const VER='2026-12-14-api';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
 function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
 
