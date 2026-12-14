@@ -772,7 +772,7 @@ function rMeta(){const h=diaRB(new Date());const m=vendasF().filter(s=>s.status=
  $('mPct').textContent=Math.round(p)+'%';$('mRing').setAttribute('stroke-dashoffset',String(289*(1-p/100)))}
 
 function frescor(){const f=t=>{if(!t)return'aguardando';const s=Math.round((Date.now()-t)/1000);return s<60?'agora':`há ${Math.round(s/60)} min`};
- $('fresh').textContent=!mcp?'Entre com a senha para ver os dados.':`Vendas ${f(vendasAt)} · Meta ${f(metaAt)} · ao vivo (vendas a cada ${MODO==='mcp'?30:15} s, Meta a cada 1 min)`}
+ $('fresh').textContent=!mcp?'Entre com a senha para ver os dados.':`Vendas ${f(vendasAt)} · Meta ${f(metaAt)} · ao vivo (vendas a cada ${MODO==='mcp'?30:15} s, Meta a cada 5 min)`}
 setInterval(frescor,15000);
 
 /* ---------- dados: conectores do Claude (mcpH) ou servidor Apps Script (API) ---------- */
@@ -800,10 +800,10 @@ async function carregarMeta(forcar){if(carregandoM||!mcp)return;carregandoM=true
  await Promise.all(extras);carregandoM=false;render()}
 async function carregarVendas(){if(!mcp)return;try{const j=await vendasRows();vendas=lerVendas(j);vendasAt=Date.now();erro('errVendas');avisarNovas()}
  catch(e){if(e.message==='senha'){sair();return}erro('errVendas','Vendas: '+msgErr(e)+'. Tento de novo em instantes.')}render()}
-function vigiarMeta(){clearInterval(tMeta);carregarMeta(true);tMeta=setInterval(()=>{if(!document.hidden)carregarMeta()},60000)}
+function vigiarMeta(){clearInterval(tMeta);carregarMeta(true);tMeta=setInterval(()=>{if(!document.hidden)carregarMeta()},300000)}
 function vigiarVendas(){clearInterval(tVendas);carregarVendas();tVendas=setInterval(()=>{if(!document.hidden)carregarVendas()},MODO==='mcp'?30000:15000)}
 async function atualizar(){if(!mcp)return;$('fresh').textContent='Atualizando…';await Promise.all([carregarMeta(true),carregarVendas()])}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp){carregarVendas();if(Date.now()-metaAt>30000)carregarMeta()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp){carregarVendas();if(Date.now()-metaAt>300000)carregarMeta()}});
 
 /* ---------- ligar / pausar ---------- */
 let pend=null;
