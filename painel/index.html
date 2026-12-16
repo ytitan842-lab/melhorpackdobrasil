@@ -550,8 +550,11 @@ function grupoProd(n){n=String(n||'');if(/pack|m[uú]sic|karaok|mod[aã]o|vinhet
 function grupoCampAuto(){const m={},cont={};const bak=ads;ads=adsAll;
  for(const s of vendas){if(s.status!=='aprovada')continue;const c=campDa(s);if(!c||!c.cid)continue;const g=grupoProd(s.prod);(cont[c.cid]=cont[c.cid]||{})[g]=(cont[c.cid][g]||0)+1}
  ads=bak;for(const a of adsAll){if(m[a.cid]!==undefined)continue;const c=cont[a.cid];if(c){m[a.cid]=Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0];continue}
-  m[a.cid]=/pack|m[uú]sic|karaok/i.test(a.camp)?'Música':/natal|lembranc|topper/i.test(a.camp)?'Natal':''}
+  m[a.cid]=/pack|m[uú]sic|karaok/i.test(a.camp)?'Música':/natal|lembranc|topper/i.test(a.camp)?'Natal':prodForte()}
  return m}
+/* campanha sem produto no nome entra no produto que mais vendeu nos últimos 30 dias: gasto nunca some do painel */
+function prodForte(){const d=addDia(diaRB(new Date()),-30),c={};for(const s of vendas){if(s.status!=='aprovada'||s.dia<d)continue;const g=grupoProd(s.prod);if(g)c[g]=(c[g]||0)+1}
+ const o=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return o?o[0]:''}
 let cgAuto={};const grupoCamp=cid=>cgMan[cid]!==undefined?cgMan[cid]:(cgAuto[cid]||'');
 function aplicarProd(){cgAuto=grupoCampAuto();const f=a=>!prodF||grupoCamp(a.cid)===prodF;ads=adsAll.filter(f);prevAds=prevAll.filter(f);gdia=prodF?[]:gdiaAll}
 function gruposAll(){return[...new Set([...vendas.map(s=>grupoProd(s.prod)),...Object.values(cgMan),...Object.values(cgAuto)].filter(Boolean))].sort()}
@@ -594,7 +597,7 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-14-api';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-16-gasto';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
 function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
