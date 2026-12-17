@@ -547,7 +547,8 @@ function lerVendas(p){const v=(p&&(p.values||(p.content&&p.content.values)))||[]
   const tipo=/upsell/i.test(prod+' '+ev)?'upsell':/bump|receber o (pack|kit) no whats/i.test(prod+' '+ev)?'bump':'principal';
   return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,bp:tipo==='principal'?bumpsNoPedido(r[1]||'',prod,num(r[5]),ev):{n:0,v:0},...comprador(r)}}).filter(s=>s.dia&&!/^\[TESTE\]/i.test(s.prod)))}
 
-function anuncioDa(s){const c=String(s.cont||'').trim();if(c){const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));if(idc){const a=ads.find(a=>a.id===idc);if(a)return a}const nm=ps[0].toLowerCase();const a=ads.find(a=>a.name.toLowerCase()===nm);if(a)return a}return null}
+function idUtm(x){const m=String(x||'').split('|').map(y=>y.trim().match(/^(\d{8,})(?:::|$)/)).find(Boolean);return m?m[1]:''}/* a Lastlink cola ::fbclid:: depois do ID */
+function anuncioDa(s){const c=String(s.cont||'').trim();if(c){const idc=idUtm(c);if(idc){const a=ads.find(a=>a.id===idc);if(a)return a}const nm=c.split('|')[0].trim().toLowerCase(),cid=idUtm(s.camp);const ig=ads.filter(a=>a.name.toLowerCase()===nm);return(cid&&ig.find(a=>a.cid===cid))||(ig.length===1&&!cid?ig[0]:null)}return null}
 function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:ad.id};const c=String(s.camp||'');const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));
  const a=ads.find(a=>(idc&&a.cid===idc)||(ps[0]&&a.camp.toLowerCase()===ps[0].toLowerCase()));return a?{cid:a.cid,sid:'',aid:''}:null}
 
@@ -610,7 +611,7 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-17-bumps';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-17-atribuicao';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
 function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
