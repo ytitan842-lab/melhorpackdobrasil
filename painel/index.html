@@ -529,10 +529,16 @@ function comprador(r){if(r[13]!==undefined||r[14]!==undefined)return{nome:String
  const L=[];const ach=(x,pre,d)=>{if(!x||d>7)return;if(typeof x!=='object'){L.push([pre.toLowerCase(),x]);return}for(const[k,v]of Object.entries(x))ach(v,pre?pre+'.'+k:k,d+1)};ach(o,'',0);
  const pega=rs=>{for(const re of rs){const f=L.find(([k,v])=>re.test(k)&&v);if(f)return String(f[1])}return''};
  const lim=x=>/^\*+$/.test(x)?'':x;if(o.nome||o.email)return{nome:lim(o.nome||''),email:lim(o.email||'')};return{nome:lim(pega([/(buyer|customer|cliente|comprador|client)\.(full_?name|name|nome)$/,/(^|\.)(customer|buyer)_?name$/])),email:lim(pega([/(buyer|customer|cliente|comprador|client)\.e?-?mail$/,/(^|\.)e?-?mail$/]))}}
+/* a plataforma manda um aviso quando gera o pagamento e outro quando paga, com o mesmo nº de pedido: o pendente some quando o pedido é resolvido.
+   Aprovada + reembolso ficam as duas, porque o lucro desconta uma da outra. */
+function umaPorPedido(l){const k=s=>s.plat+'|'+s.id,pago=new Set(),rec=new Set(),ja=new Set();
+ for(const s of l){if(!s.id)continue;if(['aprovada','reembolso','chargeback'].includes(s.status))pago.add(k(s));else if(s.status==='recusada')rec.add(k(s))}
+ return l.filter(s=>{if(!s.id)return true;if(s.status==='pendente'&&(pago.has(k(s))||rec.has(k(s))))return false;if(s.status==='recusada'&&pago.has(k(s)))return false;
+  const u=k(s)+'|'+s.prod+'|'+s.status;if(ja.has(u))return false;ja.add(u);return true})}
 function lerVendas(p){const v=(p&&(p.values||(p.content&&p.content.values)))||[];
- return v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
+ return umaPorPedido(v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
   const tipo=/upsell/i.test(prod+' '+ev)?'upsell':/bump|receber o (pack|kit) no whats/i.test(prod+' '+ev)?'bump':'principal';
-  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,...comprador(r)}}).filter(s=>s.dia&&!/^\[TESTE\]/i.test(s.prod))}
+  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,...comprador(r)}}).filter(s=>s.dia&&!/^\[TESTE\]/i.test(s.prod)))}
 
 function anuncioDa(s){const c=String(s.cont||'').trim();if(c){const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));if(idc){const a=ads.find(a=>a.id===idc);if(a)return a}const nm=ps[0].toLowerCase();const a=ads.find(a=>a.name.toLowerCase()===nm);if(a)return a}return null}
 function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:ad.id};const c=String(s.camp||'');const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));
@@ -597,7 +603,7 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-16-gasto';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-17-pedido';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
 function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
