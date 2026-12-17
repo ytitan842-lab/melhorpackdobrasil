@@ -535,10 +535,17 @@ function umaPorPedido(l){const k=s=>s.plat+'|'+s.id,pago=new Set(),rec=new Set()
  for(const s of l){if(!s.id)continue;if(['aprovada','reembolso','chargeback'].includes(s.status))pago.add(k(s));else if(s.status==='recusada')rec.add(k(s))}
  return l.filter(s=>{if(!s.id)return true;if(s.status==='pendente'&&(pago.has(k(s))||rec.has(k(s))))return false;if(s.status==='recusada'&&pago.has(k(s)))return false;
   const u=k(s)+'|'+s.prod+'|'+s.status;if(ja.has(u))return false;ja.add(u);return true})}
+/* A Lastlink manda o pedido inteiro numa linha só, com os bumps somados no valor. Aqui separa pelo preço: total = plano + bumps.
+   Em empate (Premium 49,90) vale o plano mais caro. Se o servidor já separou, o valor é o do plano puro e nada muda. */
+const PRECOS_LL=[[/premium/i,[4700,4000,3790,3390],[990,290]],[/b[aá]sico/i,[3700,2790],[1290,990,990,290]]];
+function bumpsNoPedido(plat,prod,valor,ev){const z={n:0,v:0};if(!/last/i.test(plat)||/bump|upsell|importada/i.test(prod+' '+ev))return z;
+ const c=PRECOS_LL.find(x=>x[0].test(prod));if(!c)return z;const tot=Math.round(valor*100);if(c[1].includes(tot))return z;
+ for(const b of c[1]){let m=null;for(let k=1;k<1<<c[2].length;k++){const q=c[2].filter((_,i)=>k>>i&1),s=q.reduce((a,x)=>a+x,0);if(b+s===tot&&(!m||q.length<m.n))m={n:q.length,v:s/100}}if(m)return m}
+ return z}
 function lerVendas(p){const v=(p&&(p.values||(p.content&&p.content.values)))||[];
  return umaPorPedido(v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
   const tipo=/upsell/i.test(prod+' '+ev)?'upsell':/bump|receber o (pack|kit) no whats/i.test(prod+' '+ev)?'bump':'principal';
-  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,...comprador(r)}}).filter(s=>s.dia&&!/^\[TESTE\]/i.test(s.prod)))}
+  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,bp:tipo==='principal'?bumpsNoPedido(r[1]||'',prod,num(r[5]),ev):{n:0,v:0},...comprador(r)}}).filter(s=>s.dia&&!/^\[TESTE\]/i.test(s.prod)))}
 
 function anuncioDa(s){const c=String(s.cont||'').trim();if(c){const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));if(idc){const a=ads.find(a=>a.id===idc);if(a)return a}const nm=ps[0].toLowerCase();const a=ads.find(a=>a.name.toLowerCase()===nm);if(a)return a}return null}
 function campDa(s){const ad=anuncioDa(s);if(ad)return{cid:ad.cid,sid:ad.sid,aid:ad.id};const c=String(s.camp||'');const ps=c.split('|').map(x=>x.trim());const idc=ps.find(x=>/^\d{8,}$/.test(x));
@@ -584,7 +591,7 @@ function linhas(){const pv=doPeriodo();const base=new Map();
  const sem={id:'-',name:'Sem anúncio identificado',sub:'Venda sem utm que bata com o Meta',stArr:[],spend:0,impr:0,reach:0,clicks:0,lpv:0,ic:0,plays:0,p75:0,vendas:0,fat:0,bump:0,up:0,taxas:0,rv:0};
  for(const s of pv){if(s.status!=='aprovada'&&s.status!=='reembolso'&&s.status!=='chargeback')continue;const m=campDa(s);let l=sem;
   if(m){const k=nivel==='ad'?m.aid:nivel==='adset'?m.sid:m.cid;if(k&&base.has(k))l=base.get(k)}
-  if(s.status==='aprovada'){if(s.tipo==='principal')l.vendas++;else if(s.tipo==='bump')l.bump++;else l.up++;l.fat+=s.valor;l.taxas+=custos(s.valor,1,s.plat)}else l.rv+=s.valor}
+  if(s.status==='aprovada'){if(s.tipo==='principal'){l.vendas++;l.bump+=s.bp.n}else if(s.tipo==='bump')l.bump++;else l.up++;l.fat+=s.valor;l.taxas+=custos(s.valor,1,s.plat)}else l.rv+=s.valor}
  const out=[...base.values()];if(sem.vendas||sem.fat)out.push(sem);
  for(const x of out){x.status=x.stArr.includes('ACTIVE')?'ACTIVE':x.stArr[0]||'';x.lucro=x.fat-x.rv-x.taxas-x.spend;x.roas=x.spend?x.fat/x.spend:0;x.cpa=x.vendas?x.spend/x.vendas:0;x.ctr=x.impr?x.clicks/x.impr*100:0;x.cpc=x.clicks?x.spend/x.clicks:0;x.cpm=x.impr?x.spend/x.impr*1000:0;x.freq=x.reach?x.impr/x.reach:0;x.cic=x.ic?x.spend/x.ic:0;x.margem=x.fat?x.lucro/x.fat*100:0;x.roi=x.spend?x.lucro/x.spend*100:0;x.hook=x.impr?x.plays/x.impr*100:0;x.lpic=x.lpv?x.ic/x.lpv*100:0;x.conv=x.lpv?x.vendas/x.lpv*100:0;x.dg=x.id==='-'?['—','p-mut']:diag(x)}
  return out}
@@ -603,7 +610,7 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-17-pedido';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-17-bumps';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
 function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
@@ -718,11 +725,11 @@ function desenhaVdia(){const svg=$('vdia');if(!svg||!svg.clientWidth)return;cons
  svg.innerHTML=`<defs><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs>${grid}`+v.map((val,i)=>val?`<rect x="${L+i*bw+bw*.18}" y="${y(val)}" width="${bw*.64}" height="${H-B-y(val)}" rx="3" fill="url(#gb)" style="filter:drop-shadow(0 0 5px #22c55e88)"><title>${esc(s.rot[i])}: ${val}</title></rect>`:'').join('')+s.rot.map((r,i)=>i%step?'':`<text x="${L+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#a89cc8">${esc(r)}</text>`).join('')}
 function rFita(T){const tent=doPeriodo().filter(s=>s.tipo==='principal'&&['aprovada','pendente','recusada'].includes(s.status)),pend=tent.filter(s=>s.status==='pendente').length;
  const bp=T.ap.filter(s=>s.tipo==='bump'),up=T.ap.filter(s=>s.tipo==='upsell'),fr=T.ap.filter(s=>s.tipo==='principal');
- const soma=a=>a.reduce((t,s)=>t+s.valor,0),vB=soma(bp),vU=soma(up),vF=soma(fr),liq=T.fat-T.rv,luc=T.lucro;
+ const soma=a=>a.reduce((t,s)=>t+s.valor,0),bD=fr.reduce((t,s)=>t+s.bp.v,0),nB=bp.length+fr.reduce((t,s)=>t+s.bp.n,0),vB=soma(bp)+bD,vU=soma(up),vF=soma(fr)-bD,liq=T.fat-T.rv,luc=T.lucro;
  $('resumoF').innerHTML=`<div class="ll ${luc<0?'neg':''}"><small>Lucro líquido</small><span class="num">${luc>=0?'+':''}${esc(brl(luc))}</span></div>`+
   [['Receita líquida',brl(liq)],['Investimento',brl(T.spend)],['ROI líquido real',T.spend?dec(liq/T.spend)+'x':'—'],['CPA real',fr.length?brl(T.spend/fr.length):'—'],['Vendas de front',int(fr.length)]]
   .map(([l,v],i)=>`<div class="rs"><small>${l}</small><span class="num" ${i===2&&T.spend?`style="color:${liq/T.spend>=1?'var(--ok)':'var(--bad)'}"`:''}>${esc(v)}</span></div>`).join('');
- const C=[['Impressões',T.impr],['Cliques',T.clicks],['Visitas',T.lpv],['Checkouts',T.ic],['Tentativas',tent.length],['Compras',fr.length],['Order bump',bp.length],['Upsell',up.length]];
+ const C=[['Impressões',T.impr],['Cliques',T.clicks],['Visitas',T.lpv],['Checkouts',T.ic],['Tentativas',tent.length],['Compras',fr.length],['Order bump',nB],['Upsell',up.length]];
  const tk=fr.length?T.fat/fr.length:0;
  const fmtN=v=>v>=1e6?dec(v/1e6,2).replace(/,?0+$/,'')+' mi':int(v);
  $('fcol').innerHTML=C.map(([l,v])=>`<div><small>${l}</small><span class="num">${esc(fmtN(v))}</span></div>`).join('')+`<div><small>Ticket médio</small><span class="num" style="color:#c4b5fd">${tk?esc(brl(tk)):'—'}</span></div>`;
@@ -771,7 +778,7 @@ function rVendas(){const pv=doPeriodo(),R=resumo(pv);const tot=pv.length;
  const IC={Pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l4 4-4 4-4-4zM12 13.5l4 4-4 4-4-4zM2.5 12l4-4 4 4-4 4zM13.5 12l4-4 4 4-4 4z"/></svg>',Cartão:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',Boleto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14"/></svg>'};
  $('vList').innerHTML=pg.length?pg.map(s=>{const st=ST[s.status]||[s.status,'c-mut',''];const ad=anuncioDa(s);const nome=oculto?'Cliente •••':(s.nome||'Comprador'),mail=oculto?'':s.email;
   const ini=(s.nome||s.prod||'C').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-  return`<li class="vr"><span class="av">${esc(ini)}</span><div class="who"><b>${esc(nome)}</b>${mail?`<small>${esc(mail)}</small>`:''}<small>${esc(s.prod||'Produto')}${s.tipo!=='principal'?' · '+(s.tipo==='bump'?'order bump':'upsell'):''}</small></div>
+  return`<li class="vr"><span class="av">${esc(ini)}</span><div class="who"><b>${esc(nome)}</b>${mail?`<small>${esc(mail)}</small>`:''}<small>${esc(s.prod||'Produto')}${s.tipo!=='principal'?' · '+(s.tipo==='bump'?'order bump':'upsell'):s.bp.n?` · + ${s.bp.n} order bump${s.bp.n>1?'s':''} (${esc(brl(s.bp.v))})`:''}</small></div>
   <span class="val ${st[1]}">${st[2]}${esc(brl(s.valor))}</span><span class="st ${st[1]}">${esc(st[0])}</span>
   <span class="pg">${IC[s.pag]||''}${esc(s.pag==='Não informado'?'—':s.pag)}</span>
   <div class="org"><span>${esc(ddmm(s.ts)+' às '+hhmm(s.ts)+' · '+s.plat)}</span><span>${esc(ad?ad.name:(s.cont?s.cont.split('|')[0]:s.src||'sem anúncio'))}</span></div></li>`}).join(''):`<li class="vr"><span></span><span class="empty">${vendasAt?'Nenhuma venda com esse filtro no período.':'Carregando as vendas…'}</span></li>`;
