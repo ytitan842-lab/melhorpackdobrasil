@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Porquinho simples</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Porquinho">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1216);--ink:light-dark(#2b1420,#fbeaf1);--mut:light-dark(#75606a,#b79fa9);--top:light-dark(#ffb3cb,#5a2039);--line:light-dark(#eddde4,#3b2830);--in:light-dark(#0b6b3a,#6fdc9f);--out:light-dark(#b3172f,#ff8d9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Roboto,sans-serif}
+.w{max-width:520px;margin:auto;padding:16px}
+header{background:var(--top)}
+h1{font-size:17px;margin:0}
+nav{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;min-width:44px;cursor:pointer;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#saldo{font-size:44px;font-weight:800;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums}
+.es{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 20px;margin:8px 0}
+input{width:100%;font:inherit;font-size:18px;padding:14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.b button{color:var(--bg);min-height:52px}#g{background:var(--out)}#r{background:var(--in)}
+#msg{min-height:24px;margin:6px 0;font-size:14px;color:var(--mut)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}
+li div{flex:1;overflow-wrap:anywhere}small{display:block;color:var(--mut);font-size:13px}
+li b{white-space:nowrap;font-variant-numeric:tabular-nums}.in{color:var(--in)}.out{color:var(--out)}
+li button{font-size:14px;color:var(--mut)}
+.tabs{display:flex;gap:8px;margin-top:12px}.tabs button{flex:1;border:2px solid var(--ink)}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#dl li b{min-width:50px;text-align:center}#dl li button{font-size:22px;color:inherit;border:2px solid var(--line)}
+#dl .v{display:block;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}label{display:block;margin-bottom:6px}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="w"><h1>Porquinho simples</h1>
+<nav><button id="ant" aria-label="Mês anterior">‹</button><span id="mes"></span><button id="prox" aria-label="Próximo mês">›</button></nav>
+<div id="saldo">R$ 0,00</div><div class="es"><span>Entrou <b id="e"></b></span><span>Saiu <b id="s"></b></span></div>
+<div class="tabs"><button id="ta" aria-pressed="true">Lançar</button><button id="tb" aria-pressed="false">Dividir</button></div></div></header>
+<main class="w" id="va"><input id="tx" placeholder="25 gasolina" aria-label="Valor e descrição" autocomplete="off">
+<div class="b"><button id="g">Gastei</button><button id="r">Recebi</button></div>
+<p id="msg" role="status"></p><ul id="l"></ul></main>
+<section class="w" id="vb" hidden><label for="dv">Quanto quer dividir?</label><input id="dv" inputmode="decimal" autocomplete="off">
+<p id="dh"><small>Vazio usa o que entrou no mês.</small></p><ul id="dl"></ul><p id="dt" role="status"></p></section>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='porquinho-simples';
+let S={items:{},del:[]},off=0,col=null,entrou=0,dref=null,dp=false;
+const BK={Essencial:50,Investimentos:10,Reserva:10,'Negócio':15,Lazer:15};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const loc=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);
+const msg=t=>$('msg').textContent=t;
+const RX=/\d[\d.,]*/;
+function num(t){let m=t.match(RX);if(!m)return 0;m=m[0].replace(/[.,]+$/,'');
+  if(m.includes(','))m=m.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(m))m=m.replace(/\./g,'');
+  return Math.round(parseFloat(m)*100)/100||0}
+function draw(){
+  const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+off);const m=iso(d).slice(0,7);
+  $('mes').textContent=d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  const a=Object.entries(S.items).filter(x=>x[1].data.startsWith(m)).sort((x,y)=>y[1].data.localeCompare(x[1].data)||y[0].localeCompare(x[0]));
+  let e=0,s=0;a.forEach(([,x])=>x.tipo==='e'?e+=x.valor:s+=x.valor);
+  $('saldo').textContent=brl(e-s);$('e').textContent=brl(e);$('s').textContent=brl(s);
+  entrou=e;div();
+  $('l').replaceChildren(...a.map(([id,x])=>{
+    const li=document.createElement('li'),t=document.createElement('div'),q=document.createElement('small'),v=document.createElement('b'),b=document.createElement('button');
+    t.textContent=x.desc;q.textContent=x.data.slice(8,10)+'/'+x.data.slice(5,7)+' '+x.data.slice(11);t.append(q);
+    v.textContent=(x.tipo==='e'?'+ ':'- ')+brl(x.valor);v.className=x.tipo==='e'?'in':'out';
+    b.textContent='✕';b.setAttribute('aria-label','Apagar '+x.desc);
+    b.onclick=()=>{if(b.textContent==='✕'){b.textContent='Apagar?';setTimeout(()=>b.textContent='✕',3000);return}
+      delete S.items[id];S.del.push(id);loc();draw();sync()};
+    li.append(t,v,b);return li}))}
+function div(){const P=S.pct||BK,v=num($('dv').value)||entrou;let t=0;
+  $('dv').placeholder=brl(entrou);
+  if(!$('dl').children.length)$('dl').append(...Object.keys(BK).map(k=>{
+    const li=document.createElement('li'),d=document.createElement('div'),val=document.createElement('span'),p=document.createElement('b');
+    d.textContent=k;val.className='v';d.append(val);
+    const bt=(s,n)=>{const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-label',(n<0?'Diminuir ':'Aumentar ')+k);
+      b.onclick=()=>{const q={...BK,...S.pct};q[k]=Math.max(0,Math.min(100,q[k]+n));S.pct=q;S.pp=1;loc();div();savePct()};return b};
+    li.append(d,bt('−',-5),p,bt('+',5));return li}));
+  Object.keys(BK).forEach((k,i)=>{const n=P[k]??0,li=$('dl').children[i];t+=n;li.querySelector('.v').textContent=brl(v*n/100);li.querySelector('b').textContent=n+'%'});
+  $('dt').textContent=t===100?'Total: 100%, tudo dividido.':t>100?'Total: '+t+'%. Tire '+(t-100)+'%.':'Total: '+t+'%. Faltam '+(100-t)+'%.';
+  $('dt').className=t===100?'in':'out'}
+async function savePct(){if(!dref||!S.pp||dp)return;dp=true;let ok=false,j;
+  try{j=JSON.stringify(S.pct);await dref.set({pct:JSON.parse(j)});ok=true}catch(e){}
+  dp=false;if(ok){if(JSON.stringify(S.pct)===j){delete S.pp;loc()}else savePct()}}
+$('dv').oninput=div;
+const tab=b=>{$('va').hidden=b;$('vb').hidden=!b;$('ta').setAttribute('aria-pressed',!b);$('tb').setAttribute('aria-pressed',b)};
+$('ta').onclick=()=>tab(false);$('tb').onclick=()=>tab(true);
+let busy=false,again=false;
+async function sync(){if(!col)return;if(busy){again=true;return}busy=true;
+  try{for(const id of [...S.del]){await col.doc(id).delete();S.del=S.del.filter(x=>x!==id)}
+    for(const [id,x] of Object.entries(S.items))if(x.p){const{p,...c}=x;await col.doc(id).set(c);if(S.items[id])delete S.items[id].p}
+    loc()}catch(e){msg('Sem conexão: ficou salvo só neste aparelho por enquanto.')}
+  busy=false;if(again){again=false;sync()}}
+function add(tipo){const t=$('tx').value.trim(),v=num(t);if(!v){msg('Coloque o valor, tipo "25 gasolina".');$('tx').focus();return}
+  const desc=t.replace(RX,' ').replace(/r\$|\breais\b/gi,' ').replace(/\s+/g,' ').trim().replace(/^(de|do|da|com|no|na)\s+/i,'')||(tipo==='e'?'Entrada':'Gasto');
+  S.items[Date.now().toString(36)+Math.random().toString(36).slice(2,6)]={tipo,valor:v,desc,data:iso(new Date()),p:1};
+  off=0;$('tx').value='';loc();draw();msg((tipo==='e'?'Recebeu ':'Gastou ')+brl(v)+': '+desc);sync()}
+$('g').onclick=()=>add('s');$('r').onclick=()=>add('e');
+$('tx').onkeydown=e=>{if(e.key==='Enter')add('s')};
+$('ant').onclick=()=>{off--;draw()};$('prox').onclick=()=>{off++;draw()};
+draw();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t:$('tx').value,v:$('dv').value,b:$('va').hidden}));hot?.ready?.(d=>{if(d?.t&&!$('tx').value)$('tx').value=d.t;if(d?.v)$('dv').value=d.v;if(d?.b)tab(true);div()});
+(async()=>{try{const db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return;
+  const id=await u.id();if(!id)return;col=db.collection('data/users/'+id);
+  col.onSnapshot(q=>{if(q.metadata?.fromCache)return;const n={};
+    q.docs.forEach(d=>{const x=d.data();if(!S.del.includes(d.id)&&x&&typeof x.data==='string'&&typeof x.valor==='number')n[d.id]={...x}});
+    for(const k in S.items)if(S.items[k].p)n[k]=S.items[k];
+    S.items=n;loc();draw()},()=>{});
+  sync();
+  dref=db.doc('data/users/'+id+'/ajustes/divisao');
+  if(S.pp)savePct();else{const q=await dref.get();const x=q.exists&&q.data();if(x&&x.pct&&!S.pp){S.pct={...x.pct};loc();div()}}
+  }catch(e){}})();
+}
+</script></body></html>
