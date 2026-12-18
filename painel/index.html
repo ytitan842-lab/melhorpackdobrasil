@@ -570,7 +570,10 @@ function grupoCampAuto(){const m={},cont={};const bak=ads;ads=adsAll;
 function prodForte(){const d=addDia(diaRB(new Date()),-30),c={};for(const s of vendas){if(s.status!=='aprovada'||s.dia<d)continue;const g=grupoProd(s.prod);if(g)c[g]=(c[g]||0)+1}
  const o=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return o?o[0]:''}
 let cgAuto={};const grupoCamp=cid=>cgMan[cid]!==undefined?cgMan[cid]:(cgAuto[cid]||'');
-function aplicarProd(){cgAuto=grupoCampAuto();const f=a=>!prodF||grupoCamp(a.cid)===prodF;ads=adsAll.filter(f);prevAds=prevAll.filter(f);gdia=prodF?[]:gdiaAll}
+function aplicarProd(){cgAuto=grupoCampAuto();const f=a=>!prodF||grupoCamp(a.cid)===prodF;ads=adsAll.filter(f);prevAds=prevAll.filter(f);gdia=prodF?[]:gdiaAll;completaIC()}
+/* todo pedido gerado passou pelo checkout: se o Meta atrasou ou perdeu o evento, o IC do anúncio vale no mínimo os pedidos dele no período */
+function completaIC(){const f=faixa(),c={};for(const s of vendas){if(s.tipo!=='principal'||s.dia<f[0]||s.dia>f[1])continue;const a=anuncioDa(s);if(a)c[a.id]=(c[a.id]||0)+1}
+ for(const a of ads){if(a.icMeta===undefined)a.icMeta=a.ic;a.ic=Math.max(a.icMeta,c[a.id]||0)}}
 function gruposAll(){return[...new Set([...vendas.map(s=>grupoProd(s.prod)),...Object.values(cgMan),...Object.values(cgAuto)].filter(Boolean))].sort()}
 function rProds(){const gs=gruposAll();const el=$('prodsF');el.hidden=gs.length<1;if(prodF&&!gs.includes(prodF)&&vendas.length){prodF='';ls.set('ps_prod','')}
  el.innerHTML=[['','Todos os produtos'],...gs.map(g=>[g,g])].map(([v,l])=>`<button data-pr="${esc(v)}" aria-pressed="${prodF===v}">${esc(l)}</button>`).join('');
@@ -611,7 +614,7 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-17-atribuicao';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-18-checkout';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
 function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
@@ -716,7 +719,7 @@ function rFunilN(){const sel=$('fcamp'),camps=[...new Map(ads.filter(a=>a.cid).m
  h+=`<div class="fr"><div class="w"><div class="t" style="--c:#f43f5e;width:${100-(et.length-1)*passo}%"><span>Cancelaram (reembolso ou chargeback)</span><b>${int(canc)}</b></div></div><span class="pp">${comp?pct(canc/comp*100):''}</span><span class="cp"></span></div>`;
  $('funilN').innerHTML=h;
  const semAd=pv.filter(s=>s.status==='aprovada'&&s.tipo==='principal'&&!anuncioDa(s)).length;
- $('funilNote').textContent=`Até o checkout, os números são do Meta (só o que ele atribui aos anúncios). Compras e cancelamentos vêm das plataformas de venda, sem contar order bumps.${semAd?` ${semAd} das ${comp} compras não têm anúncio de origem.`:''}${g.quiz?'':' A etapa do quiz aparece quando o pixel mandar o evento Lead ao terminar o quiz.'}`}
+ $('funilNote').textContent=`Até o checkout, os números são do Meta (só o que ele atribui aos anúncios); se ele registrar menos checkouts que os pedidos do anúncio, valem os pedidos. Compras e cancelamentos vêm das plataformas de venda, sem contar order bumps.${semAd?` ${semAd} das ${comp} compras não têm anúncio de origem.`:''}${g.quiz?'':' A etapa do quiz aparece quando o pixel mandar o evento Lead ao terminar o quiz.'}`}
 function desenhaVdia(){const svg=$('vdia');if(!svg||!svg.clientWidth)return;const s=serie(),v=s.n,W=svg.clientWidth,H=240,L=30,B=24,R=6,T=12,n=v.length,mx=Math.max(1,...v);
  $('vdiaSub').textContent=`por ${n===24?'hora':'dia'} · ${int(v.reduce((a,b)=>a+b,0))} no total`;
  const bw=(W-L-R)/n,y=val=>T+(1-val/mx)*(H-T-B);
@@ -736,7 +739,7 @@ function rFita(T){const tent=doPeriodo().filter(s=>s.tipo==='principal'&&['aprov
  $('fcol').innerHTML=C.map(([l,v])=>`<div><small>${l}</small><span class="num">${esc(fmtN(v))}</span></div>`).join('')+`<div><small>Ticket médio</small><span class="num" style="color:#c4b5fd">${tk?esc(brl(tk)):'—'}</span></div>`;
  const B=[[T.impr?brl(T.spend/T.impr*1000):'—','por mil impressões'],[T.clicks?brl(T.spend/T.clicks):'—','por clique'],[T.lpv?brl(T.spend/T.lpv):'—','por visita'],[T.ic?brl(T.spend/T.ic):'—','por checkout'],[int(pend),'pendentes','am'],[fr.length?brl(T.spend/fr.length):'—','por compra'],['+'+brl(vB),'em vendas','vd'],['+'+brl(vU),'em vendas','vd'],[fr.length?brl(vF/fr.length):'—','só o produto']];
  $('fbot').innerHTML=B.map(([v,l,c])=>`<div><b class="${c||''}">${esc(v)}</b><small class="${c||''}">${l}</small></div>`).join('');
- $('fitaNote').textContent='Impressões, cliques, visitas e checkouts vêm do Meta. Tentativas são vendas que geraram pagamento (aprovadas, pendentes e recusadas); compras, order bump e upsell vêm das plataformas de venda.';
+ $('fitaNote').textContent='Impressões, cliques, visitas e checkouts vêm do Meta; se ele registrar menos checkouts que os pedidos do anúncio, valem os pedidos. Tentativas são vendas que geraram pagamento (aprovadas, pendentes e recusadas); compras, order bump e upsell vêm das plataformas de venda.';
  fitaDados=C.map(c=>c[1]);desenhaFita()}
 let fitaDados=[];
 function desenhaFita(){const svg=$('fita');if(!svg||!svg.clientWidth||!fitaDados.length)return;const W=svg.clientWidth,H=130,cw=W/9,mid=H/2,mx=Math.max(1,...fitaDados);
