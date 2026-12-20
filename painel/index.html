@@ -244,14 +244,17 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
 .ol{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:13px}
 .ol:last-child{border:0}.ol span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ol small{grid-column:1;color:var(--mut);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ol b{white-space:nowrap}.oc.gr .ol b{color:var(--ok)}.oc.rd .ol b{color:var(--bad)}
-.fnhd{display:grid;grid-template-columns:minmax(0,1fr) 84px 110px;gap:10px;font-size:11px;font-weight:800;color:var(--mut);margin-bottom:6px}
-.fnhd span:nth-child(n+2){text-align:right}
-.fr{display:grid;grid-template-columns:minmax(0,1fr) 84px 110px;gap:10px;align-items:center;margin:7px 0}
-.fr .w{display:flex;justify-content:center}
-.fr .t{--c:#22d3ee;display:flex;justify-content:space-between;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;font-weight:800;font-size:14px;border:1.5px solid var(--c);white-space:nowrap;overflow:hidden;
- background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,#0b0a10),color-mix(in srgb,var(--c) 10%,#0b0a10));box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 14px color-mix(in srgb,var(--c) 18%,transparent)}
-.fr .t span{overflow:hidden;text-overflow:ellipsis}.fr .t b{font-size:17px}.fr .pp,.fr .cp{text-align:right;font-size:13px}.fr .pp{font-weight:800}.fr .cp{color:var(--mut)}
-@media(max-width:600px){.fnhd,.fr{grid-template-columns:minmax(0,1fr) 50px 70px;gap:6px}.fr .t{padding:0 10px;font-size:12px;height:40px}.fr .t b{font-size:14px}.fr .pp,.fr .cp{font-size:12px}}
+.fz{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));text-align:center;margin-top:6px}
+.fz .l{display:flex;align-items:flex-end;justify-content:center;font-size:13px;line-height:1.25;color:#cfcada;padding:0 3px 14px}
+.fz .g{grid-column:1/-1;position:relative;height:230px}
+.fz svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fz .q{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:center}
+.fz .q b{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.02em;text-shadow:0 1px 4px #12062acc}
+.fz .q b+b{border-left:1px solid #ffffff12}.fz .q b{height:100%;display:flex;align-items:center;justify-content:center}
+.fz .v{padding-top:12px;font-size:16px;font-weight:700}.fz .v small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap}
+.fzx{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}.fzx b{color:var(--ink)}.fzx .r b{color:var(--bad)}
+.fi{width:40px;height:40px;border-radius:50%;border:0;background:none;color:var(--mut);display:grid;place-items:center;padding:0;cursor:pointer}.fi svg{width:24px;height:24px}
+@media(max-width:600px){.fz .l{font-size:11.5px;padding:0 2px 10px}.fz .g{height:190px}.fz .q b{font-size:16px}.fz .v{font-size:14px}.fz .v small{font-size:10.5px}}
 .fsel{min-height:40px;border-radius:12px;border:1px solid var(--line);background:#0e0d12;padding:0 12px;font-size:14px;max-width:260px}
 .leg2{display:flex;gap:14px;font-size:13px;color:var(--mut)}.leg2 i{display:inline-block;width:14px;height:3px;border-radius:3px;margin-right:6px;vertical-align:middle}
 #vdia{width:100%;height:240px;display:block}
@@ -264,9 +267,9 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
     <div class="oc rd"><h3>GASTARAM E NÃO VENDERAM</h3><div id="olGasto"></div></div>
    </div></div>
 
-  <div class="card" data-oc="degraus"><div class="hd"><div><h2 style="display:inline">Funil</h2><span class="sub" style="margin-left:8px">do anúncio até a compra</span></div><div style="display:flex;gap:8px;align-items:center"><select class="fsel" id="fcamp" aria-label="Campanha do funil"><option value="">Todas as campanhas</option></select><button class="ocb" data-ocb="degraus">Ocultar</button></div></div>
-   <div class="cbody"><div class="fnhd"><span></span><span>PASSARAM</span><span>CUSTO POR PESSOA</span></div><div id="funilN"></div>
-   <p class="note" id="funilNote"></p></div></div>
+  <div class="card" data-oc="degraus"><div class="hd"><div><h2 style="display:inline">Funil</h2><span class="sub" style="margin-left:8px">do anúncio até a compra</span></div><div style="display:flex;gap:8px;align-items:center"><select class="fsel" id="fcamp" aria-label="Campanha do funil"><option value="">Todas as campanhas</option></select><button class="fi" id="funilI" aria-label="Como o funil é calculado" aria-expanded="false" aria-controls="funilNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.5v.01"/></svg></button><button class="ocb" data-ocb="degraus">Ocultar</button></div></div>
+   <div class="cbody"><div id="funilN"></div>
+   <p class="note" id="funilNote" hidden></p></div></div>
 
   <div class="row2">
    <div class="card"><div class="hd"><div><h2>Receita × gasto</h2><div class="sub" id="chartSub"></div></div>
@@ -614,7 +617,7 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-18-checkout';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-19-funil';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
 function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
@@ -712,14 +715,17 @@ function rFunilN(){const sel=$('fcamp'),camps=[...new Map(ads.filter(a=>a.cid).m
  const A=fCamp?ads.filter(a=>a.cid===fCamp):ads;const g=A.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','quiz','ic'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,quiz:0,ic:0});
  const pv=doPeriodo().filter(s=>{if(!fCamp)return true;const m=campDa(s);return m&&m.cid===fCamp});
  const comp=pv.filter(s=>s.status==='aprovada'&&s.tipo==='principal').length,canc=pv.filter(s=>s.status==='reembolso'||s.status==='chargeback').length;
- const et=[['Viram o anúncio',g.impr,'#22d3ee'],['Clicaram',g.clicks,'#3b82f6'],['Abriram a página',g.lpv,'#8b5cf6']];
- if(g.quiz)et.push(['Terminaram o quiz',g.quiz,'#a855f7']);et.push(['Iniciaram o checkout',g.ic,'#d946ef'],['Compraram',comp,'#22c55e']);
- const n=et.length+1,passo=40/n;
- let h=et.map(([l,v,c],i)=>{const prev=i?et[i-1][1]:0;return`<div class="fr"><div class="w"><div class="t" style="--c:${c};width:${100-i*passo}%"><span>${l}</span><b>${int(v)}</b></div></div><span class="pp">${i&&prev?pct(v/prev*100):''}</span><span class="cp">${v&&g.spend?esc(brl(g.spend/v)):'—'}</span></div>`}).join('');
- h+=`<div class="fr"><div class="w"><div class="t" style="--c:#f43f5e;width:${100-(et.length-1)*passo}%"><span>Cancelaram (reembolso ou chargeback)</span><b>${int(canc)}</b></div></div><span class="pp">${comp?pct(canc/comp*100):''}</span><span class="cp"></span></div>`;
+ const inic=pv.filter(s=>s.tipo==='principal').length;
+ const et=[['Cliques no link',g.clicks],['Vis. página',g.lpv]];
+ if(g.quiz)et.push(['Fim do quiz',g.quiz]);et.push(['ICs',g.ic],['Vendas inic.',inic],['Vendas apr.',comp]);
+ const n=et.length,base=g.clicks,hs=et.map(([,v])=>base?Math.max(1.5,Math.min(100,v/base*100))/2:1.5);
+ /* cada etapa é plana no meio da coluna e curva até a próxima */
+ const lado=k=>{let d='';for(let i=1;i<n;i++){const a=i*100-50,b=a+100,m=a+50;d+=k>0?` C${m} ${50-hs[i-1]} ${m} ${50-hs[i]} ${b} ${50-hs[i]}`:` C${(n-i)*100} ${50+hs[n-i]} ${(n-i)*100} ${50+hs[n-i-1]} ${(n-i)*100-50} ${50+hs[n-i-1]}`}return d};
+ const d=`M0 ${50-hs[0]} H50${lado(1)} H${n*100} V${50+hs[n-1]} H${n*100-50}${lado(-1)} H0Z`;
+ const h=`<div class="fz" style="--n:${n}">${et.map(([l])=>`<div class="l">${l}</div>`).join('')}<div class="g"><svg viewBox="0 0 ${n*100} 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fzg"><stop offset="0" stop-color="#a78bfa"/><stop offset=".45" stop-color="#7c3aed"/><stop offset="1" stop-color="#3b1d7a"/></linearGradient></defs><path d="${d}" fill="url(#fzg)"/></svg><div class="q">${et.map(([,v])=>`<b>${base?pct(v/base*100).replace(',0%','%'):'—'}</b>`).join('')}</div></div>${et.map(([,v])=>`<div class="v">${int(v)}<small>${v&&g.spend?esc(brl(g.spend/v)):'—'}</small></div>`).join('')}</div><div class="fzx"><span><b>${int(g.impr)}</b> viram o anúncio</span><span><b>${g.impr?pct(g.clicks/g.impr*100):'—'}</b> clicaram</span><span class="r"><b>${int(canc)}</b> cancelaram</span></div>`;
  $('funilN').innerHTML=h;
  const semAd=pv.filter(s=>s.status==='aprovada'&&s.tipo==='principal'&&!anuncioDa(s)).length;
- $('funilNote').textContent=`Até o checkout, os números são do Meta (só o que ele atribui aos anúncios); se ele registrar menos checkouts que os pedidos do anúncio, valem os pedidos. Compras e cancelamentos vêm das plataformas de venda, sem contar order bumps.${semAd?` ${semAd} das ${comp} compras não têm anúncio de origem.`:''}${g.quiz?'':' A etapa do quiz aparece quando o pixel mandar o evento Lead ao terminar o quiz.'}`}
+ $('funilNote').textContent=`A porcentagem é sobre os cliques no link; o valor embaixo de cada etapa é o custo por pessoa. Vendas iniciadas são todos os pedidos, pagos ou não. Até o checkout, os números são do Meta (só o que ele atribui aos anúncios); se ele registrar menos checkouts que os pedidos do anúncio, valem os pedidos. Compras e cancelamentos vêm das plataformas de venda, sem contar order bumps.${semAd?` ${semAd} das ${comp} compras não têm anúncio de origem.`:''}${g.quiz?'':' A etapa do quiz aparece quando o pixel mandar o evento Lead ao terminar o quiz.'}`}
 function desenhaVdia(){const svg=$('vdia');if(!svg||!svg.clientWidth)return;const s=serie(),v=s.n,W=svg.clientWidth,H=240,L=30,B=24,R=6,T=12,n=v.length,mx=Math.max(1,...v);
  $('vdiaSub').textContent=`por ${n===24?'hora':'dia'} · ${int(v.reduce((a,b)=>a+b,0))} no total`;
  const bw=(W-L-R)/n,y=val=>T+(1-val/mx)*(H-T-B);
@@ -867,6 +873,7 @@ function setPer(p){periodo=p;ls.set('ps_per',p);document.querySelectorAll('#pers
  adsAll=[];prevAll=[];gdiaAll=[];metaAt=0;render();if(mcp)vigiarMeta()}
 document.querySelectorAll('#pers button').forEach(b=>b.onclick=()=>setPer(b.dataset.p));
 const cust=()=>{if($('dIni').value&&$('dFim').value){ls.set('ps_custom',[$('dIni').value,$('dFim').value]);setPer('custom')}};$('dIni').onchange=cust;$('dFim').onchange=cust;
+$('funilI').onclick=e=>{const x=$('funilNote');x.hidden=!x.hidden;e.currentTarget.setAttribute('aria-expanded',!x.hidden)};
 $('fcamp').onchange=e=>{fCamp=e.target.value;rFunilN()};
 $('prodsF').onclick=e=>{const b=e.target.closest('[data-pr]');if(!b)return;prodF=b.dataset.pr;ls.set('ps_prod',prodF);vPag=1;render()};
 $('cgLista').onchange=e=>{const t=e.target.closest('[data-cg]');if(!t)return;cgMan[t.dataset.cg]=t.value;ls.set('ps_cgrp',cgMan);t.blur();render()};
