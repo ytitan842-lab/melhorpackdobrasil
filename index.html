@@ -152,32 +152,38 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
 <section class="hero">
   <div class="wrap">
     <h1><span class="glow2">O som do paredão</span> no seu <span class="glow">bolso</span></h1>
+    <!-- MINI VSL (vídeo no próprio domínio, vertical 9:16, sem autoplay) -->
+    <style>
+      .vsl{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:18px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+      .vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+      .vsl-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#ff2bd6,#22e4ff);box-shadow:0 0 34px rgba(255,43,214,.8);display:flex;align-items:center;justify-content:center;animation:pulsar 1.2s infinite}
+      .vsl-play span{font-size:40px;color:#07060d;margin-left:7px;line-height:1}
+      .vsl.tocando .vsl-play{display:none}
+      @keyframes pulsar{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+    </style>
+    <div class="vsl" id="vslBox">
+      <video id="vsl" src="mini-vsl-v6.mp4" poster="mini-vsl-v6-capa.webp" preload="metadata" playsinline webkit-playsinline width="720" height="1280"></video>
+      <button class="vsl-play" id="vslPlay" type="button" aria-label="Assistir ao vídeo"><span>&#9654;</span></button>
+    </div>
+    <script>
+      (function(){
+        var box=document.getElementById('vslBox'),v=document.getElementById('vsl'),b=document.getElementById('vslPlay'),jaContou=false;
+        b.addEventListener('click',function(){
+          v.muted=false; v.controls=true; box.classList.add('tocando');
+          var p=v.play(); if(p&&p.catch) p.catch(function(){ box.classList.remove('tocando'); });
+          if(!jaContou){ jaContou=true; try{ window.clarity&&clarity('event','vsl_play'); }catch(_){} }
+        });
+        v.addEventListener('ended',function(){ v.controls=false; box.classList.remove('tocando'); try{ v.currentTime=0; }catch(_){} });
+      })();
+    </script>
     <!-- Telas baixas (celular pequeno / navegador do Instagram): menos espaço vazio pro botão caber na primeira tela -->
-    <style>@media (max-width:519px) and (max-height:730px){.hero{padding-top:12px}#confianca{margin-top:10px!important}#confianca+p{margin-top:8px!important}#capaVideo{margin:10px 0!important}}</style>
+    <style>@media (max-width:519px) and (max-height:730px){.hero{padding-top:12px}#confianca{margin-top:10px!important}#confianca+p{margin-top:8px!important}#vslBox{margin-top:10px!important}}</style>
     <!-- BLOCO DE CONFIANÇA -->
     <div id="confianca" style="margin:16px 0 0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;text-align:center">
       <p style="margin:0;font-size:20px;font-weight:900;line-height:1.2"><span class="glow2">Não é plataforma que cai</span></p>
       <p style="margin:8px 0 0;font-size:16px;font-weight:600;line-height:1.45;color:#fff">Aqui tu baixa as músicas pro teu celular ou pen drive e elas ficam tuas, pra ouvir offline pra sempre.</p>
     </div>
     <p style="text-align:center;margin:14px 0 0"><span style="display:inline-block;padding:8px 14px;border-radius:999px;border:2px solid var(--neon2);font-weight:900;font-size:14px;letter-spacing:.2px;white-space:nowrap;max-width:100%;color:#fff;box-shadow:0 0 18px rgba(34,228,255,.45)">🔥 <span class="glow2">ATUALIZADAS 2026</span></span></p>
-    <!-- ========= VÍDEO DO TOPO =========
-         Cole o link do YouTube entre as aspas abaixo (ex.: https://youtu.be/AbC123xyz).
-         O vídeo precisa estar como "Não listado" ou "Público". Enquanto estiver vazio, aparece a foto hero.webp -->
-    <script>var VIDEO_TOPO = "https://youtu.be/n8H8ZQkkilw";</script>
-    <div id="videoTopo"><div style="margin:22px 0"><img src="capa-video.webp" width="720" height="405" alt="100.000 músicas" fetchpriority="high" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px"></div></div>
-    <script>
-      (function(){
-        var m=(VIDEO_TOPO||'').match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
-        if(!m) return;
-        var id=m[1];
-        var box=document.getElementById('videoTopo');
-        // Capa com botão de play: o vídeo só carrega (com som) quando a pessoa aperta
-        box.innerHTML='<div id="capaVideo" style="margin:22px 0;cursor:pointer"><div style="position:relative"><img src="capa-video.webp" width="720" height="405" alt="100.000 músicas" fetchpriority="high" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px"><div style="position:absolute;left:0;right:0;bottom:7%;display:flex;justify-content:center"><div style="width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#ff2bd6,#22e4ff);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(255,43,214,.8);animation:pulsar 1.2s infinite"><span style="font-size:30px;color:#07060d;margin-left:5px">&#9654;</span></div></div></div><div style="margin:12px auto 0;width:max-content;max-width:100%;background:#07060d;border:2px solid #ff2bd6;border-radius:12px;padding:10px 16px;font-weight:900;font-size:15px;text-align:center">&#9654; VEJA O QUE VEM DENTRO</div></div><style>@keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}</style>';
-        document.getElementById('capaVideo').addEventListener('click',function(){
-          box.innerHTML='<div style="position:relative;aspect-ratio:9/16;max-width:360px;margin:22px auto;border-radius:18px;overflow:hidden;border:1px solid var(--line)"><iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>';
-        });
-      })();
-    </script>
     <p style="margin:14px 0 -8px;text-align:center;font-size:14px;font-weight:700;color:var(--mut)">A partir de R$ 37 · pagamento único</p>
     <a class="btn" href="#planos">QUERO MEU PACK AGORA</a>
     <div class="badges"><span>🔒 Pagamento seguro</span><span>⚡ Acesso imediato</span><span>♾️ Vitalício</span></div>
