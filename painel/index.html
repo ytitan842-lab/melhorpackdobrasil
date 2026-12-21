@@ -532,6 +532,10 @@ function comprador(r){if(r[13]!==undefined||r[14]!==undefined)return{nome:String
  const L=[];const ach=(x,pre,d)=>{if(!x||d>7)return;if(typeof x!=='object'){L.push([pre.toLowerCase(),x]);return}for(const[k,v]of Object.entries(x))ach(v,pre?pre+'.'+k:k,d+1)};ach(o,'',0);
  const pega=rs=>{for(const re of rs){const f=L.find(([k,v])=>re.test(k)&&v);if(f)return String(f[1])}return''};
  const lim=x=>/^\*+$/.test(x)?'':x;if(o.nome||o.email)return{nome:lim(o.nome||''),email:lim(o.email||'')};return{nome:lim(pega([/(buyer|customer|cliente|comprador|client)\.(full_?name|name|nome)$/,/(^|\.)(customer|buyer)_?name$/])),email:lim(pega([/(buyer|customer|cliente|comprador|client)\.e?-?mail$/,/(^|\.)e?-?mail$/]))}}
+/* o mesmo comprador (e-mail) que gera outro Pix do mesmo produto no mesmo dia conta uma vez: se pagou, vale a paga; senão, a tentativa mais nova. Venda paga nunca sai. */
+function umaPorComprador(l){const k=s=>s.email&&!s.email.includes('*')?s.email.trim().toLowerCase()+'|'+s.prod+'|'+s.dia:'',ab=s=>s.status==='pendente'||s.status==='recusada',pago=new Set(),ult=new Map();
+ for(const s of l){const c=k(s);if(!c)continue;if(!ab(s))pago.add(c);else{const u=ult.get(c);if(!u||s.ts>=u.ts)ult.set(c,s)}}
+ return l.filter(s=>{const c=k(s);return!c||!ab(s)||(!pago.has(c)&&ult.get(c)===s)})}
 /* a plataforma manda um aviso quando gera o pagamento e outro quando paga, com o mesmo nº de pedido: o pendente some quando o pedido é resolvido.
    Aprovada + reembolso ficam as duas, porque o lucro desconta uma da outra. */
 function umaPorPedido(l){const k=s=>s.plat+'|'+s.id,pago=new Set(),rec=new Set(),ja=new Set();
@@ -546,9 +550,9 @@ function bumpsNoPedido(plat,prod,valor,ev){const z={n:0,v:0};if(!/last/i.test(pl
  for(const b of c[1]){let m=null;for(let k=1;k<1<<c[2].length;k++){const q=c[2].filter((_,i)=>k>>i&1),s=q.reduce((a,x)=>a+x,0);if(b+s===tot&&(!m||q.length<m.n))m={n:q.length,v:s/100}}if(m)return m}
  return z}
 function lerVendas(p){const v=(p&&(p.values||(p.content&&p.content.values)))||[];
- return umaPorPedido(v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
+ return umaPorComprador(umaPorPedido(v.slice(1).filter(r=>r&&r[0]).map(r=>{const ts=new Date(String(r[0]).replace(/^'/,''));const prod=r[4]||'';const ev=r[11]||'';
   const tipo=/upsell/i.test(prod+' '+ev)?'upsell':/bump|receber o (pack|kit) no whats/i.test(prod+' '+ev)?'bump':'principal';
-  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,bp:tipo==='principal'?bumpsNoPedido(r[1]||'',prod,num(r[5]),ev):{n:0,v:0},...comprador(r)}}).filter(s=>s.dia&&!/^\[TESTE\]/i.test(s.prod)))}
+  return{ts,dia:isNaN(ts)?'':diaRB(ts),plat:r[1]||'',status:normSt(r[2]),id:String(r[3]||'').replace(/^'/,''),prod,valor:num(r[5]),src:r[6]||'',camp:r[7]||'',med:r[8]||'',cont:r[9]||'',term:r[10]||'',ev,pag:pagto(r[12],ev),tipo,bp:tipo==='principal'?bumpsNoPedido(r[1]||'',prod,num(r[5]),ev):{n:0,v:0},...comprador(r)}}).filter(s=>s.dia&&!/^\[TESTE\]/i.test(s.prod))))}
 
 function idUtm(x){const m=String(x||'').split('|').map(y=>y.trim().match(/^(\d{8,})(?:::|$)/)).find(Boolean);return m?m[1]:''}/* a Lastlink cola ::fbclid:: depois do ID */
 function anuncioDa(s){const c=String(s.cont||'').trim();if(c){const idc=idUtm(c);if(idc){const a=ads.find(a=>a.id===idc);if(a)return a}const nm=c.split('|')[0].trim().toLowerCase(),cid=idUtm(s.camp);const ig=ads.filter(a=>a.name.toLowerCase()===nm);return(cid&&ig.find(a=>a.cid===cid))||(ig.length===1&&!cid?ig[0]:null)}return null}
@@ -617,7 +621,7 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-19-funil';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-21-comprador';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
 function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
 function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
@@ -715,7 +719,7 @@ function rFunilN(){const sel=$('fcamp'),camps=[...new Map(ads.filter(a=>a.cid).m
  const A=fCamp?ads.filter(a=>a.cid===fCamp):ads;const g=A.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','quiz','ic'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,quiz:0,ic:0});
  const pv=doPeriodo().filter(s=>{if(!fCamp)return true;const m=campDa(s);return m&&m.cid===fCamp});
  const comp=pv.filter(s=>s.status==='aprovada'&&s.tipo==='principal').length,canc=pv.filter(s=>s.status==='reembolso'||s.status==='chargeback').length;
- const inic=pv.filter(s=>s.tipo==='principal').length;
+ const inic=new Set(pv.filter(s=>s.tipo==='principal').map(s=>s.id?s.plat+'|'+s.id:s)).size;/* pedido pago e reembolsado são duas linhas, mas uma venda iniciada */
  const et=[['Cliques no link',g.clicks],['Vis. página',g.lpv]];
  if(g.quiz)et.push(['Fim do quiz',g.quiz]);et.push(['ICs',g.ic],['Vendas inic.',inic],['Vendas apr.',comp]);
  const n=et.length,base=g.clicks,hs=et.map(([,v])=>base?Math.max(1.5,Math.min(100,v/base*100))/2:1.5);
@@ -725,7 +729,7 @@ function rFunilN(){const sel=$('fcamp'),camps=[...new Map(ads.filter(a=>a.cid).m
  const h=`<div class="fz" style="--n:${n}">${et.map(([l])=>`<div class="l">${l}</div>`).join('')}<div class="g"><svg viewBox="0 0 ${n*100} 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fzg"><stop offset="0" stop-color="#a78bfa"/><stop offset=".45" stop-color="#7c3aed"/><stop offset="1" stop-color="#3b1d7a"/></linearGradient></defs><path d="${d}" fill="url(#fzg)"/></svg><div class="q">${et.map(([,v])=>`<b>${base?pct(v/base*100).replace(',0%','%'):'—'}</b>`).join('')}</div></div>${et.map(([,v])=>`<div class="v">${int(v)}<small>${v&&g.spend?esc(brl(g.spend/v)):'—'}</small></div>`).join('')}</div><div class="fzx"><span><b>${int(g.impr)}</b> viram o anúncio</span><span><b>${g.impr?pct(g.clicks/g.impr*100):'—'}</b> clicaram</span><span class="r"><b>${int(canc)}</b> cancelaram</span></div>`;
  $('funilN').innerHTML=h;
  const semAd=pv.filter(s=>s.status==='aprovada'&&s.tipo==='principal'&&!anuncioDa(s)).length;
- $('funilNote').textContent=`A porcentagem é sobre os cliques no link; o valor embaixo de cada etapa é o custo por pessoa. Vendas iniciadas são todos os pedidos, pagos ou não. Até o checkout, os números são do Meta (só o que ele atribui aos anúncios); se ele registrar menos checkouts que os pedidos do anúncio, valem os pedidos. Compras e cancelamentos vêm das plataformas de venda, sem contar order bumps.${semAd?` ${semAd} das ${comp} compras não têm anúncio de origem.`:''}${g.quiz?'':' A etapa do quiz aparece quando o pixel mandar o evento Lead ao terminar o quiz.'}`}
+ $('funilNote').textContent=`A porcentagem é sobre os cliques no link; o valor embaixo de cada etapa é o custo por pessoa. Vendas iniciadas são todos os pedidos, pagos ou não; o mesmo comprador com o mesmo produto no mesmo dia conta uma vez. Até o checkout, os números são do Meta (só o que ele atribui aos anúncios); se ele registrar menos checkouts que os pedidos do anúncio, valem os pedidos. Compras e cancelamentos vêm das plataformas de venda, sem contar order bumps.${semAd?` ${semAd} das ${comp} compras não têm anúncio de origem.`:''}${g.quiz?'':' A etapa do quiz aparece quando o pixel mandar o evento Lead ao terminar o quiz.'}`}
 function desenhaVdia(){const svg=$('vdia');if(!svg||!svg.clientWidth)return;const s=serie(),v=s.n,W=svg.clientWidth,H=240,L=30,B=24,R=6,T=12,n=v.length,mx=Math.max(1,...v);
  $('vdiaSub').textContent=`por ${n===24?'hora':'dia'} · ${int(v.reduce((a,b)=>a+b,0))} no total`;
  const bw=(W-L-R)/n,y=val=>T+(1-val/mx)*(H-T-B);
