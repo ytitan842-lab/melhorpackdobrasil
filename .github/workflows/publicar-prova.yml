@@ -1,0 +1,45 @@
+name: Publicar bloco de prova
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear video e inserir bloco de prova
+        run: |
+          git rm -q prova-whatsapp.mp4
+          git mv prova-whatsapp-borrado.mp4 prova-whatsapp.mp4
+          python3 <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          anchor = '<section id="amostras">'
+          assert 'prova-whatsapp.mp4' not in s, 'bloco ja existe'
+          assert s.count(anchor) == 1, 'ancora amostras nao unica'
+          block = '''<section id="prova-entrega" style="background:#000;color:#fff;padding:56px 20px;text-align:center">
+            <div style="max-width:720px;margin:0 auto">
+              <span style="display:inline-block;border:1px solid #fff;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;letter-spacing:2px">ENTREGA IMEDIATA</span>
+              <h2 style="margin:18px 0 10px;font-size:clamp(26px,6vw,38px);line-height:1.15;color:#fff">Pagou, recebeu. Baixou, é teu.</h2>
+              <p style="margin:0 auto;max-width:560px;color:#ddd;line-height:1.5">Não é plataforma que cai nem some. É arquivo: baixa pro teu aparelho e ouve offline, pra sempre.</p>
+              <video src="prova-whatsapp.mp4" preload="none" playsinline muted controls width="720" height="1558" aria-label="Vídeo de prova de entrega no WhatsApp" style="display:block;width:min(100%,340px);height:auto;aspect-ratio:720/1558;margin:28px auto;background:#111;border:1px solid #333;border-radius:18px"></video>
+              <ol style="list-style:none;margin:0 auto 24px;padding:0;max-width:560px;text-align:left;display:grid;gap:12px;color:#eee;line-height:1.45">
+                <li><strong style="color:#fff">1.</strong> Paga no Pix ou cartão, pagamento único sem mensalidade</li>
+                <li><strong style="color:#fff">2.</strong> Recebe no teu e-mail logo depois da confirmação</li>
+                <li><strong style="color:#fff">3.</strong> Baixa só a pasta que quer e ouve offline</li>
+              </ol>
+              <span style="display:inline-block;background:#fff;color:#000;border-radius:999px;padding:8px 16px;font-weight:700">30 dias de garantia</span>
+            </div>
+          </section>
+
+          '''
+          p.write_text(s.replace(anchor, block + anchor, 1), encoding='utf-8')
+          print('bloco inserido antes de #amostras')
+          PY
+          git rm -q .github/workflows/publicar-prova.yml
+          git config user.name "ytitan842-lab"
+          git config user.email "ytitan842-lab@users.noreply.github.com"
+          git add -A
+          git commit -m "Publica bloco de prova com video leve (preload none) apos os planos"
+          git push
