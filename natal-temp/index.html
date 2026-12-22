@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta de Natal · O Melhor Pack do Brasil · +100 Mil Músicas</title>
+<meta name="description" content="Oferta de Natal por tempo limitado: +100 mil músicas de R$ 100 por R$ 47, pagamento único. Entrega imediata no e-mail, baixa por pasta e ouve offline.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:460px;margin:0 auto;padding:0 16px 40px}
+#barra{position:fixed;top:0;left:0;right:0;z-index:50;background:#fff;color:#000;text-align:center;padding:8px 10px 7px;border-bottom:3px solid #c8102e}
+#barra .selo{font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+#barra .selo b{color:#c8102e}
+#relogio{font-weight:900;font-size:26px;letter-spacing:.08em;line-height:1.1;font-variant-numeric:tabular-nums}
+#barra .fim{font-size:13px;font-weight:900;color:#c8102e;text-transform:uppercase;letter-spacing:.04em;margin-top:1px}
+main{padding-top:112px}
+.logo{text-align:center;padding:18px 0 4px}
+.logo .nome{font-size:44px;font-weight:900;letter-spacing:.02em;line-height:.95;text-transform:uppercase}
+.logo .nome span{color:#000;background:#fff;padding:0 8px}
+.logo .sub{font-weight:900;letter-spacing:.34em;font-size:12px;text-transform:uppercase;margin-top:6px}
+.logo .natal{display:inline-block;margin-top:12px;background:#c8102e;color:#fff;font-weight:900;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+h1{font-size:34px;font-weight:900;line-height:1.08;text-align:center;margin:18px 0 10px;text-transform:uppercase}
+.confianca{text-align:center;color:#ddd;font-size:15px;line-height:1.45;margin-bottom:18px}
+.confianca b{color:#fff}
+video.vsl{width:100%;border-radius:16px;border:1px solid #2a2a2a;background:#111;display:block}
+.cta{display:block;background:#fff;color:#000;text-align:center;text-decoration:none;font-weight:900;font-size:19px;text-transform:uppercase;letter-spacing:.04em;padding:18px 14px;border-radius:14px;margin:18px 0 8px;border-bottom:5px solid #c8102e}
+.cta small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;margin-top:4px}
+.micro{text-align:center;color:#999;font-size:12px;margin-bottom:8px}
+.prazo-micro{text-align:center;color:#f5c542;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;margin:2px 0 10px}
+.prazo-box{background:#c8102e;border:1px solid #f5c542;border-radius:12px;padding:12px 14px;margin:14px auto 4px;max-width:360px}
+.prazo-box strong{display:block;font-size:17px;font-weight:900;text-transform:uppercase;line-height:1.25}
+.prazo-box span{display:block;font-size:13px;font-weight:700;margin-top:3px;color:#ffe9a8}
+h2{font-size:26px;font-weight:900;text-transform:uppercase;text-align:center;margin:34px 0 14px;line-height:1.15}
+.trilho{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.trilho img{height:340px;border-radius:14px;border:1px solid #2a2a2a;scroll-snap-align:start}
+.oferta{background:#0d0d0d;border:2px solid #fff;border-radius:20px;padding:24px 18px;text-align:center;margin-top:10px}
+.oferta .tag{display:inline-block;background:#c8102e;color:#fff;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.oferta h3{font-size:24px;font-weight:900;text-transform:uppercase;margin:14px 0 4px}
+.oferta img.pack{width:100%;border-radius:14px;margin:12px 0;border:1px solid #2a2a2a}
+.de{color:#aaa;font-size:19px;font-weight:700}
+.de s{text-decoration-color:#c8102e;text-decoration-thickness:3px}
+.por{font-size:58px;font-weight:900;line-height:1.05}
+.por small{font-size:20px}
+.unico{color:#ddd;font-weight:700;margin:4px 0 6px}
+.oferta ul{list-style:none;text-align:left;margin:16px auto 4px;max-width:340px}
+.oferta li{padding:8px 0;border-bottom:1px solid #222;font-size:15px}
+.oferta li:before{content:"✓ ";font-weight:900}
+.prova{background:#0d0d0d;border:1px solid #2a2a2a;border-radius:16px;padding:22px 18px;text-align:center;margin-top:14px}
+.prova .selo{display:inline-block;background:#fff;color:#000;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.prova p{color:#bbb;font-size:14px;line-height:1.5;margin:12px 0 16px}
+.prova video{width:min(100%,300px);aspect-ratio:720/1558;border-radius:14px;background:#111;border:1px solid #2a2a2a}
+.passos{text-align:left;margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.passo{display:flex;gap:12px;background:#161616;border:1px solid #262626;border-radius:12px;padding:13px 14px}
+.num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#fff;color:#000;font-weight:900;display:flex;align-items:center;justify-content:center}
+.passo strong{display:block;font-size:15px;margin-bottom:2px}
+.passo span{color:#aaa;font-size:13px;line-height:1.4}
+.garantia{margin-top:16px;border:1px dashed #555;border-radius:12px;padding:12px;font-weight:800}
+.garantia small{display:block;color:#999;font-weight:400;font-size:12px;margin-top:3px}
+.amostras audio{width:100%;margin:8px 0}
+.amostras p{color:#bbb;font-size:14px;text-align:center}
+details{background:#0d0d0d;border:1px solid #2a2a2a;border-radius:12px;padding:14px 16px;margin:10px 0}
+summary{font-weight:800;cursor:pointer}
+details p{color:#bbb;font-size:14px;line-height:1.55;margin-top:10px}
+footer{text-align:center;color:#777;font-size:12px;line-height:1.6;margin-top:34px}
+#neve{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#neve i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.85;animation:cair linear infinite}
+@keyframes cair{to{transform:translateY(110vh) translateX(24px)}}
+@media (prefers-reduced-motion:reduce){#neve{display:none}}
+.luzinhas{display:flex;justify-content:space-between;padding:2px 6px 0}
+.luzinhas i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px currentColor;animation:piscar 1.2s ease-in-out infinite alternate}
+.luzinhas i:nth-child(4n+1){background:#c8102e;color:#c8102e}
+.luzinhas i:nth-child(4n+2){background:#f5c542;color:#f5c542;animation-delay:.3s}
+.luzinhas i:nth-child(4n+3){background:#fff;color:#fff;animation-delay:.6s}
+.luzinhas i:nth-child(4n+4){background:#1f9d55;color:#1f9d55;animation-delay:.9s}
+@keyframes piscar{from{opacity:.45}to{opacity:1}}
+.oferta{border-color:#f5c542;box-shadow:0 0 0 1px #c8102e,0 0 26px rgba(245,197,66,.18)}
+.oferta .tag{background:linear-gradient(90deg,#c8102e,#8f0b21);border:1px solid #f5c542}
+.logo .natal{border:1px solid #f5c542;box-shadow:0 0 14px rgba(200,16,46,.45)}
+h2:before,h2:after{content:" ✦ ";color:#f5c542;font-size:.7em;vertical-align:middle}
+.garantia{border-color:#f5c542}
+.cta{border-bottom-color:#f5c542;box-shadow:0 4px 0 #c8102e}
+#encerrada{display:none;background:#c8102e;color:#fff;text-align:center;font-weight:900;text-transform:uppercase;letter-spacing:.1em;padding:14px;border-radius:12px;margin:18px 0}
+</style>
+</head>
+<body>
+<header id="barra">
+  <div class="selo">🎄 Oferta de Natal <b>por tempo limitado</b></div>
+  <div id="relogio">--:--:--</div>
+  <div class="fim">⏰ Só até 24 de dezembro à meia-noite</div><div class="luzinhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+<div id="neve" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="logo">
+    <div class="nome">Trilha<span>Box</span></div>
+    <div class="sub">O melhor do Brasil</div>
+    <div class="natal">🎄 Especial de Natal</div>
+  </div>
+
+  <h1>+100 mil músicas pro teu Natal</h1>
+  <p class="confianca"><b>Não é plataforma que cai.</b> Baixa e fica teu: forró, piseiro, sertanejo, funk e muito mais, offline no celular, pen drive e carro.</p>
+
+  <video class="vsl" src="https://melhorpackdobrasil.online/mini-vsl-v7.mp4" poster="https://melhorpackdobrasil.online/mini-vsl-v7-capa.webp" preload="none" playsinline controls></video>
+
+  <div id="encerrada">Oferta de Natal encerrada</div>
+  <a class="cta" href="https://lastlink.com/p/CBF2F0B5E/checkout-payment?paymentMethod=pix">Quero meu pack agora<small>De R$ 100 por R$ 47 · só até 24/12 à meia-noite</small></a>
+  <p class="prazo-micro">⏰ Termina dia 24 de dezembro — depois a oferta de Natal sai do ar</p>
+  <p class="micro">🔒 Compra segura · ⚡ Acesso na hora · 🛡️ 30 dias de garantia</p>
+
+  <h2>Quem já tem, aprovou</h2>
+  <div class="trilho" id="trilho"></div>
+
+  <h2>Oferta de Natal</h2>
+  <section class="oferta">
+    <span class="tag">Por tempo limitado</span>
+    <h3>Pack Premium completo</h3>
+    <img class="pack" src="https://melhorpackdobrasil.online/pack-premium.webp" alt="Pack Premium TrilhaBox">
+    <div class="de">De <s>R$ 100</s></div>
+    <div class="por"><small>R$</small> 47</div>
+    <div class="unico">Pagamento único · sem mensalidade</div>
+    <div class="prazo-box"><strong>⏰ Só até 24 de dezembro à meia-noite</strong><span>Depois disso a oferta de Natal sai do ar</span></div>
+    <ul>
+      <li>+100 mil músicas em MP3</li>
+      <li>Pastas organizadas por estilo</li>
+      <li>Baixa por música ou por pasta</li>
+      <li>Offline no celular, pen drive, carro e TV</li>
+      <li>Clips, karaokê e playlists prontas</li>
+      <li>Atualizações mensais dos hits</li>
+    </ul>
+    <a class="cta" href="https://lastlink.com/p/CBF2F0B5E/checkout-payment?paymentMethod=pix">Garantir por R$ 47</a>
+    <p class="prazo-micro">⏰ Garante antes de 24/12 à meia-noite — depois sai do ar</p>
+  </section>
+
+  <h2>Pagou, recebeu. Baixou, é teu.</h2>
+  <section class="prova">
+    <span class="selo">Entrega imediata</span>
+    <p>Não é plataforma que cai nem some. É arquivo: baixa pro teu aparelho e ouve offline, pra sempre.</p>
+    <video src="https://melhorpackdobrasil.online/prova-whatsapp.mp4" preload="none" playsinline muted controls></video>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><div><strong>Paga no Pix ou cartão</strong><span>Pagamento único, sem mensalidade. No Pix confirma na hora.</span></div></div>
+      <div class="passo"><div class="num">2</div><div><strong>Recebe no teu e-mail</strong><span>O link de acesso chega no e-mail logo depois da confirmação.</span></div></div>
+      <div class="passo"><div class="num">3</div><div><strong>Baixa só a pasta que quer</strong><span>Por música ou por pasta, direto pro celular, pen drive ou PC.</span></div></div>
+    </div>
+    <div class="garantia">🛡️ 30 dias de garantia<small>Não gostou? Pede o reembolso e devolvemos 100% do valor.</small></div>
+  </section>
+
+  <h2>Sinta a qualidade do som</h2>
+  <section class="amostras">
+    <p>Amostras reais do acervo:</p>
+    <audio controls preload="none" src="https://melhorpackdobrasil.online/amostra1.mp3"></audio>
+    <audio controls preload="none" src="https://melhorpackdobrasil.online/amostra2.mp3"></audio>
+    <audio controls preload="none" src="https://melhorpackdobrasil.online/amostra3.mp3"></audio>
+    <audio controls preload="none" src="https://melhorpackdobrasil.online/amostra4.mp3"></audio>
+  </section>
+
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Como recebo as músicas?</summary><p>Logo depois da confirmação do pagamento, o acesso chega no teu e-mail. Tu baixa por música ou por pasta, só o que quiser.</p></details>
+  <details><summary>Precisa de internet pra ouvir?</summary><p>Não. Depois de baixar, as músicas ficam no teu aparelho e tocam offline no celular, pen drive, carro, caixa de som e TV.</p></details>
+  <details><summary>É mensalidade?</summary><p>Não. É pagamento único de R$ 47 nesta oferta de Natal, sem mensalidade.</p></details>
+  <details><summary>Até quando vale a oferta?</summary><p>Só até 24 de dezembro à meia-noite. Depois disso a oferta de Natal sai do ar.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Tu tem 30 dias de garantia. Se não gostar, pede o reembolso e devolvemos 100% do valor.</p></details>
+
+  <a class="cta" href="https://lastlink.com/p/CBF2F0B5E/checkout-payment?paymentMethod=pix">Quero meu pack por R$ 47<small>Só até 24 de dezembro à meia-noite</small></a>
+  <p class="prazo-micro">⏰ Depois disso a oferta de Natal sai do ar</p>
+
+  <footer>TrilhaBox · O Melhor Pack do Brasil<br>Oferta de Natal por tempo limitado, válida até 24/12 à meia-noite.</footer>
+</main>
+<script>
+(function(){
+  var trilho=document.getElementById('trilho');
+  for(var i=1;i<=14;i++){
+    var img=document.createElement('img');
+    img.loading='lazy';
+    img.alt='Depoimento de cliente TrilhaBox';
+    img.src='https://melhorpackdobrasil.online/depo'+i+(i<=4?'.webp':'.jpg');
+    trilho.appendChild(img);
+  }
+  // Fim do dia 24/12/2026 em America/Rio_Branco (-05:00) = 25/12/2026 00:00
+  var fim=new Date('2026-12-25T00:00:00-05:00').getTime();
+  var rel=document.getElementById('relogio');
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var d=fim-Date.now();
+    if(d<=0){
+      rel.textContent='00:00:00';
+      document.getElementById('encerrada').style.display='block';
+      document.querySelector('#barra .fim').textContent='Oferta de Natal encerrada';
+      return;
+    }
+    var s=Math.floor(d/1000);
+    var h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+    rel.textContent=pad(h)+':'+pad(m)+':'+pad(ss);
+    setTimeout(tick,1000);
+  }
+  tick();
+  var neve=document.getElementById('neve');
+  for(var j=0;j<36;j++){
+    var f=document.createElement('i');
+    var t=2+Math.random()*3;
+    f.style.width=t+'px';f.style.height=t+'px';
+    f.style.left=(Math.random()*100)+'%';
+    f.style.animationDuration=(7+Math.random()*7)+'s';
+    f.style.animationDelay=(-Math.random()*10)+'s';
+    f.style.opacity=(0.35+Math.random()*0.55).toFixed(2);
+    neve.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
