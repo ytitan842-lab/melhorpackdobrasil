@@ -229,37 +229,37 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
 <!-- 3.8 BÔNUS (os mesmos aparecem nos cards dos planos) -->
 <section id="bonus">
   <style>
-    #bonus h2{font-size:min(26px,6.5vw);margin:0}
-    #bonus .sub{font-size:15px;margin:10px 0 20px}#bonus .sub b{color:var(--txt)}
-    .blist{list-style:none;background:var(--card);border:2px solid var(--neon);box-shadow:0 0 30px rgba(255,43,214,.3);border-radius:20px;padding:4px 14px}
-    .blist li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.blist li:last-child{border-bottom:0}
-    .blist i{flex:none;width:32px;text-align:center;font-style:normal;font-size:26px;line-height:1}
-    .blist li>div:nth-child(2){flex:1;min-width:0}
-    .blist b{display:block;font-size:min(16px,4.1vw);letter-spacing:-.2px;font-weight:800;line-height:1.25}.blist b span{color:var(--lime)}
-    .blist small{display:block;color:var(--mut);font-size:13px;font-weight:600;line-height:1.35;margin-top:2px}
-    .pz{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}.pz s{color:var(--mut);font-size:12px;font-weight:700}
-    .pz u{text-decoration:none;color:var(--lime);font-size:15px;font-weight:900}
-    .bnota{text-align:center;color:var(--mut);font-size:14px;font-weight:600;margin-top:18px}.bnota b{color:var(--neon2)}
-    #bonus .btn{margin-top:20px}
+    #bonus{background:#000;padding:42px 0}
+    #bonus .wrap{border-left:2px dashed #9be564;border-right:2px dashed #9be564;padding:26px 7px;width:calc(100% - 20px)}
+    #bonus h2{font-size:25px;margin-bottom:12px}
+    #bonus .sub{color:#c9c9c9;font-size:15.5px;margin:0 0 20px}
+    #bonus h3{text-align:center;font-size:20px;font-weight:900;margin:28px 0 14px}
+    .bx{display:flex;align-items:center;gap:14px;background:#141414;border:1px solid #333;border-radius:16px;padding:18px 14px;margin-bottom:12px}
+    .sel{flex:none;width:74px;height:74px;border-radius:12px;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+    .sel small{font-size:9px;font-weight:800;letter-spacing:.6px;white-space:nowrap}.sel i{font-style:normal;font-size:23px}
+    .bt{flex:1;min-width:0}.bt em{display:block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:2px;color:#9be564}
+    .bt b{display:block;font-size:17px;font-weight:800;line-height:1.3}.bt p{color:#c9c9c9;font-size:14px;line-height:1.4;margin-top:4px}
+    .pz{display:flex;align-items:center;gap:8px;margin-top:6px}.pz s{color:#8d8d8d;font-size:14px}.pz u{text-decoration:none;background:#1f7d1f;color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;border-radius:6px;padding:3px 9px}
     .bv{font-size:13px;font-weight:700;white-space:nowrap}.bv s{color:var(--mut)}.gratis{color:var(--lime);font-weight:900}
     .plan li.bn{display:flex;justify-content:space-between;align-items:center;gap:10px}
   </style>
   <div class="wrap">
-    <h2>Bônus exclusivos<br><span class="glow">Compre e leve de graça</span></h2>
-    <p class="sub">No <b>Premium</b>, além das +100 mil músicas, você leva <b>8 bônus</b>:</p>
-    <ul class="blist">
-      <li><i>🎤</i><div><b><span>+5.000</span> Karaokê</b><small>pra festa em casa</small></div><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></li>
-      <li><i>🤠</i><div><b><span>+5.000</span> Sertanejo Raiz</b><small>os maiores clássicos pra roda</small></div><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></li>
-      <li><i>🔊</i><div><b><span>+5.000</span> Paredão</b><small>e Som Automotivo</small></div><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></li>
-      <li><i>🕺</i><div><b><span>+5.000</span> Flashback</b><small>e Nostalgia</small></div><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></li>
-      <li><i>🎧</i><div><b>Playlists prontas</b><small>por ocasião</small></div><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></li>
-      <li><i>🔥</i><div><b>Atualizadas</b><small>2026/2027</small></div><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></li>
-      <li><i>📲</i><div><b>Atualização mensal</b><small>com hits novos</small></div><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></li>
-      <li><i>💬</i><div><b>Suporte VIP</b><small>no WhatsApp</small></div><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></li>
-    </ul>
-    <p class="bnota"><b>No Básico vêm 3 bônus:</b> Karaokê Essencial, Sertanejo Raiz essencial e Playlists prontas.</p>
-    <a class="btn" href="#planos">QUERO TODAS AS MÚSICAS</a>
+    <h2>Bônus exclusivos<br>Compre e leve de graça</h2>
+    <p class="sub">Além das +100 mil músicas, no Premium você recebe estes bônus sem pagar nada a mais.</p>
+    <div class="bx"><div class="sel"><small>BÔNUS 1</small><i>🎤</i><small>+5.000</small></div><div class="bt"><em>BÔNUS 1</em><b>+5.000 Karaokê</b><p>Pra festa em casa, canta junto na TV sem aplicativo.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 2</small><i>🤠</i><small>+5.000</small></div><div class="bt"><em>BÔNUS 2</em><b>+5.000 Sertanejo Raiz</b><p>Os maiores clássicos pra roda, modão de verdade.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 3</small><i>🔊</i><small>+5.000</small></div><div class="bt"><em>BÔNUS 3</em><b>+5.000 Paredão &amp; Som Automotivo</b><p>Seleção pronta pra caixa e carro, grave pesado.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 4</small><i>🕺</i><small>+5.000</small></div><div class="bt"><em>BÔNUS 4</em><b>+5.000 Flashback &amp; Nostalgia</b><p>Anos 70, 80 e 90 separados, fácil de achar.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 5</small><i>🎶</i><small>PLAYLISTS</small></div><div class="bt"><em>BÔNUS 5</em><b>Playlists prontas por ocasião</b><p>Já separadas por ocasião, é só dar o play.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 6</small><i>🔥</i><small>2026/2027</small></div><div class="bt"><em>BÔNUS 6</em><b>Atualizadas 2026/2027</b><p>As mais novas já separadas pra você.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 7</small><i>📲</i><small>TODO MÊS</small></div><div class="bt"><em>BÔNUS 7</em><b>Atualização mensal</b><p>Todo mês chegam hits novos.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 8</small><i>💬</i><small>VIP</small></div><div class="bt"><em>BÔNUS 8</em><b>Suporte VIP</b><p>Atendimento direto no WhatsApp.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <h3>No Básico, 3 bônus grátis</h3>
+    <div class="bx"><div class="sel"><small>BÔNUS 1</small><i>🎤</i><small>KARAOKÊ</small></div><div class="bt"><em>BÔNUS 1</em><b>Karaokê Essencial</b><div class="pz"><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 2</small><i>🤠</i><small>MODÃO</small></div><div class="bt"><em>BÔNUS 2</em><b>Sertanejo Raiz essencial</b><div class="pz"><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 3</small><i>🎶</i><small>PLAYLISTS</small></div><div class="bt"><em>BÔNUS 3</em><b>Playlists prontas</b><div class="pz"><u>GRÁTIS</u></div></div></div>
   </div>
+  <div style="max-width:520px;margin:0 auto;padding:4px 18px 0"><a class="btn" href="#planos">QUERO TODAS AS MÚSICAS</a></div>
 </section>
 <!-- 4. PLANOS -->
 <section id="planos">
