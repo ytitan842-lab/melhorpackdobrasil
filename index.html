@@ -163,14 +163,14 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
       @keyframes pulsar{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
     </style>
     <div class="vsl" id="vslBox">
-      <video id="vsl" src="mini-vsl-v11.mp4" poster="mini-vsl-v11-capa.webp" preload="metadata" playsinline webkit-playsinline width="720" height="1280"></video>
+      <video id="vsl" data-src="mini-vsl-v11.mp4" poster="mini-vsl-v11-capa.webp" preload="none" playsinline webkit-playsinline width="720" height="1280"></video>
       <button class="vsl-play" id="vslPlay" type="button" aria-label="Assistir ao vídeo"><span>&#9654;</span></button>
     </div>
     <script>
       (function(){
         var box=document.getElementById('vslBox'),v=document.getElementById('vsl'),b=document.getElementById('vslPlay'),jaContou=false;
         b.addEventListener('click',function(){
-          v.muted=false; v.controls=true; box.classList.add('tocando');
+          if(!v.getAttribute('src'))v.src=v.dataset.src;v.muted=false; v.controls=true; box.classList.add('tocando');
           var p=v.play(); if(p&&p.catch) p.catch(function(){ box.classList.remove('tocando'); });
           if(!jaContou){ jaContou=true; try{ window.clarity&&clarity('event','vsl_play'); }catch(_){} }
         });
