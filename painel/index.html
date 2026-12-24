@@ -332,9 +332,33 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
   </div>
   <div class="colsbox" id="colsbox" hidden></div>
   <div class="scroll"><table class="tb" id="tab"></table></div>
-  <p class="note">O botão liga e desliga de verdade no Meta (pede confirmação). Vendas ligadas ao anúncio pelo utm_content; a campanha também pelo utm_campaign. Diagnóstico pelas regras da aba Ajustes.</p>
+  <p class="note">Toque no nome para abrir a tela só daquela campanha, conjunto ou anúncio. O botão liga e desliga de verdade no Meta (pede confirmação). Vendas ligadas ao anúncio pelo utm_content; a campanha também pelo utm_campaign. Diagnóstico pelas regras da aba Ajustes.</p>
  </div>
 </section>
+
+<!-- ============ TELA DE UMA CAMPANHA ============ -->
+<style>
+.tb tr[data-id]{cursor:pointer}.tb .abre{border:0;background:none;padding:0;text-align:left;font-weight:700;color:inherit;min-height:28px}.tb .abre::after{content:" ›";color:var(--p2)}
+.cpv{display:grid;gap:14px;max-width:860px;margin:0 auto}
+.cptop{display:flex;align-items:center;gap:10px}
+.cptop .t{flex:1}.cptop .t b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.cptop .t small{color:var(--mut);font-size:12px;overflow-wrap:anywhere}
+.cptop .sw{flex:none}
+.cpt{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.cpt::-webkit-scrollbar{display:none}
+.cpt button{flex:none;border:0;background:none;color:var(--mut);font-weight:700;font-size:14px;min-height:44px;padding:0 14px;border-radius:999px}
+.cpt button[aria-pressed=true]{background:#ffffff17;color:#fff}
+.cplu{position:relative;overflow:hidden;border-radius:22px;padding:18px 20px;min-height:128px;border:1px solid #4ade8088;background:linear-gradient(150deg,#14402a,#0c1712 60%,#0f3322);box-shadow:0 0 26px #22c55e2b,inset 0 1px 0 #ffffff14}
+.cplu.neg{border-color:#fb718588;background:linear-gradient(150deg,#401420,#170c10 60%,#331019);box-shadow:0 0 26px #e11d4830;font-weight:inherit}
+.cplu .h{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#ffffffc4;font-weight:600}.cplu .h span:last-child{color:#ffffff8c}
+.cplu .v{position:relative;z-index:1;font-size:clamp(32px,9vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:8px;color:var(--ok);white-space:nowrap}.cplu.neg .v{color:var(--bad)}
+.cplu svg{display:block;width:100%;height:64px;margin-top:6px}
+.cpk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cpk .w{grid-column:1/-1}
+.cpk .card{padding:14px 16px;border-radius:18px}.cpk small{display:block;color:var(--mut);font-size:13px;font-weight:600}.cpk .num{display:block;font-size:20px;margin-top:2px;white-space:normal}.cpk .w .num{font-size:26px}
+@media(min-width:700px){.cpk{grid-template-columns:repeat(4,minmax(0,1fr))}.cpk .w{grid-column:span 2}}
+.cpl{list-style:none;margin:0;padding:0}.cpl li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.cpl li:last-child{border:0}
+.cpl .tt{font-weight:800;font-size:16px}.cpl button{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;min-height:32px}.cpl button>span:first-child{overflow-wrap:anywhere}.cpl small{display:block;color:var(--mut);font-size:12px}.cpl .r{text-align:right;flex:none}
+.cpf{display:grid;gap:12px}.cpf .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}.cpf .b{height:12px;border-radius:9px;background:#ffffff10;overflow:hidden;margin:5px 0 4px}.cpf .b i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7c3aed,#c084fc)}.cpf small{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+</style>
+<section class="view" id="v-camp" hidden><div class="cpv" id="cpv"></div></section>
 
 <!-- ============ VENDAS ============ -->
 <section class="view" id="v-vendas" hidden>
@@ -621,10 +645,10 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-21-comprador';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-23-tela-campanha';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
-function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();rMeta();frescor()}
-function vista(){const h=location.hash.slice(1);return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
+function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();else if(v==='camp')rCamp();rMeta();frescor()}
+function vista(){const h=location.hash.slice(1);if(cpAlvo())return'camp';return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
 
 function totais(){const r=resumo(doPeriodo());const g=ads.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','ic','reach','quiz'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,ic:0,reach:0,quiz:0});
  const n=r.ap.filter(s=>s.tipo==='principal').length;const api=apiPer();const lucro=r.fat-r.rv-r.taxas-g.spend-api;return{...r,...g,n,api,lucro}}
@@ -777,10 +801,60 @@ function rTabela(){let r=linhas();const cnt=n=>new Set(ads.map(a=>n==='ad'?a.id:
  const nomeN={ad:'anúncios',adset:'conjuntos',campaign:'campanhas'}[nivel];
  const ft=k=>({spend:brl(tot.spend),fat:brl(tot.fat),lucro:brl(tot.lucro),vendas:int(tot.vendas),roas:tot.spend?dec(tot.fat/tot.spend):'—',cpa:tot.vendas?brl(tot.spend/tot.vendas):'—',clicks:int(tot.clicks),lpv:int(tot.lpv),ic:int(tot.ic),cic:tot.ic?brl(tot.spend/tot.ic):'—',ctr:tot.impr?pct(tot.clicks/tot.impr*100):'—',bump:int(tot.bump),up:int(tot.up),margem:tot.fat?pct(tot.lucro/tot.fat*100):'—'})[k]||'';
  $('tab').innerHTML=`<thead><tr><th></th>${th('name','Nome')}${vis.map(c=>th(c[0],c[1])).join('')}</tr></thead><tbody>${r.length?r.map(x=>{const pode=x.id!=='-',on=x.status==='ACTIVE'||(x.stArr.includes('ACTIVE'));
-  return`<tr><td>${pode?`<button class="sw" role="switch" aria-checked="${on}" aria-label="${on?'Pausar':'Ativar'} ${esc(x.name)}" data-t="${esc(x.id)}" ${ocupado.has(x.id)?'disabled':''}></button>`:''}</td><td class="nm">${esc(x.name)}<small>${esc(x.sub)}</small></td>${vis.map(c=>`<td>${cel(c[0],x)}</td>`).join('')}</tr>`}).join(''):`<tr><td colspan="${vis.length+2}" class="empty">${metaAt?'Nada encontrado neste período.':'Carregando…'}</td></tr>`}</tbody>
+  return`<tr data-id="${esc(x.id)}"><td>${pode?`<button class="sw" role="switch" aria-checked="${on}" aria-label="${on?'Pausar':'Ativar'} ${esc(x.name)}" data-t="${esc(x.id)}" ${ocupado.has(x.id)?'disabled':''}></button>`:''}</td><td class="nm"><button class="abre">${esc(x.name)}</button><small>${esc(x.sub)}</small></td>${vis.map(c=>`<td>${cel(c[0],x)}</td>`).join('')}</tr>`}).join(''):`<tr><td colspan="${vis.length+2}" class="empty">${metaAt?'Nada encontrado neste período.':'Carregando…'}</td></tr>`}</tbody>
   <tfoot><tr><td></td><td>Total (${r.length} ${nomeN})</td>${vis.map(c=>`<td>${esc(ft(c[0]))}</td>`).join('')}</tr></tfoot>`;
  $('colsbox').innerHTML=COLS.map(c=>`<label><input type="checkbox" value="${c[0]}" ${cols.includes(c[0])?'checked':''}>${c[1]}</label>`).join('')}
 
+/* ---------- tela de uma campanha / conjunto / anúncio (#c/nivel/id) ---------- */
+let cpAba='resumo',cpHash='',cpDe={},cpNome={};
+function cpAlvo(){const m=location.hash.match(/^#c\/(campaign|adset|ad)\/(\d+|-)$/);return m?{n:m[1],id:m[2]}:null}
+function abreCp(n,id){const h='#c/'+n+'/'+id;cpDe[h]=location.hash||'#campanhas';location.hash=h}
+const CPA=[['resumo','Resumo'],['funis','Funis'],['dinheiro','Dinheiro'],['horarios','Horários'],['vendas','Vendas']];
+function cpLinha(v){const n=v.length;let ac=0;const p=v.map(x=>ac+=x),mx=Math.max(1,...p),W=300,H=60,x=i=>n<2?W:i/(n-1)*W,y=q=>H-3-q/mx*(H-10);
+ const d=(n<2?`M0,${y(p[0]||0)} L${W},${y(p[0]||0)}`:p.map((q,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(q).toFixed(1)).join(' '));
+ return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Faturamento acumulado no período"><path d="${d} L${W},${H} L0,${H}Z" fill="currentColor" opacity=".16"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`}
+function rCamp(){const al=cpAlvo();if(!al)return;const box=$('cpv');nivel=al.n;const nm={campaign:'Campanha',adset:'Conjunto',ad:'Anúncio'}[al.n],k0=al.n+al.id;
+ const x=linhas().find(l=>l.id===al.id);if(x)cpNome[k0]=x.name;
+ const ids=new Set(ads.map(a=>al.n==='ad'?a.id:al.n==='adset'?a.sid:a.cid));
+ const pv=doPeriodo().filter(s=>{const m=campDa(s),k=m?(al.n==='ad'?m.aid:al.n==='adset'?m.sid:m.cid):'';return al.id==='-'?!(k&&ids.has(k)):k===al.id});
+ const on=x&&x.stArr.includes('ACTIVE'),[a,b]=faixa(),R=resumo(pv);
+ const rol=box.querySelector('.cpt'),sx=rol?rol.scrollLeft:0;
+ let h=`<div class="cptop"><button class="chip ico" data-cpv aria-label="Voltar"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="t"><b>${esc(cpNome[k0]||nm)}</b><small>${nm}${x&&x.status?' · '+esc(STATUS[x.status]||x.status):''}${x&&al.n!=='campaign'&&x.sub?' · '+esc(x.sub):''}</small></div>${x&&al.id!=='-'?`<button class="sw" role="switch" aria-checked="${!!on}" aria-label="${on?'Pausar':'Ativar'} no Meta" data-t="${esc(al.id)}" ${ocupado.has(al.id)?'disabled':''}></button>`:''}</div>
+ <div class="cpt" role="group" aria-label="Partes da campanha">${CPA.map(([k,l])=>`<button data-cpa="${k}" aria-pressed="${cpAba===k}">${l}</button>`).join('')}</div>`;
+ const K=(l,v,c='')=>`<div class="card ${c}"><small>${l}</small><span class="num">${esc(v)}</span></div>`;
+ const li=(l,v,c='')=>`<li><span>${l}</span><span class="num ${c}">${esc(v)}</span></li>`;
+ if(!x)h+=`<div class="card"><div class="empty">${metaAt?'Sem gasto nem venda desta seleção '+lblPer[periodo]+'. Troque o período ali em cima.':'Carregando…'}</div></div>`;
+ else if(cpAba==='resumo'){
+  let v;if(a===b){const ate=a===diaRB(new Date())?horaRB(new Date()):23;v=[...Array(ate+1)].map((_,i)=>R.ap.filter(s=>horaRB(s.ts)===i).reduce((t,s)=>t+s.valor,0))}
+  else{v=[];for(let d=a;d<=b;d=addDia(d,1))v.push(R.ap.filter(s=>s.dia===d).reduce((t,s)=>t+s.valor,0))}
+  const cor=x.lucro<0?'#fb7185':'#4ade80';
+  h+=`<div class="cplu ${x.lucro<0?'neg':''}"><div class="h"><span>Lucro líquido</span><span>${periodo==='hoje'?'hoje até agora':lblPer[periodo]}</span></div><div class="v">${esc(brl(x.lucro))}</div>${x.fat?`<div style="color:${cor}">${cpLinha(v)}</div><div class="h" style="font-size:11px"><span></span><span>linha: faturamento acumulado</span></div>`:''}</div>
+  <div class="cpk">${K('Faturamento',brl(x.fat),'w')}${K('Investimento',brl(x.spend),'w')}${K('ROAS',x.spend?dec(x.roas):'—')}${K('CPA',x.vendas?brl(x.cpa):'—')}${K('Vendas',int(x.vendas))}${K('Ticket médio',x.vendas?brl(x.fat/x.vendas):'—')}${K('Margem',x.fat?pct(x.margem):'—')}${K('Pendentes',int(R.pe.length)+(R.pe.length?' · '+brl(R.pend):''))}</div>
+  <div class="card"><ul class="cpl"><li><span>Diagnóstico</span><span class="pill ${x.dg[1]}">${esc(x.dg[0])}</span></li></ul></div>`;
+  if(al.n!=='ad'&&al.id!=='-'){const f=al.n==='campaign'?'cid':'sid',meus=new Set(ads.filter(q=>q[f]===al.id).map(q=>q.id));
+   const fl=linhasNivel('ad').filter(q=>meus.has(q.id)&&(q.spend||q.vendas||q.status==='ACTIVE')).sort((p,q)=>q.spend-p.spend);
+   if(fl.length)h+=`<div class="card"><div class="hd"><h2>Anúncios</h2></div><ul class="cpl">${fl.map(q=>`<li><button data-cpad="${esc(q.id)}"><span>${esc(q.name)}<small>${esc(STATUS[q.status]||q.status)} · gasto ${esc(brl(q.spend))} · ${int(q.vendas)} venda${q.vendas===1?'':'s'}</small></span><span class="r num ${q.lucro<0?'neg':'pos'}">${esc(brl(q.lucro))}</span></button></li>`).join('')}</ul></div>`}
+ }else if(cpAba==='funis'){
+  const ini=new Set(pv.filter(s=>s.tipo==='principal').map(s=>s.id?s.plat+'|'+s.id:s)).size;
+  const et=[['Cliques no link',x.clicks],['Viu a página',x.lpv],['Checkout (IC)',x.ic],['Pedidos gerados',ini],['Vendas aprovadas',x.vendas]],mx=Math.max(1,...et.map(e=>e[1]));
+  h+=`<div class="card"><div class="hd"><h2>Do clique à venda</h2></div><div class="cpf">${et.map(([l,v],i)=>`<div><div class="l"><span>${l}</span><span class="num">${int(v)}</span></div><div class="b"><i style="width:${v/mx*100}%"></i></div><small><span>${i&&et[i-1][1]?pct(v/et[i-1][1]*100)+' da etapa anterior':''}</span><span>${v&&x.spend?esc(brl(x.spend/v))+' cada':''}</span></small></div>`).join('')}</div></div>
+  <div class="cpk">${K('Impressões',int(x.impr))}${K('CTR',x.impr?pct(x.ctr):'—')}${K('CPC',x.clicks?brl(x.cpc):'—')}${K('CPM',x.impr?brl(x.cpm):'—')}${K('Frequência',x.freq?dec(x.freq):'—')}${K('Hook',x.plays?pct(x.hook):'—')}${K('Order bumps',int(x.bump))}${K('Upsells',int(x.up))}</div>`;
+ }else if(cpAba==='dinheiro'){
+  const m=v=>v?brl(-v):brl(0),pg=agrupa(R.ap,s=>s.pag),pr=agrupa(R.ap,s=>s.prod||'Produto');
+  h+=`<div class="card"><div class="hd"><h2>Para onde foi o dinheiro</h2></div><ul class="cpl">${li('Faturamento',brl(x.fat))}${li('Anúncios',m(x.spend),x.spend?'neg':'')}${li('Taxas das plataformas',m(R.plat),R.plat?'neg':'')}${R.imp?li('Imposto e custo do produto',m(R.imp),'neg'):''}${li('Reembolsos e chargebacks',m(x.rv),x.rv?'neg':'')}<li class="tt"><span>Lucro líquido</span><span class="num ${x.lucro<0?'neg':'pos'}">${esc(brl(x.lucro))}</span></li></ul><p class="note">Os custos fixos de IA não entram aqui, só no lucro geral do Início.</p></div>
+  <div class="card"><div class="hd"><h2>Parado em pendente</h2></div><ul class="cpl">${li(int(R.pe.length)+' pedido'+(R.pe.length===1?'':'s')+' sem pagar',brl(R.pend))}</ul></div>`;
+  if(pr.length)h+=`<div class="card"><div class="hd"><h2>Por produto</h2></div><ul class="cpl">${pr.map(([l,v])=>li(esc(l),brl(v))).join('')}</ul></div><div class="card"><div class="hd"><h2>Por pagamento</h2></div><ul class="cpl">${pg.map(([l,v])=>li(esc(l),brl(v))).join('')}</ul></div>`;
+ }else if(cpAba==='horarios'){
+  const fr=R.ap.filter(s=>s.tipo==='principal'),q=[...Array(24)].map((_,i)=>fr.filter(s=>horaRB(s.ts)===i)),n=q.map(l=>l.length),mx=Math.max(1,...n),top=n.map((v,i)=>[i,v,R.ap.filter(s=>horaRB(s.ts)===i).reduce((t,s)=>t+s.valor,0)]).filter(t=>t[1]).sort((p,r)=>r[1]-p[1]||r[2]-p[2]).slice(0,5);
+  h+=`<div class="card"><div class="hd"><div><h2>Vendas por hora</h2><div class="sub">${fr.length?`${int(fr.length)} venda${fr.length===1?'':'s'} ${lblPer[periodo]} · horário do Acre`:'Ainda sem vendas aprovadas '+lblPer[periodo]+'.'}</div></div></div><div class="hours">${n.map((v,i)=>`<div title="${i}h: ${v}"><i class="${v?'':'z'}" style="height:${v?Math.max(4,v/mx*100):2}%"></i><span>${i}</span></div>`).join('')}</div></div>`;
+  if(top.length)h+=`<div class="card"><div class="hd"><h2>Melhores horários</h2></div><ul class="cpl">${top.map(([i,v,f])=>li(`${i}h às ${i+1}h<small>${v} venda${v===1?'':'s'}</small>`,brl(f))).join('')}</ul><p class="note">O Meta não manda o gasto por hora, então aqui é só venda e faturamento.</p></div>`;
+ }else{const l=[...pv].sort((p,q)=>q.ts-p.ts);
+  h+=`<div class="cpk">${K('Aprovadas',int(R.ap.length))}${K('Pendentes',int(R.pe.length))}</div><div class="card"><ul class="feed">${l.length?l.slice(0,100).map(itemVenda).join(''):`<li><span></span><span class="empty">Nenhuma venda ${lblPer[periodo]}.</span></li>`}</ul>${l.length>100?`<p class="note">Mostrando as 100 mais novas de ${int(l.length)}.</p>`:''}</div>`}
+ box.innerHTML=h;box.querySelector('.cpt').scrollLeft=sx}
+$('cpv').onclick=e=>{if(e.target.closest('[data-cpv]')){location.hash=cpDe[location.hash]||'#campanhas';return}
+ const t=e.target.closest('[data-t]');if(t){if(!t.disabled)pedir(t.dataset.t);return}
+ const c=e.target.closest('[data-cpa]');if(c){cpAba=c.dataset.cpa;rCamp();return}
+ const d=e.target.closest('[data-cpad]');if(d)abreCp('ad',d.dataset.cpad)};
 function rVendas(){const pv=doPeriodo(),R=resumo(pv);const tot=pv.length;
  $('vKpis').innerHTML=[['Aprovadas',int(R.ap.length)+' · '+brl(R.fat)],['Pendentes',int(R.pe.length)+' · '+brl(R.pend)],['Recusadas',int(R.rc.length)],['Reembolsos',int(R.re.length)],['Chargebacks',int(R.cb.length)],['Aprovação',(R.ap.length+R.pe.length+R.rc.length)?pct(R.ap.length/(R.ap.length+R.pe.length+R.rc.length)*100):'—']].map(([l,v])=>`<div class="kpi"><small>${l}</small><span class="num">${esc(v)}</span></div>`).join('');
  const sts=['todas','aprovada','pendente','recusada','reembolso','chargeback'];
@@ -887,7 +961,7 @@ $('q').oninput=e=>{busca=e.target.value.trim().toLowerCase();rTabela()};
 $('onlyOn').onclick=()=>{soAtivos=!soAtivos;$('onlyOn').setAttribute('aria-checked',soAtivos);rTabela()};
 $('colsBt').onclick=()=>{const b=$('colsbox');b.hidden=!b.hidden;$('colsBt').setAttribute('aria-expanded',!b.hidden)};
 $('colsbox').onchange=e=>{const v=e.target.value;cols=e.target.checked?[...cols,v]:cols.filter(c=>c!==v);ls.set('ps_cols',cols);rTabela()};
-$('tab').onclick=e=>{const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;ordem=ordem.k===k?{k,d:-ordem.d}:{k,d:-1};rTabela();return}const t=e.target.closest('[data-t]');if(t&&!t.disabled)pedir(t.dataset.t)};
+$('tab').onclick=e=>{const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;ordem=ordem.k===k?{k,d:-ordem.d}:{k,d:-1};rTabela();return}const t=e.target.closest('[data-t]');if(t){if(!t.disabled)pedir(t.dataset.t);return}const l=e.target.closest('tr[data-id]');if(l)abreCp(nivel,l.dataset.id)};
 $('stF').onclick=e=>{const b=e.target.closest('[data-st]');if(b){stFiltro=b.dataset.st;vPag=1;rVendas()}};
 $('vq').oninput=e=>{vBusca=e.target.value.trim().toLowerCase();vPag=1;rVendas()};$('vpg').onchange=()=>{vPag=1;rVendas()};
 $('vPag').onclick=e=>{const b=e.target.closest('[data-pg]');if(b&&!b.disabled){vPag=+b.dataset.pg;rVendas();$('vList').scrollIntoView({block:'start',behavior:'smooth'})}};
@@ -901,9 +975,10 @@ $('sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(e.target===$('she
 $('conf').onclick=e=>{if(e.target===$('conf')){$('conf').hidden=true;pend=null}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sheet').hidden=true;$('conf').hidden=true;pend=null}});
 
-const TIT={painel:null,campanhas:'Campanhas',vendas:'Vendas',funil:'Horários e criativos',ajustes:'Ajustes e regras'};
-function rota(){const v=vista();for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
- document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+const TIT={painel:null,campanhas:'Campanhas',camp:'Campanhas',vendas:'Vendas',funil:'Horários e criativos',ajustes:'Ajustes e regras'};
+function rota(){const v=vista();const al=cpAlvo();if(al){nivel=al.n;if(cpHash!==location.hash){cpHash=location.hash;cpAba='resumo'}}
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===nivel));for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
+ document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===(v==='camp'?'campanhas':v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const h=+new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(new Date());
  $('greet').textContent=TIT[v]?'Painel Salute':(h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,');$('vtitle').textContent=TIT[v]||'Senhor Salute';
  render();if(v==='painel')requestAnimationFrame(desenhaGraf);window.scrollTo(0,0)}
