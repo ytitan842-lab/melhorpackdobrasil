@@ -997,7 +997,7 @@ var side=document.querySelector('.side');if(side){var a=document.createElement('
 <script>
 (function(){
 var sec=document.getElementById('deuroi');if(!sec||document.getElementById('drCharts'))return;
-var API='https://script.google.com/macros/s/AKfycbwPZvnU8ENlQEWSNzlmuPWhMfQaiSQbz0jMVr50jb8Y5oFcnGc7O0dI9v6bW8tKx5HkV1Qa6w/exec';
+var API=null;function baseApi(){if(API)return Promise.resolve(API);return fetch(location.pathname).then(function(r){return r.text()}).then(function(t){var m=t.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);API=m?m[0]:'';return API})}
 var TZ='America/Rio_Branco';
 var box=document.createElement('div');box.id='drCharts';box.className='dr-charts';
 box.innerHTML='<div class="dr-chart wide"><h3>Gráficos com dados reais do painel</h3><p class="nota" id="drStatus">Carregando vendas e gasto do Meta…</p></div>';
@@ -1010,7 +1010,7 @@ function ultimos(n){var h=dia(new Date()),a=[];for(var i=n-1;i>=0;i--)a.push(add
 function brl(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function num(v){if(typeof v==='number')return v;var s=String(v==null?'':v).replace(/[^0-9,.-]/g,'');if(s.indexOf(',')>-1)s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0}
 function senha(){try{return JSON.parse(localStorage.getItem('ps_senha')||'""')}catch(e){return ''}}
-function api(p){var u=new URL(API);p.senha=senha();Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k])});return fetch(u).then(function(r){return r.json()}).then(function(j){if(j&&j.erro)throw new Error(j.erro);return j})}
+function api(p){return baseApi().then(function(b){var u=new URL(b);p.senha=senha();Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k])});return fetch(u).then(function(r){return r.json()}).then(function(j){if(j&&j.erro)throw new Error(j.erro);return j})})}
 function normSt(s){s=String(s||'').toLowerCase();if(/charge/.test(s))return 'chargeback';if(/reemb|refund/.test(s))return 'reembolso';if(/aprov|paid|pago|complet/.test(s))return 'aprovada';if(/recus|fail|negad|cancel/.test(s))return 'recusada';return 'pendente'}
 function pagto(t){t=t.toLowerCase();if(/pix/.test(t))return 'Pix';if(/boleto|billet/.test(t))return 'Boleto';if(/cart|card|credit/.test(t))return 'Cartão';return 'Não informado'}
 function pedidos(j){
