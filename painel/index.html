@@ -945,46 +945,5 @@ $('iosHint').hidden=!(ios&&!instalado);
 }
 </script>
 
-<!-- Campanhas: visual verde/preto (só nesta tela) -->
-<style>
-#cmpTopo{background:#050807;border:1px solid #22c55e33;border-radius:22px;padding:18px;margin:0 0 16px;color:#e7f5ec}
-#cmpTopo .cmp-abas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
-#cmpTopo .cmp-abas a{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:1px solid #22c55e44;color:#bbf7d0;text-decoration:none;font-weight:700;font-size:14px;background:#0a120d}
-#cmpTopo .cmp-abas a.on{background:#22c55e;color:#04120a;border-color:#22c55e}
-#cmpTopo .cmp-lucro{background:linear-gradient(135deg,#052e16,#14532d 55%,#052e16);border:1px solid #22c55e66;border-radius:20px;padding:20px;display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-#cmpTopo .cmp-lucro small{display:block;color:#86efac;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
-#cmpTopo .cmp-valor{font-size:clamp(38px,7vw,64px);line-height:1;font-weight:900;color:#4ade80}
-#cmpTopo .cmp-valor.neg{color:#f87171}
-#cmpTopo .cmp-nota{color:#bbf7d0;font-size:12px;margin-top:8px}
-#cmpTopo .cmp-mini{flex:1 1 240px;min-width:220px}
-#cmpTopo .cmp-mini svg{width:100%;height:auto;display:block}
-#cmpTopo .cmp-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
-#cmpTopo .cmp-card{background:#0a120d;border:1px solid #22c55e33;border-radius:16px;padding:16px;min-width:0}
-#cmpTopo .cmp-card small{display:block;color:#86efac;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-#cmpTopo .cmp-card b{display:block;font-size:clamp(20px,3.4vw,30px);margin-top:6px;color:#f0fdf4;white-space:nowrap}
-@media(max-width:800px){#cmpTopo{padding:14px}#cmpTopo .cmp-grade{grid-template-columns:repeat(2,minmax(0,1fr))}#cmpTopo .cmp-lucro{padding:16px}}
-</style>
-<script>
-(function(){
-var alvo=document.getElementById('v-campanhas');if(!alvo||document.getElementById('cmpTopo'))return;
-var TZ='America/Rio_Branco',API=null;
-var box=document.createElement('section');box.id='cmpTopo';box.setAttribute('aria-label','Resumo de campanhas');
-box.innerHTML='<nav class="cmp-abas" aria-label="Abas de campanhas"><a class="on" href="#campanhas">Resumo</a><a href="#funil">Funis</a><a href="#painel">Dinheiro</a><a href="#funil">Horários</a><a href="#vendas">Vendas</a></nav><div class="cmp-lucro"><div><small>Lucro líquido · hoje</small><div class="cmp-valor" id="cmpLucro">R$ —</div><div class="cmp-nota" id="cmpNota">Carregando dados reais do painel…</div></div><div class="cmp-mini" id="cmpMini"></div></div><div class="cmp-grade"><div class="cmp-card"><small>Faturamento</small><b id="cmpFat">R$ —</b></div><div class="cmp-card"><small>Investimento</small><b id="cmpInv">R$ —</b></div><div class="cmp-card"><small>ROAS</small><b id="cmpRoas">—</b></div><div class="cmp-card"><small>CPA</small><b id="cmpCpa">R$ —</b></div></div>';
-alvo.insertBefore(box,alvo.firstChild);
-function dia(d){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d)}
-function hora(d){return +new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(d)}
-function brl(v){return (v<0?'−R$ ':'R$ ')+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function num(v){if(typeof v==='number')return v;var s=String(v==null?'':v).replace(/[^0-9,.-]/g,'');if(s.indexOf(',')>-1)s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0}
-function senha(){try{return JSON.parse(localStorage.getItem('ps_senha')||'""')}catch(e){return ''}}
-function baseApi(){if(API)return Promise.resolve(API);return fetch(location.pathname).then(function(r){return r.text()}).then(function(t){var m=t.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);API=m?m[0]:'';return API})}
-function api(p){return baseApi().then(function(b){var u=new URL(b);p.senha=senha();Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k])});return fetch(u).then(function(r){return r.json()}).then(function(j){if(j&&j.erro)throw new Error(j.erro);return j})})}
-function normSt(s){s=String(s||'').toLowerCase();if(/charge/.test(s))return 'chargeback';if(/reemb|refund/.test(s))return 'reembolso';if(/aprov|paid|pago|complet/.test(s))return 'aprovada';if(/recus|fail|negad|cancel/.test(s))return 'recusada';return 'pendente'}
-function pedidos(j){var v=(j&&(j.values||(j.content&&j.content.values)))||[];if(!v.length)return[];var head=v[0].map(function(x){return String(x||'').toLowerCase()});function col(re,fb){for(var i=0;i<head.length;i++)if(re.test(head[i]))return i;return fb}var cD=col(/data|hora|criado/,0),cP=col(/plataforma|origem/,1),cS=col(/status|situac/,2),cI=col(/pedido|order|id/,3),cV=col(/valor|preco|preço|total/,5);var map={},ord=[];v.slice(1).forEach(function(r,idx){if(!r||!r[cD])return;var ts=new Date(String(r[cD]).replace(' ','T'));if(isNaN(ts))return;var st=normSt(r[cS]),id=String(r[cI]||'').replace(/\.0$/,''),key=id?String(r[cP]||'')+'|'+id:'linha'+idx,o=map[key];if(!o){o={dia:dia(ts),hora:hora(ts),valor:num(r[cV]),status:st};map[key]=o;ord.push(o)}var pri={aprovada:4,reembolso:3,chargeback:3,recusada:2,pendente:1};if(pri[st]>=pri[o.status]){o.status=st;o.dia=dia(ts);o.hora=hora(ts);if(num(r[cV]))o.valor=num(r[cV])}});return ord}
-function mini(recHora){var W=420,H=110,ac=0,pts=[],mx=1;recHora.forEach(function(v){ac+=v;pts.push(ac);if(ac>mx)mx=ac});var x=function(i){return 6+i*(W-12)/23},y=function(v){return 8+(1-v/mx)*(H-24)},d='';pts.forEach(function(v,i){d+=(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' '});return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Faturamento acumulado por hora hoje"><path d="'+d+' L'+x(23)+' '+(H-8)+' L'+x(0)+' '+(H-8)+' Z" fill="#22c55e33"/><path d="'+d+'" fill="none" stroke="#4ade80" stroke-width="3" stroke-linejoin="round"/><text x="6" y="'+(H-1)+'" font-size="10" fill="#86efac">0h · faturamento acumulado</text><text x="'+(W-6)+'" y="'+(H-1)+'" font-size="10" fill="#86efac" text-anchor="end">23h</text></svg>'}
-function desenhar(ord,gasto){var hoje=dia(new Date());var ap=ord.filter(function(o){return o.dia===hoje&&o.status==='aprovada'});var fat=ap.reduce(function(t,o){return t+o.valor},0);var ref=ord.filter(function(o){return o.dia===hoje&&(o.status==='reembolso'||o.status==='chargeback')}).reduce(function(t,o){return t+o.valor},0);var lucro=fat-ref-gasto;var rec=[];for(var i=0;i<24;i++)rec.push(0);ap.forEach(function(o){rec[o.hora]+=o.valor});var el=document.getElementById('cmpLucro');el.textContent=brl(lucro);el.className='cmp-valor'+(lucro<0?' neg':'');document.getElementById('cmpFat').textContent=brl(fat);document.getElementById('cmpInv').textContent=brl(gasto);document.getElementById('cmpRoas').textContent=gasto?(fat/gasto).toFixed(2).replace('.',',')+'x':'—';document.getElementById('cmpCpa').textContent=ap.length?brl(gasto/ap.length):'R$ —';document.getElementById('cmpMini').innerHTML=mini(rec);document.getElementById('cmpNota').textContent=ap.length+' venda(s) aprovada(s) hoje · faturamento − reembolsos − investimento (sem taxas da plataforma)'}
-function carregar(){if(!senha()){document.getElementById('cmpNota').textContent='Entre com a senha do painel para ver os números reais.';setTimeout(carregar,5000);return}var hoje=dia(new Date());api({acao:'vendas'}).then(function(j){return api({acao:'meta',ini:hoje,fim:hoje}).catch(function(){return null}).then(function(m){var e=m&&(m.ad_entities||m.ads||[]);if(typeof e==='string'){try{e=JSON.parse(e)}catch(x){e=[]}}var gasto=Array.isArray(e)?e.reduce(function(t,a){return t+num(a.amount_spent||a.spend||a.gasto)},0):0;desenhar(pedidos(j),gasto)})}).catch(function(e){document.getElementById('cmpNota').textContent='Não consegui carregar os dados agora ('+e.message+'). Tento de novo em 1 minuto.';setTimeout(carregar,60000)})}
-carregar();setInterval(carregar,300000);
-})();
-</script>
 </body>
 </html>
