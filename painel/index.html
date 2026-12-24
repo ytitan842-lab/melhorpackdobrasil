@@ -1077,8 +1077,8 @@ function desenhar(ord,gastoDia){
 function carregar(){
  if(!senha()){var s=document.getElementById('drStatus');if(s)s.textContent='Entre com a senha do painel: os gráficos carregam com os mesmos dados das vendas e do Meta.';setTimeout(carregar,5000);return}
  var d14=ultimos(14);
- Promise.all([api({acao:'vendas'}),api({acao:'dia',ini:d14[0],fim:d14[13]}).catch(function(){return {dias:[]}})])
- .then(function(r){var gasto={};((r[1]&&r[1].dias)||[]).forEach(function(x){gasto[x.dia]=num(x.gasto)});desenhar(pedidos(r[0]),gasto)})
+ api({acao:'vendas'}).then(function(j){var hoje=d14[13];return api({acao:'dia',ini:d14[0],fim:hoje}).catch(function(){return api({acao:'dia',ini:d14[0],fim:hoje})}).catch(function(){return{dias:[]}}).then(function(d){var gasto={};((d&&d.dias)||[]).forEach(function(x){gasto[x.dia]=num(x.gasto)});if(gasto[hoje])return[j,gasto];return api({acao:'meta',ini:hoje,fim:hoje}).catch(function(){return null}).then(function(m){var e=m&&(m.ad_entities||m.ads||[]);if(typeof e==='string'){try{e=JSON.parse(e)}catch(x){e=[]}}if(Array.isArray(e))gasto[hoje]=e.reduce(function(t,a){return t+num(a.amount_spent||a.spend||a.gasto)},0);return[j,gasto]})})})
+ .then(function(r){desenhar(pedidos(r[0]),r[1])})
  .catch(function(e){var s=document.getElementById('drStatus');if(s)s.textContent='Não consegui carregar os dados dos gráficos agora ('+e.message+'). Tento de novo em 1 minuto.';setTimeout(carregar,60000)});
 }
 carregar();setInterval(carregar,300000);
