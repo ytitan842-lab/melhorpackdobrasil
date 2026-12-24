@@ -979,5 +979,110 @@ alvo.appendChild(s);
 var side=document.querySelector('.side');if(side){var a=document.createElement('a');a.href='#painel';a.textContent='DeuROI';a.onclick=function(){setTimeout(function(){s.scrollIntoView({behavior:'smooth'})},120)};side.insertBefore(a,side.querySelector('.goalbox'))}})();
 </script>
 <style>@media(max-width:640px){#deuroi{padding:14px;border-radius:16px}#deuroi h2{font-size:20px}#deuroi .dr-grid{grid-template-columns:1fr}#deuroi .dr-card{padding:14px}}</style>
+<!-- DeuROI gráficos: dados reais do próprio painel (vendas + gasto Meta) -->
+<style>
+#deuroi .dr-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+#deuroi .dr-chart{background:#0e0d12cc;border:1px solid #8b5cf644;border-radius:16px;padding:16px;min-width:0}
+#deuroi .dr-chart.wide{grid-column:1/-1}
+#deuroi .dr-chart h3{margin:0 0 4px;font-size:16px;color:#ede9fe}
+#deuroi .dr-chart .nota{color:#b8b0cc;font-size:12px;margin:0 0 10px}
+#deuroi .dr-chart svg{width:100%;height:auto;display:block}
+#deuroi .dr-heat{overflow-x:auto;padding-bottom:4px}
+#deuroi .dr-heat table{border-collapse:separate;border-spacing:2px;min-width:640px;width:100%}
+#deuroi .dr-heat td,#deuroi .dr-heat th{font-size:10px;color:#b8b0cc;text-align:center;padding:0}
+#deuroi .dr-heat td.c{height:18px;border-radius:4px;background:#8b5cf6;min-width:18px}
+#deuroi .dr-heat td.dia{text-align:right;padding-right:6px;white-space:nowrap;font-size:11px}
+@media(max-width:800px){#deuroi .dr-charts{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+var sec=document.getElementById('deuroi');if(!sec||document.getElementById('drCharts'))return;
+var API='https://script.google.com/macros/s/AKfycbwPZvnU8ENlQEWSNzlmuPWhMfQaiSQbz0jMVr50jb8Y5oFcnGc7O0dI9v6bW8tKx5HkV1Qa6w/exec';
+var TZ='America/Rio_Branco';
+var box=document.createElement('div');box.id='drCharts';box.className='dr-charts';
+box.innerHTML='<div class="dr-chart wide"><h3>Gráficos com dados reais do painel</h3><p class="nota" id="drStatus">Carregando vendas e gasto do Meta…</p></div>';
+var grid=sec.querySelector('.dr-grid');sec.insertBefore(box,grid);
+['Recuperado WhatsApp','Aprovação Pix, cartão e boleto','ROAS e investimento por hora'].forEach(function(t){sec.querySelectorAll('.dr-card').forEach(function(c){var h=c.querySelector('h3'),p=c.querySelector('.dr-pill');if(h&&p&&h.textContent===t)p.textContent='Gráfico real acima';});});
+function dia(d){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d)}
+function hora(d){return +new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(d)}
+function addDia(s,n){var d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function ultimos(n){var h=dia(new Date()),a=[];for(var i=n-1;i>=0;i--)a.push(addDia(h,-i));return a}
+function brl(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function num(v){if(typeof v==='number')return v;var s=String(v==null?'':v).replace(/[^0-9,.-]/g,'');if(s.indexOf(',')>-1)s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0}
+function senha(){try{return JSON.parse(localStorage.getItem('ps_senha')||'""')}catch(e){return ''}}
+function api(p){var u=new URL(API);p.senha=senha();Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k])});return fetch(u).then(function(r){return r.json()}).then(function(j){if(j&&j.erro)throw new Error(j.erro);return j})}
+function normSt(s){s=String(s||'').toLowerCase();if(/charge/.test(s))return 'chargeback';if(/reemb|refund/.test(s))return 'reembolso';if(/aprov|paid|pago|complet/.test(s))return 'aprovada';if(/recus|fail|negad|cancel/.test(s))return 'recusada';return 'pendente'}
+function pagto(t){t=t.toLowerCase();if(/pix/.test(t))return 'Pix';if(/boleto|billet/.test(t))return 'Boleto';if(/cart|card|credit/.test(t))return 'Cartão';return 'Não informado'}
+function pedidos(j){
+ var v=(j&&(j.values||(j.content&&j.content.values)))||[];if(!v.length)return [];
+ var head=v[0].map(function(x){return String(x||'').toLowerCase()});
+ function col(re,fb){for(var i=0;i<head.length;i++)if(re.test(head[i]))return i;return fb}
+ var cD=col(/data|hora|criado/,0),cP=col(/plataforma|origem/,1),cS=col(/status|situac/,2),cI=col(/pedido|order|id/,3),cV=col(/valor|preco|preço|total/,5);
+ var map={},ord=[];
+ v.slice(1).forEach(function(r,idx){if(!r||!r[cD])return;var ts=new Date(String(r[cD]).replace(' ','T'));if(isNaN(ts))return;
+  var st=normSt(r[cS]),id=String(r[cI]||'').replace(/\.0$/,''),key=id?String(r[cP]||'')+'|'+id:'linha'+idx;
+  var txt=r.join(' '),o=map[key];
+  if(!o){o={ts:ts,dia:dia(ts),hora:hora(ts),valor:num(r[cV]),status:st,pag:pagto(txt),pendente:false,whats:/whats|recuper/.test(txt.toLowerCase())};map[key]=o;ord.push(o)}
+  if(st==='pendente')o.pendente=true;
+  if(/whats|recuper/.test(txt.toLowerCase()))o.whats=true;
+  var pri={aprovada:4,reembolso:3,chargeback:3,recusada:2,pendente:1};
+  if(pri[st]>=pri[o.status]){o.status=st;o.ts=ts;o.dia=dia(ts);o.hora=hora(ts);if(num(r[cV]))o.valor=num(r[cV]);if(o.pag==='Não informado')o.pag=pagto(txt)}
+ });
+ return ord;
+}
+function barras(titulo,nota,rot,val,fmt){
+ var W=560,H=210,L=8,R=8,T=22,B=30,mx=Math.max.apply(null,val.concat([0])),mn=Math.min.apply(null,val.concat([0])),rg=(mx-mn)||1;
+ var bw=(W-L-R)/Math.max(val.length,1),y0=T+(mx/rg)*(H-T-B),s='';
+ val.forEach(function(x,i){var h=Math.abs(x)/rg*(H-T-B),y=x>=0?y0-h:y0;
+  s+='<rect x="'+(L+i*bw+2)+'" y="'+y+'" width="'+Math.max(bw-4,2)+'" height="'+Math.max(h,x?2:0)+'" rx="3" fill="'+(x<0?'#f472b6':'url(#drg)')+'"><title>'+rot[i]+': '+fmt(x)+'</title></rect>';
+  if(val.length<=14||i%3===0)s+='<text x="'+(L+i*bw+bw/2)+'" y="'+(H-8)+'" font-size="10" fill="#b8b0cc" text-anchor="middle">'+rot[i]+'</text>';
+  if(x&&(val.length<=14))s+='<text x="'+(L+i*bw+bw/2)+'" y="'+(x>=0?y-4:y+h+12)+'" font-size="9" fill="#ede9fe" text-anchor="middle">'+fmt(x)+'</text>';});
+ return '<div class="dr-chart"><h3>'+titulo+'</h3><p class="nota">'+nota+'</p><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+titulo+'"><defs><linearGradient id="drg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><line x1="'+L+'" x2="'+(W-R)+'" y1="'+y0+'" y2="'+y0+'" stroke="#8b5cf655"/>'+s+'</svg></div>';
+}
+function linhaRoas(recHora,gasto){
+ var W=560,H=210,L=34,R=10,T=18,B=30,ac=0,pts=[],mx=1;
+ recHora.forEach(function(v){ac+=v;var r=gasto?ac/gasto:0;pts.push(r);if(r>mx)mx=r});
+ var x=function(i){return L+i*(W-L-R)/23},y=function(v){return T+(1-v/mx)*(H-T-B)},d='';
+ pts.forEach(function(v,i){d+=(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)+' '});
+ var rot='';for(var i=0;i<24;i+=3)rot+='<text x="'+x(i)+'" y="'+(H-8)+'" font-size="10" fill="#b8b0cc" text-anchor="middle">'+i+'h</text>';
+ var fim=pts[23]||0;
+ return '<div class="dr-chart"><h3>ROAS por hora (hoje, acumulado)</h3><p class="nota">Receita aprovada acumulada até cada hora ÷ gasto do dia no Meta ('+brl(gasto)+'). O Meta não entrega gasto por hora. ROAS agora: <b>'+fim.toFixed(2).replace('.',',')+'x</b></p><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ROAS por hora"><line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(1)+'" y2="'+y(1)+'" stroke="#f472b688" stroke-dasharray="4 4"/><text x="2" y="'+(y(1)+3)+'" font-size="10" fill="#f9a8d4">1x</text><path d="'+d+'" fill="none" stroke="#c084fc" stroke-width="3" stroke-linejoin="round"/>'+rot+'</svg></div>';
+}
+function desenhar(ord,gastoDia){
+ var hoje=dia(new Date()),d14=ultimos(14),d7=ultimos(7),d30=ultimos(30);
+ var ap=ord.filter(function(o){return o.status==='aprovada'});
+ var recHora=[];for(var i=0;i<24;i++)recHora.push(0);
+ ap.forEach(function(o){if(o.dia===hoje)recHora[o.hora]+=o.valor});
+ var gHoje=gastoDia[hoje]||0;
+ var pag={};ord.forEach(function(o){if(d30.indexOf(o.dia)<0||o.status==='reembolso'||o.status==='chargeback')return;var p=pag[o.pag]=pag[o.pag]||{a:0,t:0};p.t++;if(o.status==='aprovada')p.a++});
+ var nomes=Object.keys(pag).sort(function(a,b){return pag[b].t-pag[a].t});
+ var taxas=nomes.map(function(n){return pag[n].t?Math.round(pag[n].a/pag[n].t*100):0});
+ var melhor=nomes.filter(function(n){return pag[n].t>=3}).sort(function(a,b){return pag[b].a/pag[b].t-pag[a].a/pag[a].t})[0];
+ var notaPag='Últimos 30 dias, por pedido. '+(melhor?'Sugestão: <b>'+melhor+'</b> é o meio que mais aprova ('+Math.round(pag[melhor].a/pag[melhor].t*100)+'%).':'Ainda sem pedidos suficientes para sugerir um meio.');
+ var rec=d14.map(function(d){return ap.filter(function(o){return o.dia===d&&(o.pendente||o.whats)}).reduce(function(t,o){return t+o.valor},0)});
+ var totRec=rec.reduce(function(a,b){return a+b},0);
+ var res=d14.map(function(d){var r=ap.filter(function(o){return o.dia===d}).reduce(function(t,o){return t+o.valor},0);var rf=ord.filter(function(o){return o.dia===d&&(o.status==='reembolso'||o.status==='chargeback')}).reduce(function(t,o){return t+o.valor},0);return r-rf-(gastoDia[d]||0)});
+ var heat='<div class="dr-chart wide"><h3>Mapa de calor por hora (vendas aprovadas, 7 dias)</h3><p class="nota">Quanto mais roxo, mais vendas aprovadas naquela hora. Passe o dedo/mouse para ver o número.</p><div class="dr-heat"><table><tr><th></th>';
+ for(var h=0;h<24;h++)heat+='<th>'+h+'</th>';heat+='</tr>';
+ var mxH=1,cont={};ap.forEach(function(o){var k=o.dia+'|'+o.hora;cont[k]=(cont[k]||0)+1;if(cont[k]>mxH)mxH=cont[k]});
+ d7.forEach(function(d){heat+='<tr><td class="dia">'+d.slice(8)+'/'+d.slice(5,7)+'</td>';for(var h=0;h<24;h++){var n=cont[d+'|'+h]||0;heat+='<td class="c" style="opacity:'+(n?0.25+0.75*n/mxH:0.08)+'" title="'+d.slice(8)+'/'+d.slice(5,7)+' às '+h+'h: '+n+' venda(s)">'+(n||'')+'</td>'}heat+='</tr>'});
+ heat+='</table></div></div>';
+ box.innerHTML=
+  linhaRoas(recHora,gHoje)+
+  barras('Aprovação por pagamento (%)',notaPag,nomes.length?nomes:['Sem pedidos'],taxas.length?taxas:[0],function(v){return v+'%'})+
+  barras('Recuperado por dia (R$)', 'Pedidos que ficaram pendentes (ou vieram do WhatsApp) e depois aprovaram. Total 14 dias: <b>'+brl(totRec)+'</b>',d14.map(function(d){return d.slice(8)+'/'+d.slice(5,7)}),rec,function(v){return v?Math.round(v):''})+
+  barras('Resultado por dia (R$)', 'Receita aprovada − reembolsos − gasto Meta do dia (sem taxas da plataforma).',d14.map(function(d){return d.slice(8)+'/'+d.slice(5,7)}),res,function(v){return v?Math.round(v):''})+
+  heat;
+}
+function carregar(){
+ if(!senha()){var s=document.getElementById('drStatus');if(s)s.textContent='Entre com a senha do painel: os gráficos carregam com os mesmos dados das vendas e do Meta.';setTimeout(carregar,5000);return}
+ var d14=ultimos(14);
+ Promise.all([api({acao:'vendas'}),api({acao:'dia',ini:d14[0],fim:d14[13]}).catch(function(){return {dias:[]}})])
+ .then(function(r){var gasto={};((r[1]&&r[1].dias)||[]).forEach(function(x){gasto[x.dia]=num(x.gasto)});desenhar(pedidos(r[0]),gasto)})
+ .catch(function(e){var s=document.getElementById('drStatus');if(s)s.textContent='Não consegui carregar os dados dos gráficos agora ('+e.message+'). Tento de novo em 1 minuto.';setTimeout(carregar,60000)});
+}
+carregar();setInterval(carregar,300000);
+})();
+</script>
 </body>
 </html>
