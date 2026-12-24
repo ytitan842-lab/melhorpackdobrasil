@@ -192,7 +192,7 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
     <div class="track" data-src="amostra2.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Funk</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>
     <div class="track" data-src="amostra3.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Piseiro</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>
     <div class="track" data-src="amostra4.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Som Automotivo</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>
-    <div class="track" data-src="amostra5.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Sertanejo Raiz</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>
+    <div class="track" data-src="amostra5.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Sertanejo Raiz</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>     <div class="track" data-src="amostra3.mp3" data-inicio="11" data-duracao="12"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Piseiro</b><div class="bar"><i></i></div></div><span class="tt">0:12</span></div>     <div class="track" data-src="amostra5.mp3" data-inicio="8" data-duracao="12"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Sertanejo Raiz</b><div class="bar"><i></i></div></div><span class="tt">0:12</span></div>     <div class="track" data-src="amostra1.mp3" data-inicio="14" data-duracao="12"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Country Beat / Agro Bass</b><div class="bar"><i></i></div></div><span class="tt">0:12</span></div>     <div class="track" data-src="amostra4.mp3" data-inicio="7" data-duracao="12"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Som Automotivo</b><div class="bar"><i></i></div></div><span class="tt">0:12</span></div>     <div class="track" data-src="amostra2.mp3" data-inicio="16" data-duracao="12"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Funk</b><div class="bar"><i></i></div></div><span class="tt">0:12</span></div>
     </div>
     <p class="swipe">← arraste pro lado para ver todos os estilos →</p>
   </div>
@@ -371,7 +371,7 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
 <script>
   // Toca um trecho por vez; para sozinho depois de 30 segundos
   (function(){
-    var LIMITE = 30, audio = new Audio(), atual = null;
+    var LIMITE = 30, audio = new Audio(), atual = null, inicio = 0, duracao = LIMITE;
     function fmt(s){s=Math.max(0,Math.ceil(s));return '0:'+(s<10?'0':'')+s;}
     function parar(){
       if(!atual) return;
@@ -379,16 +379,16 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
       atual.classList.remove('on');
       atual.querySelector('.play').textContent='🔊';
       atual.querySelector('.bar i').style.width='0';
-      atual.querySelector('.tt').textContent=fmt(LIMITE);
+      atual.querySelector('.tt').textContent=fmt(+atual.dataset.duracao||LIMITE);
       atual=null;
     }
     document.querySelectorAll('.track').forEach(function(t){
       t.querySelector('.play').addEventListener('click',function(){
         if(atual===t){parar();return;}
         parar();
-        atual=t;
+        atual=t; inicio=+t.dataset.inicio||0; duracao=+t.dataset.duracao||LIMITE;
         audio.src=t.dataset.src;
-        audio.currentTime=0;
+        audio.currentTime=inicio;
         audio.play().catch(function(){parar();});
         t.classList.add('on');
         t.querySelector('.play').textContent='❚❚';
@@ -396,8 +396,8 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
     });
     audio.addEventListener('timeupdate',function(){
       if(!atual) return;
-      var tot=Math.min(LIMITE,audio.duration||LIMITE);
-      atual.querySelector('.bar i').style.width=Math.min(100,audio.currentTime/tot*100)+'%';
+      var tot=Math.min(inicio+duracao,audio.duration||inicio+duracao);
+      atual.querySelector('.bar i').style.width=Math.max(0,Math.min(100,(audio.currentTime-inicio)/duracao*100))+'%';
       atual.querySelector('.tt').textContent=fmt(tot-audio.currentTime);
       if(audio.currentTime>=tot) parar();
     });
