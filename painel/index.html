@@ -1071,7 +1071,7 @@ function desenhar(ord,gastoDia){
   linhaRoas(recHora,gHoje)+
   barras('Aprovação por pagamento (%)',notaPag,nomes.length?nomes:['Sem pedidos'],taxas.length?taxas:[0],function(v){return v+'%'})+
   barras('Recuperado por dia (R$)', 'Pedidos que ficaram pendentes (ou vieram do WhatsApp) e depois aprovaram. Total 14 dias: <b>'+brl(totRec)+'</b>',d14.map(function(d){return d.slice(8)+'/'+d.slice(5,7)}),rec,function(v){return v?Math.round(v):''})+
-  barras('Resultado por dia (R$)', 'Receita aprovada − reembolsos − gasto Meta do dia (sem taxas da plataforma).',d14.map(function(d){return d.slice(8)+'/'+d.slice(5,7)}),res,function(v){return v?Math.round(v):''})+
+  barras('Resultado por dia (R$)', (Object.keys(gastoDia).filter(function(d){return gastoDia[d]}).length>1?'Receita aprovada − reembolsos − gasto Meta do dia (sem taxas da plataforma).':'Receita aprovada − reembolsos; o gasto Meta retornou só de hoje, então os dias anteriores estão sem desconto de anúncios.'),d14.map(function(d){return d.slice(8)+'/'+d.slice(5,7)}),res,function(v){return v?Math.round(v):''})+
   heat;
 }
 function carregar(){
