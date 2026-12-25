@@ -182,6 +182,33 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
     <div class="badges"><span>🔒 Pagamento seguro</span><span>⚡ Acesso imediato</span><span>♾️ Vitalício</span></div>
   </div>
 </section>
+<!-- 6. DEPOIMENTOS (só prints reais)
+Pra adicionar: suba os prints no GitHub (ex.: depo1.jpg, depo2.jpg...) com número e foto cobertos
+e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, a seção fica escondida. -->
+<section id="depoimentos" style="display:none">
+  <div class="wrap">
+    <h2>Quem já tem, <span class="glow">aprovou</span></h2>
+  </div>
+  <div class="marquee"><div class="trilho" id="trilhoDepo"></div></div>
+  <style>
+    .marquee{overflow:hidden;width:100%;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+    .trilho{display:flex;gap:14px;width:max-content;animation:rolar 25s linear infinite}
+    .trilho img{height:340px;width:auto;border-radius:16px;border:1px solid var(--line);pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+    @keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    </style>
+  <script> 
+    var DEPOIMENTOS = ["depo1.webp","depo2.webp","depo3.webp","depo4.webp","depo5.jpg","depo6.jpg","depo7.jpg","depo8.jpg","depo9.jpg","depo10.jpg","depo11.jpg","depo12.jpg","depo13.jpg","depo14.jpg"]; // se o .jpg não existir, usa o .webp antigo
+    (function(){
+      if(!DEPOIMENTOS.length) return;
+      var t=document.getElementById('trilhoDepo');
+      var html=DEPOIMENTOS.map(function(f){return '<img src="'+f+'" width="206" height="340" alt="Depoimento de cliente" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\\.jpg$/,\'.webp\')}" draggable="false" loading="lazy" decoding="async">';}).join('');
+      t.innerHTML=html+html; // duplica pra rolar sem emenda
+      t.style.animationDuration=(DEPOIMENTOS.length*3)+'s';
+      t.addEventListener('contextmenu',function(e){e.preventDefault();});
+      document.getElementById('depoimentos').style.display='';
+    })();
+    </script>
+</section>
 <!-- 3.5 AMOSTRAS (troque os arquivos amostra1.mp3 ... amostra5.mp3 por trechos do seu pack) -->
 <section id="amostras">
   <div class="wrap">
@@ -199,33 +226,6 @@ src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
 </section>
 
 
-<!-- 6. DEPOIMENTOS (só prints reais)
-     Pra adicionar: suba os prints no GitHub (ex.: depo1.jpg, depo2.jpg...) com número e foto cobertos
-     e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, a seção fica escondida. -->
-<section id="depoimentos" style="display:none">
-  <div class="wrap">
-    <h2>Quem já tem, <span class="glow">aprovou</span></h2>
-  </div>
-  <div class="marquee"><div class="trilho" id="trilhoDepo"></div></div>
-  <style>
-    .marquee{overflow:hidden;width:100%;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-    .trilho{display:flex;gap:14px;width:max-content;animation:rolar 25s linear infinite}
-    .trilho img{height:340px;width:auto;border-radius:16px;border:1px solid var(--line);pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
-    @keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  </style>
-  <script> 
-    var DEPOIMENTOS = ["depo1.webp","depo2.webp","depo3.webp","depo4.webp","depo5.jpg","depo6.jpg","depo7.jpg","depo8.jpg","depo9.jpg","depo10.jpg","depo11.jpg","depo12.jpg","depo13.jpg","depo14.jpg"]; // se o .jpg não existir, usa o .webp antigo
-    (function(){
-      if(!DEPOIMENTOS.length) return;
-      var t=document.getElementById('trilhoDepo');
-      var html=DEPOIMENTOS.map(function(f){return '<img src="'+f+'" width="206" height="340" alt="Depoimento de cliente" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\\.jpg$/,\'.webp\')}" draggable="false" loading="lazy" decoding="async">';}).join('');
-      t.innerHTML=html+html; // duplica pra rolar sem emenda
-      t.style.animationDuration=(DEPOIMENTOS.length*3)+'s';
-      t.addEventListener('contextmenu',function(e){e.preventDefault();});
-      document.getElementById('depoimentos').style.display='';
-    })();
-  </script>
-</section>
 <!-- 3.8 BÔNUS (os mesmos aparecem nos cards dos planos) -->
 <section id="bonus">
   <style>
