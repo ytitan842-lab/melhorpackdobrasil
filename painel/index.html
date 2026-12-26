@@ -48,6 +48,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <a href="#painel" data-v="painel"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Painel</a>
   <a href="#campanhas" data-v="campanhas"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6L6 10zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>Campanhas</a>
   <a href="#vendas" data-v="vendas"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2M9 20h.01M18 20h.01"/></svg>Vendas</a>
+  <a href="#financeiro" data-v="financeiro"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 13.5h.01"/></svg>Financeiro</a>
+  <a href="#comparar" data-v="comparar"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M7 4L3.5 7.5M7 4l3.5 3.5M17 20V4M17 20l-3.5-3.5M17 20l3.5-3.5"/></svg>Comparativo</a>
   <a href="#funil" data-v="funil"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>Horários e criativos</a>
   <a href="#ajustes" data-v="ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes e regras</a>
   <div class="goalbox"><small>Meta do mês</small><div class="num" id="sGoal">—</div><div class="bar"><i id="sGoalBar" style="width:0"></i></div></div>
@@ -139,7 +141,7 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
 .mini{display:flex;gap:12px;align-items:center}
 .mini .bub{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
 .mini{padding:14px}.mini small{display:block;color:var(--mut);font-size:12px}.mini .num{font-size:16px;white-space:normal}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .quick a{text-decoration:none;color:var(--ink);font-size:12px;font-weight:600;display:grid;justify-items:center;gap:6px;min-height:44px}
 .quick span{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
 /* PC: cartões de KPI */
@@ -224,6 +226,8 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
   <div class="m-only card"><div class="hd"><h2>Atalhos</h2></div><div class="quick">
     <a href="#campanhas"><span style="background:#2e1d55;color:#c4b5fd"><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l6 4V6L6 10zM16 8a5 5 0 0 1 0 8"/></svg></span>Campanhas</a>
     <a href="#vendas"><span style="background:#3a1f10;color:#fb923c"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2"/></svg></span>Vendas</a>
+    <a href="#financeiro"><span style="background:#0f2e1f;color:#4ade80"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 13.5h.01"/></svg></span>Financeiro</a>
+    <a href="#comparar"><span style="background:#33260b;color:#fbbf24"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M7 4L3.5 7.5M7 4l3.5 3.5M17 20V4M17 20l-3.5-3.5M17 20l3.5-3.5"/></svg></span>Comparar</a>
     <a href="#funil"><span style="background:#0c2a3d;color:#38bdf8"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg></span>Funil</a>
     <a href="#ajustes"><span style="background:#3b1030;color:#f472b6"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/></svg></span>Regras</a>
   </div></div>
@@ -403,6 +407,38 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 .hours span{font-size:10px;color:var(--mut)}
 @media(max-width:600px){.hours div:nth-child(odd) span{visibility:hidden}.fs{grid-template-columns:90px minmax(0,1fr) 70px}}
 </style>
+<!-- ============ FINANCEIRO ============ -->
+<style>
+.tb.fin td:nth-child(2),.tb.fin th:nth-child(2){text-align:right}.tb.fin td:first-child{font-weight:700}
+.tb.fin .q{white-space:normal;min-width:120px;max-width:260px}
+.cph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cph small{display:block;color:var(--mut);font-size:12px;font-weight:600}.cph b{font-size:15px}
+.cmpt td,.cmpt th{padding:12px 6px}.cmpt td:first-child{white-space:normal}
+@media(max-width:500px){.cmpt{font-size:12px!important}}
+</style>
+<section class="view" id="v-financeiro" hidden>
+ <div class="grid">
+  <div class="kpis2" id="fKpis"></div>
+  <div class="card"><div class="hd"><h2>Do bruto ao lucro</h2></div><ul class="cpl" id="fDre"></ul><p class="note" id="fNota" hidden></p></div>
+  <div class="card"><div class="hd"><h2>Faturamento separado</h2></div>
+   <div class="tools" id="fDim" role="group" aria-label="Separar por"></div>
+   <div class="scroll"><table class="tb fin" id="fTab"></table></div>
+   <p class="note">Sobra = líquido menos taxas, imposto e custo do produto. Ainda sem descontar anúncio e IA.</p></div>
+  <div class="card"><div class="hd"><h2>Dia a dia</h2></div><div class="scroll"><table class="tb fin" id="fDia"></table></div><p class="note" id="fDiaNota" hidden></p></div>
+ </div>
+</section>
+
+<!-- ============ COMPARATIVO ============ -->
+<section class="view" id="v-comparar" hidden>
+ <div class="grid">
+  <div class="card"><div class="hd"><h2>Comparar com</h2></div>
+   <div class="tools" id="cMod" role="group" aria-label="Comparar com"></div>
+   <div class="custom" id="cBox" hidden style="margin-bottom:12px"><input type="date" id="cIni" aria-label="Comparar de"><span>–</span><input type="date" id="cFim" aria-label="Comparar até"></div>
+   <div class="cph" id="cPer"></div><p class="note" id="cNota" hidden></p></div>
+  <div class="card"><div class="scroll"><table class="tb fin cmpt" id="cTab"></table></div>
+   <p class="note">Verde = melhorou, vermelho = piorou.</p></div>
+ </div>
+</section>
+
 <section class="view" id="v-funil" hidden>
  <div class="grid">
   <div class="row2">
@@ -479,6 +515,8 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 </nav>
 <div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="shT">
   <h3 id="shT">Ações rápidas</h3>
+  <button class="act" data-a="fin">Financeiro</button>
+  <button class="act" data-a="cmp">Comparar períodos</button>
   <button class="act" data-a="ref">Atualizar agora</button>
   <button class="act" data-a="som">Ligar/desligar som de venda</button>
   <button class="act" data-a="eye">Mostrar/ocultar valores</button>
@@ -645,10 +683,10 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-23-tela-campanha';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-25-financeiro-comparativo';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
-function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='funil')rFunil();else if(v==='camp')rCamp();rMeta();frescor()}
-function vista(){const h=location.hash.slice(1);if(cpAlvo())return'camp';return['painel','campanhas','vendas','funil','ajustes'].includes(h)?h:'painel'}
+function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='financeiro')rFin();else if(v==='comparar')rCmp();else if(v==='funil')rFunil();else if(v==='camp')rCamp();rMeta();frescor()}
+function vista(){const h=location.hash.slice(1);if(cpAlvo())return'camp';return['painel','campanhas','vendas','financeiro','comparar','funil','ajustes'].includes(h)?h:'painel'}
 
 function totais(){const r=resumo(doPeriodo());const g=ads.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','ic','reach','quiz'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,ic:0,reach:0,quiz:0});
  const n=r.ap.filter(s=>s.tipo==='principal').length;const api=apiPer();const lucro=r.fat-r.rv-r.taxas-g.spend-api;return{...r,...g,n,api,lucro}}
@@ -873,6 +911,62 @@ function rVendas(){const pv=doPeriodo(),R=resumo(pv);const tot=pv.length;
  const ini=Math.max(1,Math.min(vPag-2,np-4)),fim=Math.min(np,ini+4);let bt=`<button data-pg="${vPag-1}" ${vPag<=1?'disabled':''} aria-label="Página anterior">‹</button>`;
  for(let i=ini;i<=fim;i++)bt+=`<button data-pg="${i}" aria-current="${i===vPag}">${i}</button>`;bt+=`<button data-pg="${vPag+1}" ${vPag>=np?'disabled':''} aria-label="Próxima página">›</button>`;
  $('vPag').innerHTML=`<p>Encontramos um total de <b>${int(l.length)}</b> venda${l.length===1?'':'s'}</p>`+(np>1?bt:'')}
+/* ---------- financeiro ---------- */
+let fDim='prod';
+const brD=d=>d.slice(8)+'/'+d.slice(5,7),brF=f=>f[0]===f[1]?f[0].split('-').reverse().join('/'):f.map(d=>brD(d)+'/'+d.slice(2,4)).join(' – ');
+const semTaxa=()=>!(cfg.tLL||cfg.fLL||cfg.tZP||cfg.fZP||cfg.taxa||cfg.fixa);
+const notaPlat=()=>platF?'O gasto do Meta não separa por plataforma de venda: com o filtro '+platF+' ligado, o gasto é de todas. ':'';
+function rFin(){const T=totais(),liq=T.fat-T.rv,tM=!!metaAt,tV=!!vendasAt,ok=tM&&tV;
+ $('fKpis').innerHTML=[['Bruto',tV?brl(T.fat):'—'],['Líquido',tV?brl(liq):'—'],['Anúncios',tM?brl(T.spend):'—'],['Lucro',ok?brl(T.lucro):'—',ok?(T.lucro<0?'neg':'pos'):''],['Margem',ok&&T.fat?pct(T.lucro/T.fat*100):'—'],['Taxa de reembolso',T.fat?pct(T.rv/T.fat*100):'—']].map(([l,v,c])=>`<div class="kpi"><small>${l}</small><span class="num ${c||''}">${esc(v)}</span></div>`).join('');
+ const m=v=>v?brl(-v):brl(0),li=(l,v,c='')=>`<li><span>${l}</span><span class="num ${c}">${esc(v)}</span></li>`,n=v=>v?'neg':'';
+ $('fDre').innerHTML=!tV?'<li class="empty">Carregando as vendas…</li>':li('Faturamento bruto',brl(T.fat))+li(`Reembolsos (${T.re.length}) e chargebacks (${T.cb.length})`,m(T.rv),n(T.rv))+li('<b>Faturamento líquido</b>',brl(liq))+li('Taxas das plataformas',m(T.plat),n(T.plat))+(T.imp?li('Imposto e custo do produto',m(T.imp),'neg'):'')+li('Anúncios no Meta',tM?m(T.spend):'carregando…',n(T.spend))+li('Custos de IA',m(T.api),n(T.api))+`<li class="tt"><span>${T.lucro<0?'Prejuízo':'Lucro'}</span><span class="num ${T.lucro<0?'neg':'pos'}">${ok?esc(brl(T.lucro)):'—'}</span></li>`;
+ const nt=notaPlat()+(semTaxa()?'As taxas da plataforma estão em zero, então o lucro aparece maior do que é. Preencha em Ajustes.':'');$('fNota').hidden=!nt;$('fNota').textContent=nt;
+ const D={prod:['Produto',s=>s.prod||'Produto'],plat:['Plataforma',s=>s.plat||'—'],pag:['Pagamento',s=>s.pag]};
+ $('fDim').innerHTML=Object.entries(D).map(([k,[l]])=>`<button class="chip" data-fd="${k}" aria-pressed="${fDim===k}">${l}</button>`).join('');
+ const g=new Map();for(const s of doPeriodo()){const ap=s.status==='aprovada';if(!ap&&s.status!=='reembolso'&&s.status!=='chargeback')continue;const k=D[fDim][1](s),o=g.get(k)||{n:0,f:0,r:0,t:0};if(ap){o.n++;o.f+=s.valor;o.t+=custos(s.valor,1,s.plat)}else o.r+=s.valor;g.set(k,o)}
+ const L=[...g].sort((a,b)=>b[1].f-a[1].f),td=v=>`<td>${esc(v)}</td>`,neg=v=>`<td class="${v?'neg':''}">${esc(m(v))}</td>`;
+ const lin=(k,o)=>`<td class="q">${esc(k)}</td>${td(int(o.n))}${td(brl(o.f))}${td(T.fat?pct(o.f/T.fat*100):'—')}${neg(o.r)}${neg(o.t)}${td(brl(o.f-o.r-o.t))}`;
+ const S=L.reduce((t,[,o])=>{for(const k in t)t[k]+=o[k];return t},{n:0,f:0,r:0,t:0});
+ $('fTab').innerHTML=`<thead><tr>${[D[fDim][0],'Pagos','Bruto','% do total','Reembolso','Taxas','Sobra'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${L.length?L.map(([k,o])=>`<tr>${lin(k,o)}</tr>`).join(''):`<tr><td colspan="7" class="empty">${tV?'Nenhuma venda neste período.':'Carregando…'}</td></tr>`}</tbody>${L.length?`<tfoot><tr>${lin('Total',S)}</tr></tfoot>`:''}`;
+ rDia(T,ok)}
+function rDia(T,ok){const[a,b]=faixa(),um=a===b,gm=new Map(gdia.map(x=>[x.dia,x.gasto])),tem=um?!!metaAt:gdia.length>0,pv=doPeriodo(),api=(cfg.api||0)/30,dias=[];for(let d=b;d>=a;d=addDia(d,-1))dias.push(d);
+ const lin=(l,R,g,ap)=>{const n=R.ap.filter(s=>s.tipo==='principal').length,lu=g===null?null:R.fat-R.rv-R.taxas-g-ap,x=v=>`<td>${esc(v)}</td>`;
+  return`<td>${l}</td>${x(int(n))}${x(brl(R.fat))}${x(g===null?'—':brl(g))}<td class="${lu===null?'':lu<0?'neg':'pos'}">${lu===null?'—':esc(brl(lu))}</td>${x(g?dec(R.fat/g):'—')}${x(g&&n?brl(g/n):'—')}${x(R.ap.length?brl(R.fat/R.ap.length):'—')}${x(lu!==null&&R.fat?pct(lu/R.fat*100):'—')}${x(brl(R.rv))}`};
+ const pd=new Map();for(const s of pv){if(!pd.has(s.dia))pd.set(s.dia,[]);pd.get(s.dia).push(s)}
+ $('fDia').innerHTML=`<thead><tr>${['Dia','Vendas','Bruto','Anúncios','Lucro','ROAS','CPA','Ticket','Margem','Reembolso'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${dias.map(d=>`<tr>${lin(brD(d),resumo(pd.get(d)||[]),tem?(um?T.spend:gm.get(d)||0):null,api)}</tr>`).join('')}</tbody><tfoot><tr>${lin('Total',T,ok?T.spend:null,T.api)}</tr></tfoot>`;
+ const nt=prodF&&!um?'Com filtro de produto, o gasto por dia não aparece: o painel só recebe o gasto diário da conta inteira. O total está certo.':'';$('fDiaNota').hidden=!nt;$('fDiaNota').textContent=nt}
+$('fDim').onclick=e=>{const b=e.target.closest('[data-fd]');if(b){fDim=b.dataset.fd;rFin()}};
+
+/* ---------- comparativo ---------- */
+/* o gasto do outro período só é pedido ao Meta com a aba aberta, e fica guardado 10 min para não estourar o limite da API */
+let cMod=ls.get('ps_cmp','ant');const cCache=new Map();
+function menosMes(s){const[y,m,d]=s.split('-').map(Number),u=new Date(Date.UTC(y,m-1,0)).getUTCDate();return new Date(Date.UTC(y,m-2,Math.min(d,u))).toISOString().slice(0,10)}
+function faixaCmp(){const f=faixa();if(cMod==='sem')return f.map(d=>addDia(d,-7));if(cMod==='mes')return f.map(menosMes);
+ if(cMod==='custom'){const c=ls.get('ps_cmpd',null)||anterior();return c[0]<=c[1]?c:[c[1],c[0]]}return anterior()}
+function buscaCmp(f){const k=f.join();let c=cCache.get(k);if(c&&(c.carregando||Date.now()-c.at<(c.erro?60000:600000)))return c;if(!mcp)return{carregando:true};
+ c={carregando:true,at:Date.now()};cCache.set(k,c);
+ metaAds(f[0],f[1]).then(r=>cCache.set(k,{ads:r,at:Date.now()})).catch(e=>{if(e.message==='senha')sair();cCache.set(k,{erro:msgErr(e),at:Date.now()})}).finally(()=>{if(vista()==='comparar')rCmp()});return c}
+function grupoCampB(a){const g=grupoCamp(a.cid);return g||(cgMan[a.cid]!==undefined?'':/pack|m[uú]sic|karaok/i.test(a.camp)?'Música':/natal|lembranc|topper/i.test(a.camp)?'Natal':prodForte())}
+function numsCmp(f,la){const R=resumo(doPeriodo(f)),n=R.ap.filter(s=>s.tipo==='principal').length,o={fat:R.fat,liq:R.fat-R.rv,n,tk:R.ap.length?R.fat/R.ap.length:null,rv:R.rv};if(!la)return o;
+ const g=la.reduce((t,a)=>{t.s+=a.spend;t.i+=a.impr;t.c+=a.clicks;t.p+=a.lpv;return t},{s:0,i:0,c:0,p:0}),lu=o.liq-R.taxas-g.s-apiPer(f);
+ return{...o,sp:g.s,lu,mg:R.fat?lu/R.fat*100:null,roas:g.s?R.fat/g.s:null,cpa:n&&g.s?g.s/n:null,ctr:g.i?g.c/g.i*100:null,cpc:g.c?g.s/g.c:null,cpm:g.i?g.s/g.i*1000:null,cpp:g.p?g.s/g.p:null}}
+function rCmp(){const fa=faixa(),dias=diasFaixa(fa),M=[['ant','Período anterior'],...(dias<=7?[['sem','Semana passada']]:[]),['mes','Mês passado'],['custom','Escolher datas']];if(!M.some(x=>x[0]===cMod))cMod='ant';
+ const fb=faixaCmp();$('cMod').innerHTML=M.map(([k,l])=>`<button class="chip" data-cm="${k}" aria-pressed="${cMod===k}">${l}</button>`).join('');$('cBox').hidden=cMod!=='custom';
+ if(document.activeElement!==$('cIni')&&document.activeElement!==$('cFim')){$('cIni').value=fb[0];$('cFim').value=fb[1]}
+ $('cPer').innerHTML=`<div><small>Período A (escolha lá em cima)</small><b>${esc(brF(fa))}</b></div><div><small>Período B</small><b>${esc(brF(fb))}</b></div>`;
+ const c=buscaCmp(fb),db=diasFaixa(fb),lb=c.ads?c.ads.filter(a=>!prodF||grupoCampB(a)===prodF):null;
+ const nt=[];if(c.erro)nt.push('Não consegui o gasto do período B: '+c.erro+'. Tento de novo em 1 minuto.');else if(c.carregando)nt.push('Buscando o gasto do período B no Meta…');
+ if(fa[1]>=diaRB(new Date()))nt.push('O dia de hoje ainda não acabou, então o período A está incompleto.');if(dias!==db)nt.push(`Os períodos têm tamanhos diferentes (${dias} e ${db} dias).`);if(platF)nt.push(notaPlat().trim());if(semTaxa())nt.push('Taxas em zero em Ajustes: o lucro aparece maior do que é.');
+ $('cNota').hidden=!nt.length;$('cNota').textContent=nt.join(' ');
+ const A=numsCmp(fa,metaAt?ads:null),B=numsCmp(fb,lb);
+ /* 1 = maior é melhor, -1 = menor é melhor, 0 = neutro; 'pp' = diferença em pontos */
+ const X=[['Faturamento','fat',brl,1],['Líquido','liq',brl,1],['Gasto com anúncios','sp',brl,0],['Lucro','lu',brl,1],['Margem','mg',pct,1,'pp'],['Vendas','n',int,1],['ROAS','roas',dec,1],['CPA','cpa',brl,-1],['Ticket médio','tk',brl,1],['Reembolsos','rv',brl,-1],['CTR','ctr',v=>dec(v)+'%',1,'pp'],['Custo por clique','cpc',brl,-1],['CPM','cpm',brl,-1],['Custo por página','cpp',brl,-1]];
+ const val=(v,f)=>v==null?'—':esc(f(v));
+ const vr=(a,b,s,pp)=>{if(a==null||b==null)return'—';const d=a-b;if(Math.abs(d)<1e-9)return'=';if(!pp&&!b)return'<span>novo</span>';const cl=!s?'':d*s>0?'up':'dn';return`<span class="${cl}">${d>0?'↑':'↓'} ${pp?dec(Math.abs(d),1)+' p.p.':dec(Math.abs(d/b*100),1)+'%'}</span>`};
+ $('cTab').innerHTML=vendasAt?`<thead><tr><th>Métrica</th><th>A</th><th>B</th><th>Variação</th></tr></thead><tbody>${X.map(([l,k,f,s,pp])=>`<tr><td>${l}</td><td>${val(A[k],f)}</td><td>${val(B[k],f)}</td><td>${vr(A[k],B[k],s,pp)}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty">Carregando as vendas…</td></tr></tbody>'}
+$('cMod').onclick=e=>{const b=e.target.closest('[data-cm]');if(b){cMod=b.dataset.cm;ls.set('ps_cmp',cMod);rCmp()}};
+$('cIni').onchange=$('cFim').onchange=()=>{if($('cIni').value&&$('cFim').value){ls.set('ps_cmpd',[$('cIni').value,$('cFim').value]);rCmp()}};
+
 function rFunil(){const T=totais();const et=[['Impressões',T.impr],['Cliques no link',T.clicks],['Viu a página',T.lpv],['Checkout (IC)',T.ic],['Vendas',T.n]];const mx=Math.max(1,et[0][1]);
  if($('funil'))$('funil').innerHTML=et.map(([l,v],i)=>{const w=i?Math.max(v/mx*100,v?6:0):100;const pass=i&&et[i-1][1]?pct(v/et[i-1][1]*100)+' passam':'';return`<div class="fs"><span>${l}</span><div class="t"><i style="width:${w}%">${int(v)}</i></div><span class="c">${pass}</span></div>`}).join('');
  const ap=vendas.filter(s=>s.status==='aprovada'&&s.dia>=faixa()[0]&&s.dia<=faixa()[1]);const h=[...Array(24)].map((_,i)=>ap.filter(s=>horaRB(s.ts)===i).length);const hm=Math.max(1,...h);const best=h.indexOf(Math.max(...h));
@@ -971,11 +1065,11 @@ $('csv').onclick=async()=>{const vis=COLS.filter(c=>cols.includes(c[0]));const r
 const F={cfMeta:'meta',cfTLL:'tLL',cfFLL:'fLL',cfTZP:'tZP',cfFZP:'fZP',cfApi:'api',cfTaxa:'taxa',cfFixa:'fixa',cfImp:'imp',cfCusto:'custo',cfCpa:'cpa',cfIc:'ic',cfRoas:'roas'};
 for(const[id,k]of Object.entries(F)){$(id).value=cfg[k];$(id).oninput=e=>{cfg[k]=Math.max(0,num(e.target.value));ls.set('ps_cfg',cfg);$('saved').textContent='Salvo';clearTimeout(F.t);F.t=setTimeout(()=>$('saved').textContent='',1500);rMeta();if(typeof render==='function')render()}}
 $('fab').onclick=()=>{$('sheet').hidden=false};
-$('sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(e.target===$('sheet')||a)$('sheet').hidden=true;if(!a)return;({ref:atualizar,som:setSom,eye:setEye,push:ativarPush,ajustes:()=>location.hash='ajustes',x:()=>{}})[a.dataset.a]()};
+$('sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(e.target===$('sheet')||a)$('sheet').hidden=true;if(!a)return;({ref:atualizar,som:setSom,eye:setEye,push:ativarPush,ajustes:()=>location.hash='ajustes',fin:()=>location.hash='financeiro',cmp:()=>location.hash='comparar',x:()=>{}})[a.dataset.a]()};
 $('conf').onclick=e=>{if(e.target===$('conf')){$('conf').hidden=true;pend=null}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sheet').hidden=true;$('conf').hidden=true;pend=null}});
 
-const TIT={painel:null,campanhas:'Campanhas',camp:'Campanhas',vendas:'Vendas',funil:'Horários e criativos',ajustes:'Ajustes e regras'};
+const TIT={painel:null,campanhas:'Campanhas',camp:'Campanhas',vendas:'Vendas',financeiro:'Financeiro',comparar:'Comparativo',funil:'Horários e criativos',ajustes:'Ajustes e regras'};
 function rota(){const v=vista();const al=cpAlvo();if(al){nivel=al.n;if(cpHash!==location.hash){cpHash=location.hash;cpAba='resumo'}}
  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===nivel));for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
  document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===(v==='camp'?'campanhas':v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
