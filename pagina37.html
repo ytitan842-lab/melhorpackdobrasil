@@ -101,19 +101,6 @@
   .tracks .tt{text-align:center;min-width:0}
   .tracks .play{width:54px;height:54px;font-size:22px}
   .swipe{color:var(--mut);font-size:12px;text-align:center;margin:-2px 0 14px}
-  /* Popup oferta */
-  .ov{position:fixed;inset:0;background:rgba(5,4,12,.85);display:none;align-items:flex-start;justify-content:center;z-index:99;padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .ov.show{display:flex}
-  .pop{background:var(--card);border:2px solid var(--neon);box-shadow:0 0 40px rgba(255,43,214,.45);border-radius:22px;max-width:420px;width:100%;padding:26px 22px;text-align:center;position:relative;animation:pop .25s ease}
-  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
-  .pop{margin:auto}.pop .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
-  .pop .pimg{max-height:30vh;width:auto;max-width:62%}
-  .pop .tit{font-size:24px;font-weight:900;line-height:1.2}
-  .pop .ptxt{color:var(--mut);margin:10px 0 4px;font-weight:600}
-  .pop .pimg{width:62%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;margin:12px auto 4px;display:block}
-  .pop .old{margin-top:6px}
-  .pop .no{display:block;margin-top:14px;color:var(--mut);font-size:13px;text-decoration:underline;cursor:pointer}
-  .pop #linkBasico{display:block;text-align:center;font-weight:900;font-size:17px;letter-spacing:.3px;padding:18px 16px;border-radius:14px;margin-top:14px;text-decoration:none;text-transform:uppercase;color:#07060d;background:linear-gradient(90deg,#22e4ff,#5aa9ff);box-shadow:0 0 22px rgba(34,228,255,.4)}
   footer{text-align:center;color:#5d5878;font-size:12px;padding:30px 18px 50px}
 .falta{margin:14px 0 6px;padding:14px 12px;border:3px solid #ff3b3b;border-radius:14px;background:rgba(255,40,40,.12);text-align:left}.falta-t{margin:0 0 8px;font-size:1.35em;font-weight:900;color:#ff4d4d;text-align:center;letter-spacing:.5px}.falta ul{list-style:none;margin:0;padding:0}.falta li{font-size:1.15em;font-weight:800;color:#fff;padding:6px 0;border-bottom:1px dashed rgba(255,77,77,.4)}.falta li:last-child{border-bottom:0}.falta-cta{display:block;margin-top:10px;padding:10px;border-radius:10px;background:#ffd400;color:#111;font-weight:800;text-align:center;text-decoration:none;font-size:1.05em}</style>
 <!-- Meta Pixel Code -->
@@ -367,20 +354,6 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
     audio.addEventListener('ended',parar);
   })();
 </script>
-<!-- POPUP DE SAÍDA: aparece uma vez quando a pessoa aperta voltar (ou tira o mouse da página no PC) -->
-<div class="ov" id="saidaPop">
-  <div class="pop">
-    <button class="x" id="saidaFechar" aria-label="Fechar">✕</button>
-    <div class="tit">JÁ VAI? 😢<br><span class="glow2">Espera um segundo!</span></div>
-    <p class="ptxt">Liberamos uma condição especial que <b>só aparece agora</b>: o Pack Premium com +100 mil músicas e <b>5 bônus grátis</b>: sertanejo raiz, flashback, playlists, atualização mensal grátis e suporte VIP.</p>
-    <img class="pimg" loading="lazy" decoding="async" width="480" height="480" src="pack-premium-480.webp" alt="Pack Premium">
-    <p class="old">De R$ 37,00</p>
-    <p class="price"><small>por</small> R$ 40,00</p>
-    <p class="once">Pagamento único · Acesso imediato · 30 dias de garantia</p>
-    <a class="btn" href="https://lastlink.com/p/CFEF7E072/checkout-payment/">QUERO APROVEITAR AGORA</a>
-    <a class="no" id="saidaSair">Não, prefiro sair sem as músicas</a>
-  </div>
-</div>
 
 <script>
   (function(){
@@ -388,11 +361,6 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
     try{ history.scrollRestoration='manual'; }catch(e){}
     if(location.hash){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
     window.scrollTo(0,0); window.addEventListener('load',function(){ setTimeout(function(){ window.scrollTo(0,0); },0); });
-    var pop=document.getElementById('saidaPop'), jaMostrou=false, armado=false;
-    // Só arma o pop-up depois de 4 segundos na página (evita abrir na entrada)
-    setTimeout(function(){ armado=true; },4000);
-    function mostrar(){ if(jaMostrou||!armado) return false; jaMostrou=true; pop.classList.add('show'); return true; }
-    function fechar(){ pop.classList.remove('show'); }
     // Links internos (#planos, #amostras): rolam sem mexer no histórico
     document.querySelectorAll('a[href^="#"]').forEach(function(a){
       a.addEventListener('click',function(e){
@@ -400,19 +368,6 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
         if(alvo){ e.preventDefault(); alvo.scrollIntoView({behavior:'smooth',block:'start'}); }
       });
     });
-    // Botão voltar: cria uma "parada" no histórico e só reage quando a pessoa realmente volta dela
-    try{ history.pushState({fica:1},'',location.href); }catch(e){}
-    window.addEventListener('popstate',function(e){
-      if(e.state && e.state.fica) return;      // evento falso que alguns celulares disparam ao abrir
-      if(location.hash) return;
-      if(mostrar()){ try{ history.pushState({fica:1},'',location.href); }catch(err){} }
-      else { history.back(); }
-    });
-    // PC: mouse saindo pelo topo da janela
-    document.addEventListener('mouseout',function(e){ if(!e.relatedTarget && e.clientY<=0) mostrar(); });
-    document.getElementById('saidaFechar').addEventListener('click',fechar);
-    pop.addEventListener('click',function(e){ if(e.target===pop) fechar(); });
-    document.getElementById('saidaSair').addEventListener('click',function(){ fechar(); history.go(-2); });
   })();
 </script>
 <script>
