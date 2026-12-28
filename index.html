@@ -530,5 +530,42 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
   },true);
 })();
 </script>
+<!-- ETAPAS DA PÁGINA (27/12): código invisível, não muda nada na tela.
+     Manda cada etapa pro Clarity e pro Meta (evento personalizado). COLETOR = endereço do painel, ligar depois.
+     Pra não contar os seus testes, abra a página uma vez com ?eu=1 no fim do link (?eu=0 volta a contar). -->
+<script>
+(function(){
+  var PAGINA='principal', COLETOR='';
+  var PLANOS={CBF2F0B5E:'premium_47',C1A06623D:'premium_40',C670A5A45:'basico_37',CFEF7E072:'pacote_37'};
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('eu')==='1')localStorage.setItem('mp_eu','1'); if(q.get('eu')==='0')localStorage.removeItem('mp_eu');
+    if(localStorage.getItem('mp_eu')==='1')return;
+  }catch(e){}
+  var anuncio=/[?&](fbclid|utm_source)=/.test(location.search)||/facebook|instagram/i.test(document.referrer), feito={};
+  function etapa(n){
+    if(feito[n])return; feito[n]=1;
+    try{ (window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)})('event',PAGINA+'_'+n); }catch(e){}
+    try{ if(window.fbq&&n!=='entrou')fbq('trackCustom','Etapa_'+n,{pagina:PAGINA}); }catch(e){}
+    try{ if(COLETOR&&anuncio)navigator.sendBeacon(COLETOR,JSON.stringify({acao:'etapa',pagina:PAGINA,etapa:n})); }catch(e){}
+  }
+  try{ window.clarity&&clarity('set','origem',anuncio?'anuncio':'outra'); }catch(e){}
+  etapa('entrou');
+  var play=document.getElementById('vslPlay'); if(play)play.addEventListener('click',function(){etapa('video');});
+  var plano=document.getElementById('premium');
+  if(plano&&window.IntersectionObserver){var ob=new IntersectionObserver(function(x){if(x[0].isIntersecting){ob.disconnect();etapa('viu_planos');}},{threshold:.25});ob.observe(plano);}
+  var bb=document.getElementById('btnBasico'); if(bb)bb.addEventListener('click',function(){etapa('tocou_basico');});
+  [['ofertaPop','popup_basico'],['saidaPop','popup_saida']].forEach(function(p){
+    var el=document.getElementById(p[0]); if(!el||!window.MutationObserver)return;
+    new MutationObserver(function(){if(el.classList.contains('show'))etapa(p[1]);}).observe(el,{attributes:true,attributeFilter:['class']});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="lastlink.com/p/"]'); if(!a||a.id==='btnBasico')return;
+    var m=/lastlink\.com\/p\/([A-Z0-9]+)/.exec(a.href), pl=m&&PLANOS[m[1]]; if(!pl)return;
+    etapa('checkout_'+pl);
+    if(pl==='premium_40'){var o=a.closest('#saidaPop')?'popup_saida':'popup_basico';etapa(o+'_aceitou');}
+  },true);
+})();
+</script>
 </body>
 </html>
