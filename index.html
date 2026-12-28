@@ -531,11 +531,11 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
 })();
 </script>
 <!-- ETAPAS DA PÁGINA (27/12): código invisível, não muda nada na tela.
-     Manda cada etapa pro Clarity e pro Meta (evento personalizado). COLETOR = endereço do painel, ligar depois.
+     Manda cada etapa pro Clarity e pro Meta (evento personalizado). COLETOR = servidor do Painel Salute.
      Pra não contar os seus testes, abra a página uma vez com ?eu=1 no fim do link (?eu=0 volta a contar). -->
 <script>
 (function(){
-  var PAGINA='principal', COLETOR='';
+  var PAGINA='principal', COLETOR='https://script.google.com/macros/s/AKfycbwPZvnU8ENlQEWSNzlmuPWhMfQaiSQbz0jMVr50jb8Y5oFcnGMMHYC2u9IfyZgPRd8/exec';
   var PLANOS={CBF2F0B5E:'premium_47',C1A06623D:'premium_40',C670A5A45:'basico_37',CFEF7E072:'pacote_37'};
   try{
     var q=new URLSearchParams(location.search);
