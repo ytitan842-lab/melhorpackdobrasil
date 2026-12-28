@@ -526,6 +526,7 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
 </div></div>
 <script>
 (function(){
+if(window.fbq)fbq('trackCustom','ViuRoleta');
 var premios=['10% OFF','5% OFF','15% OFF','R$ 5 OFF','10% OFF','50% OFF','5% OFF','R$ 10 OFF'];
 var cores=['#2563eb','#f7f8fa','#ff6a00','#f7f8fa','#16a34a','#f7f8fa','#2563eb','#f7f8fa'];
 var cv=document.getElementById('roleta'),ctx=cv.getContext('2d'),ang=0;
@@ -539,7 +540,7 @@ function desenha(){ctx.clearRect(0,0,260,260);var fatia=Math.PI*2/premios.length
  ctx.beginPath();ctx.arc(130,130,34,0,Math.PI*2);ctx.fillStyle='#0b1f3a';ctx.fill();
  ctx.fillStyle='#fff';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('PACK',130,135);}
 desenha();
-document.getElementById('girar').onclick=function(){
+document.getElementById('girar').onclick=function(){if(window.fbq)fbq('trackCustom','GirouRoleta');
  this.disabled=true;this.textContent='GIRANDO...';
  var fatia=Math.PI*2/premios.length, alvo=5; /* 20% OFF */
  var destino=(Math.PI*1.5)-(alvo*fatia+fatia/2)+Math.PI*2*6, inicio=ang,t0=null;
