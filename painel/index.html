@@ -50,7 +50,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   <a href="#vendas" data-v="vendas"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 7H6.2M9 20h.01M18 20h.01"/></svg>Vendas</a>
   <a href="#financeiro" data-v="financeiro"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 13.5h.01"/></svg>Financeiro</a>
   <a href="#comparar" data-v="comparar"><svg class="i" viewBox="0 0 24 24"><path d="M7 4v16M7 4L3.5 7.5M7 4l3.5 3.5M17 20V4M17 20l-3.5-3.5M17 20l3.5-3.5"/></svg>Comparativo</a>
-  <a href="#funil" data-v="funil"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>Horários e criativos</a>
+  <a href="#criativos" data-v="criativos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Criativos</a>
+  <a href="#funil" data-v="funil"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horários</a>
   <a href="#ajustes" data-v="ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes e regras</a>
   <div class="goalbox"><small>Meta do mês</small><div class="num" id="sGoal">—</div><div class="bar"><i id="sGoalBar" style="width:0"></i></div></div>
 </nav>
@@ -283,7 +284,7 @@ select.chip{appearance:none;padding-right:34px;background:var(--card) url("data:
   </div>
   <div class="row4">
    <div class="card"><div class="hd"><h2>Vendas por produto</h2></div><div class="donut" id="donut"></div></div>
-   <div class="card"><div class="hd"><h2>Melhores anúncios</h2><a class="link" href="#campanhas">Ver todos →</a></div><div class="scroll"><table class="tb" id="topAds"></table></div></div>
+   <div class="card"><div class="hd"><h2>Melhores anúncios</h2><a class="link" href="#criativos">Ver análise →</a></div><div class="scroll"><table class="tb" id="topAds"></table></div></div>
    <div class="card"><div class="hd"><h2>Últimas vendas</h2><a class="link" href="#vendas">Ver todas →</a></div><ul class="feed" id="feed"></ul></div>
    <div class="card"><div class="hd"><h2>De onde vêm as vendas</h2></div><div class="hbars" id="origem"></div>
      <div class="hd" style="margin:18px 0 12px"><h2>Forma de pagamento</h2></div><div class="hbars" id="pagto"></div>
@@ -439,11 +440,42 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
  </div>
 </section>
 
+<!-- ============ CRIATIVOS ============ -->
+<style>
+.cr{display:grid;gap:14px}.crt{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.crt::-webkit-scrollbar{display:none}
+.crt button{flex:none;border:0;background:none;color:var(--mut);font-weight:700;font-size:14px;min-height:44px;padding:0 14px;border-radius:999px}.crt button[aria-pressed=true]{background:var(--p);color:#fff}
+.crc{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #fbbf2455;background:linear-gradient(120deg,#33260b,#17130c);border-radius:16px;padding:10px 14px;min-height:56px}
+.crc span{flex:1;font-weight:700;font-size:14px}.crc small{display:block;color:#e7c98a;font-weight:600;font-size:12px}.crc b{font-size:13px;color:var(--warn)}
+.crg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.crd{display:grid;gap:10px;text-align:left;width:100%;border-radius:20px;padding:16px;border:1px solid #ffffff14;background:linear-gradient(165deg,#1d1b24,#0f0e14);align-content:start}
+.crd.win{border-color:#fbbf2477;box-shadow:0 0 26px #fbbf241c}
+.crd img,.crm img{object-fit:cover;background:#0e0d12}.crd img{width:100%;height:150px;border-radius:14px}
+.crb{display:flex;gap:6px;flex-wrap:wrap}.crn{font-weight:800;font-size:16px;line-height:1.3;overflow-wrap:anywhere}.crn small{display:block;color:var(--mut);font-weight:500;font-size:12px;margin-top:2px}
+.crl{display:flex;justify-content:space-between;align-items:end;gap:10px}.crl small{display:block;color:var(--mut);font-size:12px;font-weight:600}.crl .num{font-size:24px}
+.crs{display:block;width:100%;height:34px}
+.crk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.crk small{display:block;color:var(--mut);font-size:12px}.crk .num{font-size:14px}
+.p-gold{background:#4a3509;color:#fcd34d}.tg{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mut)}
+.crm{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.crm>div{border:1px solid var(--line);border-radius:16px;padding:14px;background:#ffffff06}
+.crm small{color:var(--mut);font-size:12px;font-weight:700;display:block}.crm .num{font-size:26px;color:var(--ok);display:block;line-height:1.25}.crm em{font-style:normal;color:var(--mut);font-size:12px;display:block}.crm b{display:block;font-size:13px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.crv{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}.crv:last-child{border:0;padding-bottom:0}.crv>button{border:0;background:none;padding:0;text-align:left;font-weight:700;min-height:32px;overflow-wrap:anywhere}.crv>button small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.crq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.crq>div{background:#ffffff0a;border-radius:12px;padding:8px 6px;text-align:center}.crq>div.mx{background:var(--okl);color:var(--ok)}.crq small{display:block;font-size:11px;color:var(--mut)}.crq .num{font-size:15px;display:block}.crq em{font-style:normal;font-size:11px;color:var(--mut);display:block;line-height:1.3}
+.crr{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}.crr+.crr{margin-top:10px}.crr .h{display:flex;justify-content:space-between;gap:10px;align-items:start;font-weight:700}.crr .h small{display:block;color:var(--mut);font-weight:500;font-size:12px}.crr .h .num{color:var(--ok);text-align:right;flex:none;font-size:14px}
+.crr .pz{display:grid;gap:6px}.crr .pz div{display:flex;gap:10px;align-items:baseline;border-radius:10px;padding:8px 10px;background:#ffffff08;font-size:13px;overflow-wrap:anywhere}.crr .pz div.nv{background:#2a1b4d;border:1px solid #8b5cf688}.crr .pz span{flex:0 0 62px;color:var(--mut);font-weight:700;font-size:12px}
+.crp{list-style:none;margin:0;padding:0}.crp li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.crp li:last-child{border:0}.crp q{font-weight:700;quotes:"“" "”"}.crp small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.crp .r{text-align:right;flex:none}
+#crS .box{max-height:88vh;overflow:auto}#crS label{display:grid;gap:6px;font-weight:600;font-size:14px}#crS textarea{font:inherit;font-size:16px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:64px;resize:vertical}#crS input{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--soft);font-size:16px;width:100%}
+.crx{display:flex;flex-wrap:wrap;gap:6px}.crx button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-size:13px;font-weight:600}.crx button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+</style>
+<section class="view" id="v-criativos" hidden><div class="cr">
+ <div class="crt" id="crT" role="group" aria-label="Parte da análise"><button data-crt="cards">Criativos</button><button data-crt="ret">Gancho, corpo e chamada</button><button data-crt="copy">Copy</button><button data-crt="pad">Padrões</button></div>
+ <div class="cr" id="crB"></div>
+</div></section>
+<div class="sheet" id="crS" hidden><div class="box" role="dialog" aria-modal="true" id="crSB"></div></div>
+
 <section class="view" id="v-funil" hidden>
  <div class="grid">
   <div class="row2">
    <div class="card"><div class="hd"><div><h2>Melhores horários para vender</h2><div class="sub" id="hrSub">Vendas aprovadas por hora do dia.</div></div></div><div class="hours" id="hours"></div></div>
-   <div class="card"><div class="hd"><h2>Criativos (vídeo)</h2></div><div class="hbars" id="hooks"></div><p class="note">Hook = quem deu play ÷ impressões. Retenção = quem viu 75% ÷ impressões.</p></div>
+   <div class="card"><div class="hd"><h2>Criativos (vídeo)</h2><a class="link" href="#criativos">Ver análise →</a></div><div class="hbars" id="hooks"></div><p class="note">Hook = quem deu play ÷ impressões. Retenção = quem viu 75% ÷ impressões.</p></div>
   </div>
  </div>
 </section>
@@ -515,6 +547,7 @@ table.tb{width:100%;border-collapse:collapse;font-size:13px}
 </nav>
 <div class="sheet" id="sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="shT">
   <h3 id="shT">Ações rápidas</h3>
+  <button class="act" data-a="cri">Análise dos criativos</button>
   <button class="act" data-a="fin">Financeiro</button>
   <button class="act" data-a="cmp">Comparar períodos</button>
   <button class="act" data-a="ref">Atualizar agora</button>
@@ -585,7 +618,7 @@ function entradaMeta(){const[a,b]=faixa();const e={ad_account_id:CONTA,level:'ad
  reporting_purpose:['metric_lookup'],include_additional_context:false,advertiser_job:'report_measure_or_look_up',advertiser_request:'quero que o nosso dashboard atualize sozinho a cada 2 ou 3 minutos',client_conversation_id:CID};
  if(periodo==='hoje')e.date_preset='today';else if(periodo==='ontem')e.date_preset='yesterday';else e.time_range=JSON.stringify({since:a,until:b});return e}
 function lerMeta(p){let e=p&&p.ad_entities!==undefined?p.ad_entities:p;if(typeof e==='string'){try{e=JSON.parse(e)}catch{e=[]}}if(!Array.isArray(e))throw new Error('Resposta do Meta em formato inesperado');
- return e.map(a=>({id:String(a.id),name:a.name||'(sem nome)',cid:String(a.campaign_id||''),camp:a.campaign_name||'',sid:String(a.adset_id||''),set:a.adset_name||'',status:a.effective_status||'',raw:a.status||'',spend:num(a.amount_spent),impr:num(a.impressions),reach:num(a.reach),clicks:num(a.link_click),lpv:num(a.landing_page_view),ic:num(a.omni_initiated_checkout),pix:num(a.omni_purchase),plays:num(a.video_play_actions),p75:num(a.video_p75_watched_actions),quiz:num(a.lead)||num(a.omni_complete_registration)}))}
+ return e.map(a=>({id:String(a.id),name:a.name||'(sem nome)',cid:String(a.campaign_id||''),camp:a.campaign_name||'',sid:String(a.adset_id||''),set:a.adset_name||'',status:a.effective_status||'',raw:a.status||'',spend:num(a.amount_spent),impr:num(a.impressions),reach:num(a.reach),clicks:num(a.link_click),lpv:num(a.landing_page_view),ic:num(a.omni_initiated_checkout),pix:num(a.omni_purchase),plays:num(a.video_play_actions),p75:num(a.video_p75_watched_actions),quiz:num(a.lead)||num(a.omni_complete_registration),v3:num(a.video_3s),p25:num(a.video_p25_watched_actions),p50:num(a.video_p50_watched_actions),p100:num(a.video_p100_watched_actions),thumb:/^https:/.test(a.thumbnail_url||'')?a.thumbnail_url:''}))}
 function normSt(s){s=String(s||'').toLowerCase();if(/charge/.test(s))return'chargeback';if(/reemb|refund|estorn/.test(s))return'reembolso';if(/aprov|paid|pago|approved|complete/.test(s))return'aprovada';if(/recus|refus|negad|cancel|expir/.test(s))return'recusada';if(/pend|aguard|wait|boleto|pix gerado|gerad/.test(s))return'pendente';return s||'outro'}
 function pagto(raw,ev){let t='';try{const o=JSON.parse(raw);const ach=(x,d=0)=>{if(!x||typeof x!=='object'||d>5)return'';for(const[k,v]of Object.entries(x)){if(/payment.?(method|type)|metodo|forma.?pag|billing.?type/i.test(k)&&typeof v==='string')return v;const r=ach(v,d+1);if(r)return r}return''};t=ach(o)}catch{t=String(raw||'')}
  t=(t+' '+(ev||'')).toLowerCase();if(/pix/.test(t))return'Pix';if(/cart|card|credit/.test(t))return'Cartão';if(/boleto|billet/.test(t))return'Boleto';return'Não informado'}
@@ -683,10 +716,10 @@ function cel(k,x){switch(k){
 
 /* ---------- desenho ---------- */
 /* atualização automática: se publicar versão nova, o app recarrega sozinho */
-const VER='2026-12-25-financeiro-comparativo';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
+const VER='2026-12-27-criativos';async function checaVersao(){try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/const VER='([^']+)'/);if(m&&m[1]!==VER)location.reload()}catch(e){}}
 setInterval(checaVersao,180000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checaVersao()});
-function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='financeiro')rFin();else if(v==='comparar')rCmp();else if(v==='funil')rFunil();else if(v==='camp')rCamp();rMeta();frescor()}
-function vista(){const h=location.hash.slice(1);if(cpAlvo())return'camp';return['painel','campanhas','vendas','financeiro','comparar','funil','ajustes'].includes(h)?h:'painel'}
+function render(){aplicarProd();rPlats();rProds();const v=vista();if(v==='painel')rPainel();else if(v==='campanhas')rTabela();else if(v==='vendas')rVendas();else if(v==='financeiro')rFin();else if(v==='comparar')rCmp();else if(v==='criativos')rCri();else if(v==='funil')rFunil();else if(v==='camp')rCamp();rMeta();frescor()}
+function vista(){const h=location.hash.slice(1);if(cpAlvo())return'camp';return['painel','campanhas','vendas','financeiro','comparar','criativos','funil','ajustes'].includes(h)?h:'painel'}
 
 function totais(){const r=resumo(doPeriodo());const g=ads.reduce((t,a)=>{for(const f of['spend','impr','clicks','lpv','ic','reach','quiz'])t[f]+=a[f];return t},{spend:0,impr:0,clicks:0,lpv:0,ic:0,reach:0,quiz:0});
  const n=r.ap.filter(s=>s.tipo==='principal').length;const api=apiPer();const lucro=r.fat-r.rv-r.taxas-g.spend-api;return{...r,...g,n,api,lucro}}
@@ -975,6 +1008,71 @@ function rFunil(){const T=totais();const et=[['Impressões',T.impr],['Cliques no
  const vid=linhasNivel('ad').filter(x=>x.impr>200&&x.plays).sort((a,b)=>b.hook-a.hook).slice(0,6);
  $('hooks').innerHTML=vid.length?vid.map(x=>`<div class="hb"><span>${esc(x.name)}</span><span class="num">Hook ${pct(x.hook)} · Ret. ${pct(x.impr?x.p75/x.impr*100:0)}</span><div class="t"><i style="width:${Math.min(100,x.hook)}%"></i></div></div>`).join(''):'<div class="empty">Sem anúncios de vídeo com mais de 200 impressões no período.</div>'}
 
+/* ---------- criativos ---------- */
+let crAba=ls.get('ps_craba','cards'),crOrd='lucro',crC={n:3,roas:1.8,...ls.get('ps_cr',{})},crTx=ls.get('ps_crtx',{}),crSel='';
+const CRTAG=['Gancho de dor','Curiosidade','Demonstração','Depoimento','Oferta e preço','Passo a passo','Humor','Personagem'];
+const crNome=n=>String(n||'').replace(/\s*[-–—]\s*(c[oó]pia|copy)(\s*\(?\d+\)?)?\s*$/i,'').trim();
+function crLista(){const m=new Map(),fin=new Map(linhasNivel('ad').map(l=>[l.id,l])),k0=new Map();
+ for(const a of ads){const nome=crNome(a.name)||a.name,k=nome.toLowerCase()+'|'+(grupoCamp(a.cid)||'');k0.set(a.id,k);
+  if(!m.has(k))m.set(k,{k,nome,ads:[],spend:0,impr:0,clicks:0,lpv:0,ic:0,plays:0,v3:0,p25:0,p50:0,p75:0,p100:0,vendas:0,fat:0,taxas:0,rv:0,thumb:'',dias:{}});
+  const g=m.get(k),l=fin.get(a.id);g.ads.push(a);g.thumb=g.thumb||a.thumb||'';for(const f of['spend','impr','clicks','lpv','ic','plays','v3','p25','p50','p75','p100'])g[f]+=a[f]||0;if(l)for(const f of['vendas','fat','taxas','rv'])g[f]+=l[f]}
+ for(const s of doPeriodo()){if(s.status!=='aprovada'||s.tipo!=='principal')continue;const a=anuncioDa(s),g=a&&m.get(k0.get(a.id));if(g){const c=periodo==='hoje'||periodo==='ontem'?horaRB(s.ts):s.dia;g.dias[c]=(g.dias[c]||0)+1}}
+ const l=[...m.values()].filter(g=>g.spend||g.vendas),med=l.length?l.reduce((t,g)=>t+g.spend,0)/l.length:0;
+ for(const g of l){const d=(a,b)=>b?a/b*100:0;g.on=g.ads.some(a=>a.status==='ACTIVE');g.lucro=g.fat-g.rv-g.taxas-g.spend;g.roas=g.spend?g.fat/g.spend:0;g.cpa=g.vendas?g.spend/g.vendas:0;
+  g.video=g.plays>0||g.v3>0;g.ctr=d(g.clicks,g.impr);g.conv=d(g.vendas,g.lpv);g.g3=d(g.v3,g.impr);g.ini=d(g.plays,g.impr);g.meio=d(g.p50,g.impr);g.r75=d(g.p75,g.impr);g.fim=d(g.p100,g.impr);
+  g.ok=g.impr>=500;g.okc=g.lpv>=30;g.dg=diag(g);g.win=g.vendas>=crC.n&&g.roas>=crC.roas&&g.lucro>0;g.esc=g.win&&g.on&&g.spend<=med;g.tx=crTx[g.k]||{}}
+ return l}
+function crSerie(g){let e=[];const[a,b]=faixa();if(a===b)e=[...Array(24).keys()];else for(let d=a;d<=b;d=addDia(d,1))e.push(d);const v=e.map(k=>g.dias[k]||0);if(!v.some(x=>x))return'';const mx=Math.max(...v),n=v.length;
+ const p=v.map((y,i)=>(i/(n-1||1)*100).toFixed(1)+','+(31-y/mx*27).toFixed(1)).join(' ');return`<svg class="crs" viewBox="0 0 100 34" preserveAspectRatio="none" role="img" aria-label="Vendas ao longo do período" style="color:${g.lucro<0?'var(--bad)':'var(--ok)'}"><polygon points="0,34 ${p} 100,34" fill="currentColor" opacity=".14"/><polyline points="${p}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
+const crSelos=g=>`${g.win?'<span class="pill p-gold">🏆 Campeão</span>':''}${g.esc?'<span class="pill p-ok">Escalar</span>':''}${g.win?'':`<span class="pill ${g.dg[1]}">${esc(g.dg[0])}</span>`}${g.on?'':'<span class="pill p-mut">Pausado</span>'}`;
+function crPartes(l){const t3=l.some(g=>g.v3),t5=l.some(g=>g.p50);return{t3,t5,
+ P:[['Gancho',t3?'g3':'ini',t3?'param nos 3 s':'deram play',g=>g.video&&g.ok],['Corpo',t5?'meio':'r75',t5?'chegam na metade':'veem 75%',g=>g.video&&g.ok],['Chamada','ctr','clicam',g=>g.ok],['Compra','conv','da página compram',g=>g.okc]]}}
+const crMax=(l,p)=>l.filter(g=>p[3](g)&&g[p[1]]>0).sort((a,b)=>b[p[1]]-a[p[1]])[0];
+const crP2=v=>dec(v,v<1?2:1)+'%';
+function crCards(l){const O={lucro:['Lucro',(a,b)=>b.lucro-a.lucro],vendas:['Vendas',(a,b)=>b.vendas-a.vendas||b.lucro-a.lucro],spend:['Gasto',(a,b)=>b.spend-a.spend]};l=[...l].sort(O[crOrd][1]);
+ return`<button class="crc" data-crc><span><small>Seu critério de campeão</small>${int(crC.n)}+ vendas e ROAS a partir de ${dec(crC.roas)}</span><b>Mudar</b></button>
+ <div class="plat"><div class="crx" role="group" aria-label="Ordenar">${Object.entries(O).map(([k,o])=>`<button data-cro="${k}" aria-pressed="${crOrd===k}">${o[0]}</button>`).join('')}</div></div>
+ <div class="crg">${l.map(g=>`<button class="crd ${g.win?'win':''}" data-cr="${esc(g.k)}">${g.thumb?`<img src="${esc(g.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<div class="crb">${crSelos(g)}</div>
+ <div class="crn">${esc(g.nome)}<small>${esc(g.ads.length>1?g.ads.length+' anúncios com este criativo':g.ads[0].camp)}</small></div>
+ <div class="crl"><div><small>Lucro</small><span class="num ${g.lucro<0?'neg':'pos'}">${esc(brl(g.lucro))}</span></div><span class="pill ${g.roas>=crC.roas?'p-ok':g.roas>=1?'p-warn':'p-bad'}">ROAS ${dec(g.roas)}</span></div>${crSerie(g)}
+ <div class="crk"><div><small>Gasto</small><span class="num">${esc(brl(g.spend))}</span></div><div><small>Vendas</small><span class="num">${int(g.vendas)}</span></div><div><small>CPA</small><span class="num">${g.vendas?esc(brl(g.cpa)):'—'}</span></div></div>
+ ${(g.tx.tags||[]).length?`<div class="crb">${g.tx.tags.map(t=>`<span class="tg">${esc(t)}</span>`).join('')}</div>`:''}</button>`).join('')}</div>`}
+function crRet(l){const{t3,t5,P}=crPartes(l),bs=P.map(p=>crMax(l,p)),v=[...l].sort((a,b)=>b.impr-a.impr);
+ let h=`<div class="card"><div class="hd"><h2>Os melhores do período</h2></div><div class="crm">${P.map((p,i)=>`<div><small>Melhor ${p[0].toLowerCase()}</small>${bs[i]?`<span class="num">${crP2(bs[i][p[1]])}</span><em>${p[2]}</em><b>${esc(bs[i].nome)}</b>`:'<em>Ainda com pouco dado</em>'}</div>`).join('')}</div>${t3?'':'<p class="note">O gancho ainda está medido por “deu play”, que conta quem só passou com o vídeo rodando sozinho. A medida certa, dos 3 segundos, entra quando ligarmos no PC.</p>'}</div>
+ <div class="card"><div class="hd"><h2>Todos os criativos</h2></div>${v.map(g=>`<div class="crv"><button data-cr="${esc(g.k)}">${esc(g.nome)}<small>${int(g.impr)} impressões · ${int(g.clicks)} cliques${g.ok?'':' · pouco dado'}</small></button><div class="crq">${P.map((p,i)=>{const naoV=i<2&&!g.video,sub=i===0?(naoV?'imagem':p[2]):i===1?(naoV?'imagem':p[2]):i===2?p[2]:int(g.vendas)+' de '+int(g.lpv)+' visitas';return`<div class="${bs[i]===g?'mx':''}"><small>${p[0]}</small><span class="num">${naoV||(i===3&&!g.lpv)?'—':crP2(g[p[1]])}</span><em>${sub}</em></div>`}).join('')}</div></div>`).join('')}</div>`;
+ /* remontagens: só troca a parte quando o outro vídeo foi pelo menos 15% melhor nela */
+ const vid=l.filter(g=>g.video&&g.ok),bons=vid.filter(g=>g.vendas&&g.lucro>0).sort((a,b)=>b.vendas-a.vendas||b.lucro-a.lucro).slice(0,3),R=[];
+ for(const b of bons)for(const i of(t3?[0,1,2]:[1,2])){const p=P[i],o=vid.filter(g=>g!==b&&g[p[1]]>=b[p[1]]*1.15).sort((x,y)=>y[p[1]]-x[p[1]])[0];if(o)R.push({b,o,i,p,g:b[p[1]]?o[p[1]]/b[p[1]]:9})}
+ R.sort((a,b)=>b.b.vendas-a.b.vendas||b.g-a.g);
+ h+=`<div class="card"><div class="hd"><div><h2>Remontagens para testar</h2><div class="sub">O que já vende, com a parte mais fraca trocada.</div></div></div>${R.length?R.slice(0,4).map(r=>`<div class="crr"><div class="h"><span>Troque ${['o gancho','o corpo','a chamada'][r.i]} de ${esc(r.b.nome)}<small>${int(r.b.vendas)} venda${r.b.vendas===1?'':'s'} no período</small></span><span class="num">${crP2(r.b[r.p[1]])} → ${crP2(r.o[r.p[1]])}<small>${r.p[2]}</small></span></div><div class="pz">${['Gancho','Corpo','Chamada'].map((n,j)=>`<div class="${j===r.i?'nv':''}"><span>${n}</span>${esc(j===r.i?r.o.nome:r.b.nome)}</div>`).join('')}</div></div>`).join('')+'<p class="note">Cada número veio do vídeo original. Juntos podem dar outro resultado, por isso é teste.</p>':'<div class="empty">Aparece quando houver 2 vídeos com 500+ impressões, um deles já vendendo, e outro bem melhor em alguma parte.</div>'}</div>`;
+ const C=l.filter(g=>g.okc&&g.ok),tl=C.reduce((t,g)=>t+g.lpv,0),mc=tl?C.reduce((t,g)=>t+g.vendas,0)/tl*100:0,ti=C.reduce((t,g)=>t+g.impr,0),mt=ti?C.reduce((t,g)=>t+g.clicks,0)/ti*100:0;
+ h+=`<div class="card"><div class="hd"><div><h2>Anúncio combina com a página?</h2><div class="sub">Quem clica em cada criativo e depois compra.</div></div></div>${C.length>1&&mc?`<ul class="crp">${C.sort((a,b)=>b.conv-a.conv).map(g=>{const z=g.lpv*mc/100>=3&&g.conv<mc*.6&&g.ctr>=mt?['Clica e não compra','p-bad','O anúncio pode prometer uma coisa e a página mostrar outra.']:g.conv>=mc&&g.ctr<mt*.75?['Vende, mas pouco clique','p-warn','Quem entra compra. Teste outro gancho ou outra chamada.']:g.conv>=mc?['Combina','p-ok','']:['Abaixo da média','p-mut',''];return`<li><span><b>${esc(g.nome)}</b><small>${crP2(g.ctr)} clicam · ${int(g.vendas)} de ${int(g.lpv)} visitas compram${z[2]?'<br>'+z[2]:''}</small></span><span class="r"><span class="num">${crP2(g.conv)}</span><br><span class="pill ${z[1]}">${z[0]}</span></span></li>`}).join('')}</ul>`:'<div class="empty">Precisa de 2 criativos com 30+ visitas na página e alguma venda no período.</div>'}</div>`;
+ return h}
+function crCopy(l){const{t3,P}=crPartes(l),falta=l.filter(g=>!g.tx.g&&!g.tx.c),lis=(f,p,t,s)=>{const x=l.filter(g=>g.tx[f]).sort((a,b)=>(p[3](b)?b[p[1]]:-1)-(p[3](a)?a[p[1]]:-1));
+  return`<div class="card"><div class="hd"><div><h2>${t}</h2><div class="sub">${s}</div></div></div>${x.length?`<ul class="crp">${x.map((g,i)=>`<li><span><q>${esc(g.tx[f])}</q><small>${esc(g.nome)} · ${int(g.vendas)} venda${g.vendas===1?'':'s'}</small></span><span class="r">${p[3](g)?`<span class="num ${i?'':'pos'}">${crP2(g[p[1]])}</span><small>${p[2]}</small>`:'<small>pouco dado</small>'}</span></li>`).join('')}</ul>`:'<div class="empty">Escreva a frase de cada criativo aqui embaixo para comparar.</div>'}</div>`};
+ return lis('g',P[0],'Ganchos',t3?'Do que mais para ao que menos para.':'Do que mais dá play ao que menos dá.')+lis('c',P[2],'Chamadas','Da que mais leva clique à que menos leva.')+`<div class="card"><div class="hd"><div><h2>${falta.length?'Falta escrever':'Textos completos'}</h2><div class="sub">${falta.length?'Coloque a primeira e a última frase do vídeo.':'Toque no criativo, em Criativos, para editar.'}</div></div></div>${falta.length?`<ul class="cpl">${falta.map(g=>`<li><button data-cr="${esc(g.k)}"><span>${esc(g.nome)}</span><span class="r num">Escrever</span></button></li>`).join('')}</ul>`:''}<p class="note">Os textos e etiquetas ficam salvos só neste aparelho.</p></div>`}
+function crPad(l){const tg=[...new Set(l.flatMap(g=>g.tx.tags||[]))],S=[['Vídeo','Imagem',g=>g.video],...tg.map(t=>['Com “'+t+'”','Sem',g=>(g.tx.tags||[]).includes(t)])];
+ const som=x=>{const t=f=>x.reduce((a,g)=>a+g[f],0),v=t('vendas'),s=t('spend');return{q:x.length,v,cpa:v?s/v:0,roas:s?t('fat')/s:0,conv:t('lpv')?v/t('lpv')*100:0}};
+ const c=S.map(([a,b,f])=>({a,b,A:som(l.filter(f)),B:som(l.filter(g=>!f(g)))})).filter(x=>x.A.q>=2&&x.B.q>=2&&x.A.v>=3&&x.B.v>=3).sort((x,y)=>Math.abs(y.A.roas-y.B.roas)-Math.abs(x.A.roas-x.B.roas));
+ const sem=l.filter(g=>!(g.tx.tags||[]).length);
+ return`<div class="card"><div class="hd"><div><h2>O que separa quem vende</h2><div class="sub">Compara os criativos pelas etiquetas que o senhor colocou.</div></div></div>${c.length?c.map(x=>{const w=x.A.roas>=x.B.roas;return`<div class="crr"><div class="h"><span>${esc(w?x.a:x.b==='Sem'?x.a.replace('Com','Sem'):x.b)} está melhor<small>${x.A.q} contra ${x.B.q} criativos</small></span></div><div class="pz">${[[x.a,x.A,w],[x.b,x.B,!w]].map(([n,z,k])=>`<div class="${k?'nv':''}"><b style="flex:1">${esc(n)}</b><span class="num" style="flex:none;color:inherit">ROAS ${dec(z.roas)} · CPA ${esc(brl(z.cpa))}</span></div>`).join('')}</div></div>`}).join(''):'<div class="empty">Ainda não dá para comparar. Cada lado precisa de 2 criativos e 3 vendas. Aumente o período ou espere mais vendas.</div>'}</div>
+ ${sem.length?`<div class="card"><div class="hd"><h2>Sem etiqueta</h2></div><ul class="cpl">${sem.map(g=>`<li><button data-cr="${esc(g.k)}"><span>${esc(g.nome)}</span><span class="r num">Etiquetar</span></button></li>`).join('')}</ul></div>`:''}`}
+function rCri(){document.querySelectorAll('[data-crt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.crt===crAba));const l=crLista();
+ $('crB').innerHTML=l.length?({cards:crCards,ret:crRet,copy:crCopy,pad:crPad}[crAba]||crCards)(l):`<div class="card"><div class="empty">${metaAt?'Nenhum criativo gastou '+lblPer[periodo]+'. Escolha 7 ou 30 dias ali em cima.':'Carregando…'}</div></div>`}
+$('crT').onclick=e=>{const b=e.target.closest('[data-crt]');if(!b)return;crAba=b.dataset.crt;ls.set('ps_craba',crAba);b.scrollIntoView({inline:'center',block:'nearest'});rCri()};
+$('crB').onclick=e=>{const o=e.target.closest('[data-cro]');if(o){crOrd=o.dataset.cro;rCri();return}if(e.target.closest('[data-crc]')){crCrit();return}const c=e.target.closest('[data-cr]');if(c)crAbre(c.dataset.cr)};
+function crCrit(){crSel='';$('crSB').innerHTML=`<h3>Critério de campeão</h3><label>Vendas no período, no mínimo<input id="crN" inputmode="numeric" value="${crC.n}"></label><label>ROAS a partir de<input id="crR" inputmode="decimal" value="${dec(crC.roas)}"></label><div class="row"><button data-crx style="background:var(--soft)">Cancelar</button><button data-crok style="background:var(--p);color:#fff">Salvar</button></div>`;$('crS').hidden=false}
+function crAbre(k){const g=crLista().find(x=>x.k===k);if(!g)return;crSel=k;const t=g.tx;$('crSB').innerHTML=`<h3>${esc(g.nome)}</h3><div class="crb">${crSelos(g)}</div>${g.esc?'<p class="note" style="margin:0">Bateu o critério gastando menos que a média dos outros. Suba a verba aos poucos, de 20 a 30% a cada 2 dias.</p>':''}
+ <label>Gancho (primeira frase)<textarea id="crG" maxlength="240">${esc(t.g||'')}</textarea></label><label>Chamada (última frase)<textarea id="crH" maxlength="240">${esc(t.c||'')}</textarea></label>
+ <div class="crx" id="crE" role="group" aria-label="Etiquetas">${CRTAG.map(x=>`<button data-tag="${esc(x)}" aria-pressed="${(t.tags||[]).includes(x)}">${esc(x)}</button>`).join('')}</div>
+ ${g.ads.slice(0,8).map(a=>`<button class="act" data-crad="${esc(a.id)}"><span style="flex:1">Ver funil e vendas<small style="display:block;color:var(--mut);font-weight:500">${esc(a.camp)}</small></span>›</button>`).join('')}
+ <div class="row" style="position:sticky;bottom:0"><button data-crx style="background:#26232f">Fechar</button><button data-crok style="background:var(--p);color:#fff">Salvar</button></div>`;$('crS').hidden=false;$('crSB').scrollTop=0}
+$('crS').onclick=e=>{const f=()=>{$('crS').hidden=true};if(e.target===$('crS')||e.target.closest('[data-crx]')){f();return}
+ const t=e.target.closest('[data-tag]');if(t){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');return}
+ const a=e.target.closest('[data-crad]');if(a){f();abreCp('ad',a.dataset.crad);return}
+ if(e.target.closest('[data-crok]')){if(crSel){crTx[crSel]={g:$('crG').value.trim(),c:$('crH').value.trim(),tags:[...document.querySelectorAll('#crE [aria-pressed=true]')].map(b=>b.dataset.tag)};ls.set('ps_crtx',crTx)}else{crC={n:Math.max(1,Math.round(num($('crN').value))||1),roas:Math.max(0,num($('crR').value))};ls.set('ps_cr',crC)}f();rCri()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('crS').hidden=true});
+
 function rMeta(){const h=diaRB(new Date());const m=vendasF().filter(s=>s.status==='aprovada'&&s.dia>=h.slice(0,8)+'01').reduce((t,s)=>t+s.valor,0);const p=cfg.meta?Math.min(100,m/cfg.meta*100):0;
  $('sGoal').textContent=cfg.meta?`${brlK(m)} / ${brlK(cfg.meta)}`:'Sem meta';$('sGoalBar').style.width=p+'%';
  $('mGoal').textContent=cfg.meta?`${brl(m)}`:'—';$('mGoalSub').textContent=cfg.meta?`de ${brl(cfg.meta)} · faltam ${brl(Math.max(0,cfg.meta-m))}`:'Defina a meta em Ajustes.';
@@ -1065,11 +1163,11 @@ $('csv').onclick=async()=>{const vis=COLS.filter(c=>cols.includes(c[0]));const r
 const F={cfMeta:'meta',cfTLL:'tLL',cfFLL:'fLL',cfTZP:'tZP',cfFZP:'fZP',cfApi:'api',cfTaxa:'taxa',cfFixa:'fixa',cfImp:'imp',cfCusto:'custo',cfCpa:'cpa',cfIc:'ic',cfRoas:'roas'};
 for(const[id,k]of Object.entries(F)){$(id).value=cfg[k];$(id).oninput=e=>{cfg[k]=Math.max(0,num(e.target.value));ls.set('ps_cfg',cfg);$('saved').textContent='Salvo';clearTimeout(F.t);F.t=setTimeout(()=>$('saved').textContent='',1500);rMeta();if(typeof render==='function')render()}}
 $('fab').onclick=()=>{$('sheet').hidden=false};
-$('sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(e.target===$('sheet')||a)$('sheet').hidden=true;if(!a)return;({ref:atualizar,som:setSom,eye:setEye,push:ativarPush,ajustes:()=>location.hash='ajustes',fin:()=>location.hash='financeiro',cmp:()=>location.hash='comparar',x:()=>{}})[a.dataset.a]()};
+$('sheet').onclick=e=>{const a=e.target.closest('[data-a]');if(e.target===$('sheet')||a)$('sheet').hidden=true;if(!a)return;({ref:atualizar,som:setSom,eye:setEye,push:ativarPush,ajustes:()=>location.hash='ajustes',cri:()=>location.hash='criativos',fin:()=>location.hash='financeiro',cmp:()=>location.hash='comparar',x:()=>{}})[a.dataset.a]()};
 $('conf').onclick=e=>{if(e.target===$('conf')){$('conf').hidden=true;pend=null}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sheet').hidden=true;$('conf').hidden=true;pend=null}});
 
-const TIT={painel:null,campanhas:'Campanhas',camp:'Campanhas',vendas:'Vendas',financeiro:'Financeiro',comparar:'Comparativo',funil:'Horários e criativos',ajustes:'Ajustes e regras'};
+const TIT={criativos:'Criativos',painel:null,campanhas:'Campanhas',camp:'Campanhas',vendas:'Vendas',financeiro:'Financeiro',comparar:'Comparativo',funil:'Horários e criativos',ajustes:'Ajustes e regras'};
 function rota(){const v=vista();const al=cpAlvo();if(al){nivel=al.n;if(cpHash!==location.hash){cpHash=location.hash;cpAba='resumo'}}
  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===nivel));for(const s of document.querySelectorAll('.view'))s.hidden=s.id!=='v-'+v;
  document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.v===(v==='camp'?'campanhas':v))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
