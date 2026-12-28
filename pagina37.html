@@ -555,7 +555,7 @@ document.getElementById('girar').onclick=function(){if(window.fbq)fbq('trackCust
     document.body.appendChild(d);requestAnimationFrame(function(el){return function(){el.style.top='105vh';el.style.transform='rotate(540deg)'}}(d));
     setTimeout(function(el){return function(){el.remove()}}(d),3000);}}}
  requestAnimationFrame(anima);};
-document.getElementById('roletaClose').onclick=function(){
+document.getElementById('roletaClose').onclick=function(){if(window.fbq)fbq('trackCustom','ClicouDescontoRoleta');
  document.getElementById('roletaOverlay').style.display='none';
  var alvo=document.getElementById('planos')||document.getElementById('premium');if(alvo){var y=alvo.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}};
 })();
