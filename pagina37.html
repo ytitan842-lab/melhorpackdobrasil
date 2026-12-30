@@ -193,7 +193,7 @@ footer{color:#98a2b3}
     <h1 style="font-size:25px">Não passe horas baixando <span class="glow2">música por música</span>, baixe pastas já montadas em <span class="glow">menos de 5 minutos</span></h1>
     <!-- MINI VSL (vídeo no próprio domínio, vertical 9:16, sem autoplay) -->
     <style>
-      .vsl{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:18px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+      .vsl{position:relative;width:100%;max-width:250px;aspect-ratio:9/16;margin:18px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
       .vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
       .vsl-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#ff2bd6,#22e4ff);box-shadow:0 0 34px rgba(255,43,214,.8);display:flex;align-items:center;justify-content:center;animation:pulsar 1.2s infinite}
       .vsl-play span{font-size:40px;color:#07060d;margin-left:7px;line-height:1}
@@ -215,7 +215,7 @@ footer{color:#98a2b3}
         v.addEventListener('ended',function(){ v.controls=false; box.classList.remove('tocando'); try{ v.currentTime=0; }catch(_){} });
       })();
     </script>
-    <p style="margin:14px 0 -8px;text-align:center;font-size:14px;font-weight:700;color:var(--mut)">R$ 37 · pagamento único</p>
+    
     
     <div class="badges"><span>🔒 Pagamento seguro</span><span>⚡ Acesso imediato</span><span>♾️ Vitalício</span></div>
   </div>
@@ -265,6 +265,13 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
 
 
 <!-- 3.8 BÔNUS (os mesmos aparecem nos cards dos planos) -->
+<section><div class="wrap" style="text-align:center;padding:8px 0">
+<h2>Como funciona</h2>
+<p><b>1.</b> Paga no Pix e recebe o acesso no e-mail e no WhatsApp</p>
+<p><b>2.</b> Baixa as pastas já montadas por gênero</p>
+<p><b>3.</b> Coloca no pen drive, celular ou caixa de som e toca offline</p>
+<p style="background:#0b1f3a;color:#fff;font-weight:800;padding:14px;border-radius:14px">Não é plataforma que cai: baixou, é teu pra sempre</p>
+</div></section>
 <section id="bonus">
   <style>
     #bonus{background:#000;padding:42px 0}
@@ -517,7 +524,7 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
   },true);
 })();
 </script>
-<a id="btnFixo" href="#planos" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;text-align:center;font-weight:900;font-size:17px;padding:16px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(22,163,74,.5);display:none">QUERO AS MÚSICAS — R$ 37</a>
+<a id="btnFixo" href="#planos" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;text-align:center;font-weight:900;font-size:17px;padding:16px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(22,163,74,.5);display:none">QUERO AS MÚSICAS</a>
 <script>(function(){var b=document.getElementById('btnFixo');function v(){b.style.display=window.scrollY>500?'block':'none'}window.addEventListener('scroll',v,{passive:true});v();
 b.addEventListener('click',function(e){e.preventDefault();var a=document.getElementById('planos')||document.getElementById('premium');if(a){var y=a.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}});})();</script></body>
 </html>
