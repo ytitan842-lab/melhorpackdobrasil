@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Melhor Pack do Brasil · +150 Mil Músicas</title>
+<link rel="preload" as="image" href="mini-vsl-v11-capa.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  html{scroll-behavior:smooth}
+  :root{
+    --bg:#07060d; --card:#12101f; --line:#2a2545;
+    --neon:#ff2bd6; --neon2:#22e4ff; --lime:#b6ff3b;
+    --txt:#f4f2ff; --mut:#a9a3c7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:Montserrat,Arial,sans-serif;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+  section{padding:42px 0}
+  h1,h2{font-weight:900;line-height:1.15;text-align:center}
+  h1{font-size:30px}
+  h2{font-size:24px;margin-bottom:22px}
+  .glow{color:var(--neon);text-shadow:0 0 18px rgba(255,43,214,.6)}
+  .glow2{color:var(--neon2);text-shadow:0 0 18px rgba(34,228,255,.6)}
+  .sub{color:var(--mut);text-align:center;margin-top:12px;font-weight:500}
+  /* Barra topo */
+  .topbar{background:linear-gradient(90deg,var(--neon),var(--neon2));color:#07060d;text-align:center;font-weight:800;font-size:13px;padding:9px 10px}
+  #timer-oferta,#timer-oferta>span,.topbar{background:#ff6a00!important;color:#000!important}
+  /* Imagem placeholder (troque pelas imagens geradas no Flow) */
+  .img{width:100%;border-radius:18px;display:block;object-fit:cover;background:
+    radial-gradient(circle at 30% 30%,rgba(255,43,214,.45),transparent 55%),
+    radial-gradient(circle at 70% 70%,rgba(34,228,255,.45),transparent 55%),#141127;
+    border:1px solid var(--line)}
+  .hero .img{aspect-ratio:auto;margin:22px 0}
+  .btn{display:block;text-align:center;font-weight:900;font-size:17px;letter-spacing:.3px;
+    padding:18px 16px;border-radius:14px;color:#07060d;
+    background:linear-gradient(90deg,var(--lime),#7dff6a);
+    box-shadow:0 0 24px rgba(182,255,59,.45);margin-top:18px;transition:transform .15s}
+  .btn:hover{transform:scale(1.02)}
+  .badges{display:flex;justify-content:center;gap:14px;margin-top:14px;color:var(--mut);font-size:13px;font-weight:700;flex-wrap:wrap}
+  /* Grid do que recebe */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+  .item .ic{font-size:28px}
+  .item b{display:block;margin-top:6px;font-size:14px}
+  .item span{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+  /* Estilos */
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .tag{border:1px solid var(--neon2);color:var(--neon2);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+  /* Planos */
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;margin-bottom:18px;position:relative}
+  .plan.best{border:2px solid var(--neon);box-shadow:0 0 30px rgba(255,43,214,.35)}
+  .ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--neon);color:#07060d;font-weight:900;font-size:12px;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .plan h3{text-align:center;font-size:20px;font-weight:900}
+  .plan .img{aspect-ratio:1/1;height:auto;margin:16px 0}
+  .plan ul{list-style:none;margin:10px 0}
+  .plan li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;font-weight:600}
+  .plan li.off{color:#5d5878;text-decoration:line-through}
+  .old{text-align:center;color:var(--mut);text-decoration:line-through;margin-top:14px;font-weight:700}
+  .price{text-align:center;font-size:44px;font-weight:900;color:var(--lime);text-shadow:0 0 20px rgba(182,255,59,.4)}
+  .price small{font-size:16px;color:var(--mut);font-weight:700}
+  .once{text-align:center;color:var(--mut);font-size:13px}
+  .save{display:block;width:fit-content;margin:10px auto 0;padding:7px 16px;border-radius:999px;background:var(--lime);color:#07060d;font-weight:900;font-size:14px;box-shadow:0 0 16px rgba(182,255,59,.45)}
+  .btn.ghost{background:transparent;color:var(--txt);border:2px solid var(--neon2);box-shadow:0 0 18px rgba(34,228,255,.3)}
+  /* Recursos */
+  .feat{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  .feat .ic{font-size:26px}
+  .feat b{display:block}
+  .feat span{color:var(--mut);font-size:14px}
+  /* Depoimentos */
+  .proof{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mut);font-size:14px}
+  /* Garantia */
+  .guar{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;max-height:92vh;overflow-y:auto}
+  .guar .seal{font-size:54px}
+  .guar p{color:var(--mut);margin-top:8px}
+  /* FAQ */
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+  summary{font-weight:800;cursor:pointer}
+  details p{color:var(--mut);margin-top:10px;font-size:14px}
+  /* Suporte e rodapé */
+  .support{text-align:center}
+  .wa{display:inline-block;margin-top:14px;background:#25d366;color:#07060d;font-weight:900;padding:14px 22px;border-radius:12px}
+  /* Amostras */
+  .track{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+  .track.on{border-color:var(--neon);box-shadow:0 0 18px rgba(255,43,214,.3)}
+  .play{flex:none;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;font-size:18px;font-weight:900;color:#07060d;background:linear-gradient(135deg,var(--neon),var(--neon2))}
+  .tinfo{flex:1}
+  .tinfo b{font-size:15px}
+  .bar{height:6px;background:#241f3d;border-radius:99px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--neon2))}
+  .tt{color:var(--mut);font-size:13px;font-weight:700;min-width:34px;text-align:right}
+  .tracks{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-bottom:8px;-webkit-overflow-scrolling:touch}
+  .tracks::-webkit-scrollbar{height:4px}.tracks::-webkit-scrollbar-thumb{background:var(--neon);border-radius:9px}
+  .tracks .track{flex:0 0 118px;flex-direction:column;text-align:center;gap:8px;margin:0;padding:14px 10px;scroll-snap-align:start}
+  .tracks .tinfo{width:100%}
+  .tracks .tinfo b{font-size:13px;line-height:1.2;display:block;min-height:32px}
+  .tracks .tt{text-align:center;min-width:0}
+  .tracks .play{width:54px;height:54px;font-size:22px}
+  .swipe{color:var(--mut);font-size:12px;text-align:center;margin:-2px 0 14px}
+  footer{text-align:center;color:#5d5878;font-size:12px;padding:30px 18px 50px}
+.falta{margin:14px 0 6px;padding:14px 12px;border:3px solid #ff3b3b;border-radius:14px;background:rgba(255,40,40,.12);text-align:left}.falta-t{margin:0 0 8px;font-size:1.35em;font-weight:900;color:#ff4d4d;text-align:center;letter-spacing:.5px}.falta ul{list-style:none;margin:0;padding:0}.falta li{font-size:1.15em;font-weight:800;color:#fff;padding:6px 0;border-bottom:1px dashed rgba(255,77,77,.4)}.falta li:last-child{border-bottom:0}.falta-cta{display:block;margin-top:10px;padding:10px;border-radius:10px;background:#ffd400;color:#111;font-weight:800;text-align:center;text-decoration:none;font-size:1.05em}</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2880889532296657');
+fbq('track', 'PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="zuptos"],a[href*="lastlink"]');if(a&&window.fbq){var pl=a.href.indexOf('lastlink')>-1?'lastlink':'zuptos';fbq('track','InitiateCheckout',{content_category:pl});try{window.clarity&&clarity('event','ic_'+pl);}catch(_){}}},true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2880889532296657&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<!-- UTMify UTMs -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids async defer></script>
+<!-- Microsoft Clarity (carrega depois da página pra não pesar) -->
+<script type="text/javascript">
+  window.addEventListener('load',function(){setTimeout(function(){
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zki0plem0w");
+  },1200)});
+</script>
+<style>
+/* Prévia visual profissional — azul-marinho, branco e azul vivo.
+   Só visual: textos, preços, links, pixel e contador intactos. */
+:root{--bg:#f7f8fa;--card:#ffffff;--line:#e2e6ee;--neon:#0b1f3a;--neon2:#2563eb;--lime:#16a34a;--txt:#101828;--mut:#475467}
+body{background:var(--bg);color:var(--txt);line-height:1.6}
+.wrap{max-width:560px;padding:0 18px}
+section{padding:44px 0}
+h1,h2{text-align:left;letter-spacing:-.02em;line-height:1.12;color:#0b1f3a}
+h1{font-size:32px}h2{font-size:25px}
+.glow,.glow2{color:#2563eb;text-shadow:none}
+.sub{text-align:left;color:var(--mut);font-weight:500}
+.topbar{background:#0b1f3a;color:#fff}
+.img{border:1px solid var(--line);border-radius:14px;background:#eef1f6;box-shadow:0 12px 32px rgba(11,31,58,.12)}
+.btn{background:#16a34a;color:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(22,163,74,.28);letter-spacing:.2px}
+.btn:active{transform:translateY(1px)}
+.badges{justify-content:flex-start;color:var(--mut)}
+.item,.feat,.track,details,.guar{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px rgba(11,31,58,.06)}
+.item span,.feat span,.guar p,details p{color:var(--mut)}
+.tag{border:1px solid #cbd5e1;color:#0b1f3a;background:#fff;border-radius:999px;font-weight:600}
+.tags{justify-content:flex-start}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(11,31,58,.10)}
+.plan.best{border:2px solid #0b1f3a;box-shadow:0 20px 48px rgba(11,31,58,.16)}
+.ribbon{background:#0b1f3a;color:#60a5fa;border-radius:999px;letter-spacing:.06em}
+.plan li{border-bottom:1px solid #eef1f6;color:#1d2939}
+.old{color:#b42318;font-size:24px;font-weight:900;text-decoration:line-through;text-decoration-thickness:3px;text-align:center}
+.price{color:#0b1f3a;text-shadow:none}
+.price small{color:var(--mut)}
+.once{color:var(--mut)}
+.save{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;box-shadow:none}
+.play{background:#0b1f3a;color:#60a5fa;border:none}
+.track.on{border-color:#0b1f3a;box-shadow:0 8px 24px rgba(11,31,58,.12)}
+.bar{background:#eaecf0}.bar i{background:#2563eb}
+.tt{color:var(--mut)}
+.proof{border:1px dashed #cbd5e1;color:var(--mut);border-radius:14px;background:#fff}
+footer{color:#98a2b3}
+#bonus{background:#0b1f3a!important}
+#bonus .wrap{border-left:1px solid rgba(96,165,250,.45);border-right:1px solid rgba(96,165,250,.45)}
+#bonus h2,#bonus h3{color:#fff;text-align:left}
+#bonus .sub{color:#c3cede}
+.bx{background:#12294d!important;border:1px solid rgba(96,165,250,.35)!important;border-radius:14px!important}
+.sel{background:#60a5fa!important;color:#0b1f3a!important}
+#bonus .bt b,#bonus .bn{color:#ffffff}
+#bonus .bt em{color:#fb923c}
+#bonus .bt p{color:#c3cede}
+#bonus .bv{color:#e5eaf2}#bonus .bv s{color:#94a3b8}
+#bonus .gratis{color:#4ade80}
+.trilho img{border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(11,31,58,.12)}
+@media(max-width:420px){h1{font-size:29px}h2{font-size:23px}.price{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div id="timer-oferta" style="position:sticky;top:0;z-index:9999;background:#ff6a00;color:#000;text-align:center;padding:10px 12px;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:1px;line-height:1.2">OFERTA ACABA EM <span id="timer-oferta-tempo" style="color:#000;font-variant-numeric:tabular-nums">10:00</span></div><script>(function(){var t=600,e=document.getElementById('timer-oferta-tempo');function m(){var mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(t%60).padStart(2,'0');e.textContent=mm+':'+ss;}m();setInterval(function(){t--;if(t<0)t=600;m();},1000);})();</script>
+
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <h1 style="font-size:25px">Não passe horas baixando <span class="glow2">música por música</span>, baixe pastas já montadas em <span class="glow">menos de 5 minutos</span></h1>
+    <!-- MINI VSL (vídeo no próprio domínio, vertical 9:16, sem autoplay) -->
+    <style>
+      .vsl{position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:18px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+      .vsl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+      .vsl-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#ff2bd6,#22e4ff);box-shadow:0 0 34px rgba(255,43,214,.8);display:flex;align-items:center;justify-content:center;animation:pulsar 1.2s infinite}
+      .vsl-play span{font-size:40px;color:#07060d;margin-left:7px;line-height:1}
+      .vsl.tocando .vsl-play{display:none}
+      @keyframes pulsar{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+    </style>
+    <div class="vsl" id="vslBox">
+      <video id="vsl" data-src="mini-vsl-v11.mp4" poster="mini-vsl-v11-capa.webp" preload="none" playsinline webkit-playsinline width="720" height="1280"></video>
+      <button class="vsl-play" id="vslPlay" type="button" aria-label="Assistir ao vídeo"><span>&#9654;</span></button>
+    </div>
+    <script>
+      (function(){
+        var box=document.getElementById('vslBox'),v=document.getElementById('vsl'),b=document.getElementById('vslPlay'),jaContou=false;
+        b.addEventListener('click',function(){
+          if(!v.getAttribute('src'))v.src=v.dataset.src;v.muted=false; v.controls=true; box.classList.add('tocando');
+          var p=v.play(); if(p&&p.catch) p.catch(function(){ box.classList.remove('tocando'); });
+          if(!jaContou){ jaContou=true; try{ window.clarity&&clarity('event','vsl_play'); }catch(_){} }
+        });
+        v.addEventListener('ended',function(){ v.controls=false; box.classList.remove('tocando'); try{ v.currentTime=0; }catch(_){} });
+      })();
+    </script>
+    <p style="margin:14px 0 -8px;text-align:center;font-size:14px;font-weight:700;color:var(--mut)">R$ 37 · pagamento único</p>
+    
+    <div class="badges"><span>🔒 Pagamento seguro</span><span>⚡ Acesso imediato</span><span>♾️ Vitalício</span></div>
+  </div>
+</section>
+<!-- 6. DEPOIMENTOS (só prints reais)
+Pra adicionar: suba os prints no GitHub (ex.: depo1.jpg, depo2.jpg...) com número e foto cobertos
+e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, a seção fica escondida. -->
+<section id="depoimentos" style="display:none">
+  <div class="wrap">
+    <h2>Quem já tem, <span class="glow">aprovou</span></h2>
+  </div>
+  <div class="marquee"><div class="trilho" id="trilhoDepo"></div></div>
+  <style>
+    .marquee{overflow:hidden;width:100%;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+    .trilho{display:flex;gap:14px;width:max-content;animation:rolar 25s linear infinite}
+    .trilho img{height:340px;width:auto;border-radius:16px;border:1px solid var(--line);pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+    @keyframes rolar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    </style>
+  <script> 
+    var DEPOIMENTOS = ["depo1.webp","depo2.webp","depo3.webp","depo4.webp","depo5.jpg","depo6.jpg","depo7.jpg","depo8.jpg","depo9.jpg","depo10.jpg","depo11.jpg","depo12.jpg","depo13.jpg","depo14.jpg"]; // se o .jpg não existir, usa o .webp antigo
+    (function(){
+      if(!DEPOIMENTOS.length) return;
+      var t=document.getElementById('trilhoDepo');
+      var html=DEPOIMENTOS.map(function(f){return '<img src="'+f+'" width="206" height="340" alt="Depoimento de cliente" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(/\\.jpg$/,\'.webp\')}" draggable="false" loading="lazy" decoding="async">';}).join('');
+      t.innerHTML=html+html; // duplica pra rolar sem emenda
+      t.style.animationDuration=(DEPOIMENTOS.length*3)+'s';
+      t.addEventListener('contextmenu',function(e){e.preventDefault();});
+      document.getElementById('depoimentos').style.display='';
+    })();
+    </script>
+</section>
+<!-- 3.5 AMOSTRAS (troque os arquivos amostra1.mp3 ... amostra5.mp3 por trechos do seu pack) -->
+<section id="amostras">
+  <div class="wrap">
+    <h2>Sinta a <span class="glow">qualidade do som</span></h2>
+    <p class="sub" style="margin:-10px 0 18px">Toque no 🔊 e escute um trecho de cada estilo do pack.</p>
+    <div class="tracks">
+    <div class="track" data-src="amostra1.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Country Beat / Agro Bass</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>
+    <div class="track" data-src="amostra2.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Funk</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>
+    <div class="track" data-src="amostra3.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Piseiro</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>
+    <div class="track" data-src="amostra4.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Som Automotivo</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>
+    <div class="track" data-src="amostra5.mp3"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Sertanejo Raiz</b><div class="bar"><i></i></div></div><span class="tt">0:30</span></div>     <div class="track" data-src="amostra8.mp3" data-duracao="15"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Piseiro</b><div class="bar"><i></i></div></div><span class="tt">0:15</span></div>     <div class="track" data-src="amostra6.mp3" data-duracao="15"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Sertanejo</b><div class="bar"><i></i></div></div><span class="tt">0:15</span></div>     <div class="track" data-src="amostra9.mp3" data-duracao="15"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Forró</b><div class="bar"><i></i></div></div><span class="tt">0:15</span></div>     <div class="track" data-src="amostra10.mp3" data-duracao="15"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Pagode</b><div class="bar"><i></i></div></div><span class="tt">0:15</span></div>     <div class="track" data-src="amostra7.mp3" data-duracao="15"><button class="play" aria-label="Tocar">🔊</button><div class="tinfo"><b>Funk</b><div class="bar"><i></i></div></div><span class="tt">0:15</span></div>
+    </div>
+    <p class="swipe">← arraste pro lado para ver todos os estilos →</p>
+  </div>
+</section>
+
+
+<!-- 3.8 BÔNUS (os mesmos aparecem nos cards dos planos) -->
+<section id="bonus">
+  <style>
+    #bonus{background:#000;padding:42px 0}
+    #bonus .wrap{border-left:2px dashed #9be564;border-right:2px dashed #9be564;padding:26px 7px;width:calc(100% - 20px)}
+    #bonus h2{font-size:25px;margin-bottom:12px}
+    #bonus .sub{color:#c9c9c9;font-size:15.5px;margin:0 0 20px}
+    #bonus h3{text-align:center;font-size:20px;font-weight:900;margin:28px 0 14px}
+    .bx{display:flex;align-items:center;gap:14px;background:#141414;border:1px solid #333;border-radius:16px;padding:18px 14px;margin-bottom:12px}
+    .sel{flex:none;width:74px;height:74px;border-radius:12px;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+    .sel small{font-size:9px;font-weight:800;letter-spacing:.6px;white-space:nowrap}.sel i{font-style:normal;font-size:23px}
+    .bt{flex:1;min-width:0}.bt em{display:block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:2px;color:#9be564}
+    .bt b{display:block;font-size:17px;font-weight:800;line-height:1.3}.bt p{color:#c9c9c9;font-size:14px;line-height:1.4;margin-top:4px}
+    .pz{display:flex;align-items:center;gap:8px;margin-top:6px}.pz s{color:#8d8d8d;font-size:14px}.pz u{text-decoration:none;background:#1f7d1f;color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;border-radius:6px;padding:3px 9px}
+    .bv{font-size:13px;font-weight:700;white-space:nowrap}.bv s{color:var(--mut)}.gratis{color:var(--lime);font-weight:900}
+    .plan li.bn{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    #bonus .fx{background:#9be564;color:#07060d;border-radius:14px;padding:11px 10px;font-size:18px;line-height:1.25;margin:0 0 12px}
+    #bonus .fx small{display:block;font-size:13px;font-weight:700}
+    #bonus .fx.az{background:#22e4ff;margin-top:30px}
+    .bx.bas{border-color:#1b6f7d}.bx.bas em{color:#22e4ff}
+    /* versão compacta: uma linha por bônus */
+    #bonus{padding:28px 0}#bonus .wrap{padding:18px 7px}
+    #bonus .sub{font-size:14.5px;margin:0 0 14px}
+    #bonus .fx{font-size:16px;padding:8px 10px;margin:0 0 8px}#bonus .fx.az{margin-top:18px}
+    .bx{gap:10px;border-radius:12px;padding:6px 10px 6px 6px;margin-bottom:6px}
+    .sel{width:50px;height:42px;border-radius:8px}.sel i{font-size:18px}.sel small{font-size:8px;letter-spacing:.2px}
+    .sel small:last-child,.bt em,.bt p{display:none}
+    .bt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .bt b{font-size:14.5px;line-height:1.2}
+    .pz{flex:none;flex-direction:column;gap:2px;margin:0}.pz s{font-size:12px;line-height:1.1}.pz u{font-size:11px;letter-spacing:.5px;padding:2px 7px}
+  </style>
+  <div class="wrap">
+    <h2>Bônus exclusivos pra você<br>antes da promoção acabar</h2>
+    <p class="sub">Além das +150 mil músicas, você recebe bônus sem pagar nada a mais. Veja o que vem no pack:</p>
+    <h3 class="fx">⭐ BÔNUS DO NOSSO PACOTE<small>6 bônus grátis no plano de R$ 37</small></h3>
+
+    <div class="bx"><div class="sel"><small>BÔNUS 1</small><i>🤠</i><small>+5.000</small></div><div class="bt"><em>BÔNUS 1 · PACOTE</em><b>+5.000 Sertanejo Raiz</b><p>Os maiores clássicos pra roda, modão de verdade.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+
+    <div class="bx"><div class="sel"><small>BÔNUS 2</small><i>🕺</i><small>+5.000</small></div><div class="bt"><em>BÔNUS 2 · PACOTE</em><b>+5.000 Flashback &amp; Nostalgia</b><p>Anos 70, 80 e 90 separados, fácil de achar.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 3</small><i>🎶</i><small>PLAYLISTS</small></div><div class="bt"><em>BÔNUS 3 · PACOTE</em><b>Playlists prontas por ocasião</b><p>Já separadas por ocasião, é só dar o play.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 4</small><i>🔥</i><small>+5.000</small></div><div class="bt"><em>BÔNUS 4 · PACOTE</em><b>+5.000 Pagode &amp; Samba</b><p>Os sucessos do pagode e do samba pra animar qualquer festa.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+    <div class="bx"><div class="sel"><small>BÔNUS 5</small><i>💬</i><small>VIP</small></div><div class="bt"><em>BÔNUS 5 · PACOTE</em><b>Suporte VIP</b><p>Atendimento direto no WhatsApp.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div><div class="bx"><div class="sel"><small>BÔNUS 6</small><i>🎉</i><small>FESTAS</small></div><div class="bt"><em>BÔNUS 6 · PACOTE</em><b>Mix Festas: Flashback, Eletrônicas, Festa Mix, Casamento, 15 Anos e Infantil</b><p>Pastas prontas pra cada festa: Flashback pra nostalgia, Eletrônicas pra pista ferver, Festa Mix pra animar geral, Casamento com os clássicos da celebração, 15 Anos pra debutante brilhar e Infantil pra criançada se divertir — é só dar o play.</p><div class="pz"><s>R$ 29,90</s><u>GRÁTIS</u></div></div></div>
+
+  </div>
+  <div style="max-width:520px;margin:0 auto;padding:4px 18px 0"><a class="btn" href="#planos">QUERO TODAS AS MÚSICAS</a></div>
+</section>
+<!-- 4. PLANOS -->
+<section id="planos">
+  <div class="wrap">
+    <h2>Garanta seu <span class="glow">pack</span></h2>
+
+    <div class="plan best" id="premium">
+      <h3>PACOTE COM 150 MIL MÚSICAS</h3>
+      <!-- IMAGEM 4: mockup do pack premium (prompt 3) -->
+      <img class="img" loading="lazy" decoding="async" width="700" height="700" src="pack-premium.webp" alt="Pacote de Músicas">
+      <ul>
+        <li>✅ <b>+150 mil músicas</b> (mais de 340 GB)</li>
+        <li>🎁 <b>6 BÔNUS GRÁTIS DO NOSSO PACOTE:</b></li>
+
+        <li class="bn"><span>🎁 <b>Bônus 1:</b> +5.000 Sertanejo Raiz</span><span class="bv"><s>R$ 29,90</s> <b class="gratis">GRÁTIS</b></span></li>
+
+        <li class="bn"><span>🎁 <b>Bônus 2:</b> +5.000 Flashback &amp; Nostalgia</span><span class="bv"><s>R$ 29,90</s> <b class="gratis">GRÁTIS</b></span></li>
+        <li class="bn"><span>🎁 <b>Bônus 3:</b> Playlists prontas por ocasião</span><span class="bv"><s>R$ 29,90</s> <b class="gratis">GRÁTIS</b></span></li>
+        <li class="bn"><span>🎁 <b>Bônus 4:</b> +5.000 Pagode &amp; Samba</span><span class="bv"><s>R$ 29,90</s> <b class="gratis">GRÁTIS</b></span></li>
+        <li class="bn"><span>🎁 <b>Bônus 5:</b> Suporte VIP</span><span class="bv"><s>R$ 29,90</s> <b class="gratis">GRÁTIS</b></span></li><li class="bn"><span>🎁<b>Bônus 6:</b> Mix Festas — Flashback, Eletrônicas, Festa Mix, Casamento, 15 Anos e Infantil</span><span class="bv"><s>R$ 29,90</s> <b class="gratis">GRÁTIS</b></span></li>
+        
+
+      </ul>
+      <p class="old">De R$ 75,00</p>
+      <p class="price"><small>por</small> R$ 37,00</p>
+      <p class="once">Pagamento único</p>
+      <span class="save">💰 Economize R$ 38,00</span>
+      <a class="btn" href="https://lastlink.com/p/CFEF7E072/checkout-payment?paymentMethod=pix">QUERO AS MÚSICAS</a>
+    </div>
+
+    <div class="badges"><span>🔒 Compra segura</span><span>⚡ Acesso na hora</span><span>🛡️ 30 dias de garantia</span></div>
+    <div style="margin:16px auto 0;max-width:560px;background:#0b2a4a;color:#fff;border-radius:14px;padding:16px 18px;text-align:center;line-height:1.45">
+      <b style="display:block;font-size:18px;margin-bottom:6px">Não é plataforma que cai.</b>
+      <span>Você baixa as pastas e as músicas ficam suas, no seu pen drive, celular ou computador. Sem mensalidade, sem depender de aplicativo pra tocar.</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- 8. FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Perguntas <span class="glow2">frequentes</span></h2>
+    <details><summary>E se a plataforma cair, perco as músicas?</summary><p>Não. Não é plataforma: você baixa as pastas pro seu pen drive, celular ou computador e as músicas ficam suas pra sempre, sem mensalidade e sem depender de aplicativo.</p></details>
+    <details><summary>Como recebo o pack?</summary><p>Logo após a confirmação do pagamento você recebe o link de acesso no e-mail. É só abrir e baixar.</p></details>
+    <details><summary>Em que formato vêm as músicas?</summary><p>Em MP3, organizadas em pastas por estilo, prontas pra tocar em qualquer aparelho.</p></details>
+    <details><summary>As músicas têm direitos autorais?</summary><p>Não. Todas as músicas do pack são livres de direitos autorais, então você pode usar sem medo.</p></details>
+    <details><summary>O acesso expira?</summary><p>Não. O acesso é vitalício.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 30 dias de garantia. Peça o reembolso e devolvemos 100% do valor.</p></details>
+  </div>
+</section>
+
+<!-- 9. SUPORTE -->
+<section class="support">
+  <div class="wrap">
+    <h2>Estamos <span class="glow">com você</span></h2>
+    <p class="sub">Ficou com alguma dúvida? Chama no WhatsApp.</p>
+    <a class="wa" href="https://wa.me/5568992253629?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Melhor%20Pack%20do%20Brasil">💬 Falar no WhatsApp</a>
+    <p class="sub" style="margin-top:10px">(68) 99225-3629</p>
+  </div>
+</section>
+
+<footer>© 2026 O Melhor Pack do Brasil · Todos os direitos reservados</footer>
+<script>
+  // Toca um trecho por vez; para sozinho depois de 30 segundos
+  (function(){
+    var LIMITE = 30, audio = new Audio(), atual = null, inicio = 0, duracao = LIMITE;
+    function fmt(s){s=Math.max(0,Math.ceil(s));return '0:'+(s<10?'0':'')+s;}
+    function parar(){
+      if(!atual) return;
+      audio.pause();
+      atual.classList.remove('on');
+      atual.querySelector('.play').textContent='🔊';
+      atual.querySelector('.bar i').style.width='0';
+      atual.querySelector('.tt').textContent=fmt(+atual.dataset.duracao||LIMITE);
+      atual=null;
+    }
+    document.querySelectorAll('.track').forEach(function(t){
+      t.querySelector('.play').addEventListener('click',function(){
+        if(atual===t){parar();return;}
+        parar();
+        atual=t; inicio=+t.dataset.inicio||0; duracao=+t.dataset.duracao||LIMITE;
+        audio.src=t.dataset.src;
+        audio.currentTime=inicio;
+        audio.play().catch(function(){parar();});
+        t.classList.add('on');
+        t.querySelector('.play').textContent='❚❚';
+      });
+    });
+    audio.addEventListener('timeupdate',function(){
+      if(!atual) return;
+      var tot=Math.min(inicio+duracao,audio.duration||inicio+duracao);
+      atual.querySelector('.bar i').style.width=Math.max(0,Math.min(100,(audio.currentTime-inicio)/duracao*100))+'%';
+      atual.querySelector('.tt').textContent=fmt(tot-audio.currentTime);
+      if(audio.currentTime>=tot) parar();
+    });
+    audio.addEventListener('ended',parar);
+  })();
+</script>
+
+<script>
+  (function(){
+    // Sempre abrir no topo da página (sem pular pro preço)
+    try{ history.scrollRestoration='manual'; }catch(e){}
+    if(location.hash){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+    window.scrollTo(0,0); window.addEventListener('load',function(){ setTimeout(function(){ window.scrollTo(0,0); },0); });
+    // Links internos (#planos, #amostras): rolam sem mexer no histórico
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        var alvo=document.querySelector(a.getAttribute('href'));
+        if(alvo){ e.preventDefault(); alvo.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+  })();
+</script>
+<script>
+/* Teste A/B de checkout: A = Zuptos, B = Lastlink (sem CPF).
+   Para ligar, troque AB_ATIVO para true (só com a carteira da Lastlink vinculada). */
+(function(){
+  var AB_ATIVO=false; /* Zuptos removida em 12/12: links já são 100% Lastlink */
+  var MAPA={
+    'b1cb914e947ed89c':'https://lastlink.com/p/CFEF7E072/checkout-payment?paymentMethod=pix', /* Básico R$ 37 */
+    '434ec252fc10d308':'https://lastlink.com/p/CFEF7E072/checkout-payment?paymentMethod=pix', /* Premium R$ 37 */
+    'b128f28f0e316d8a':'https://lastlink.com/p/CFEF7E072/checkout-payment/'  /* Premium oferta R$ 40 */
+  };
+  var FORCAR=''; /* 'B' = 100% Lastlink, 'A' = 100% Zuptos, '' = meio a meio (com AB_ATIVO=true) */
+  var g='B';
+  if(FORCAR){ g=FORCAR; }
+  else if(AB_ATIVO){ try{ g=localStorage.getItem('ab_ck'); if(g!=='A'&&g!=='B'){ g=Math.random()<.5?'A':'B'; localStorage.setItem('ab_ck',g); } }catch(e){ g='A'; } }
+  if(g==='B'){
+    document.querySelectorAll('a[href*="app.zuptos.com.br/checkout/"]').forEach(function(a){
+      var id=a.getAttribute('href').split('/checkout/')[1].split(/[?#]/)[0];
+      if(MAPA[id]) a.setAttribute('href',MAPA[id]);
+    });
+  }
+  window.AB_CK=g;
+  try{ (window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)})('set','checkout_ab',g); }catch(e){}
+})();
+</script>
+
+<!-- CLIQUES MORTOS (Clarity 04/12): ícones e estilos viram botões -->
+<style>.grid .item,.tags .tag,.track{cursor:pointer}.grid .item:active,.tags .tag:active{transform:scale(.97)}</style>
+<script>
+(function(){
+  function irPlanos(){var p=document.getElementById('planos'); if(p) p.scrollIntoView({behavior:'smooth'});}
+  document.querySelectorAll('.grid .item').forEach(function(el){el.addEventListener('click',irPlanos);});
+  var mapa={'sertanejo':'Sertanejo Raiz','funk':'Funk','piseiro':'Piseiro'};
+  document.querySelectorAll('.tags .tag').forEach(function(el){el.addEventListener('click',function(){
+    var alvo=mapa[(el.textContent||'').trim().toLowerCase()];
+    if(alvo){var tr=[].find.call(document.querySelectorAll('.track'),function(t){var b=t.querySelector('b');return b&&b.textContent===alvo;});
+      if(tr){tr.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}); var bt=tr.querySelector('.play'); if(bt && !tr.classList.contains('on')) bt.click(); return;}}
+    irPlanos();
+  });});
+  document.querySelectorAll('.track').forEach(function(tr){tr.addEventListener('click',function(e){if(e.target.closest('.play')) return; var bt=tr.querySelector('.play'); if(bt) bt.click();});});
+})();
+</script>
+<script>
+/* Rastreio próprio (grátis): guarda as UTMs do anúncio e repassa para o checkout (Zuptos/Lastlink) */
+(function(){
+  var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+  var q=new URLSearchParams(location.search), d={};
+  try{ d=JSON.parse(localStorage.getItem('mp_utm')||'{}'); }catch(e){}
+  var tem=false; K.forEach(function(k){ if(q.get(k)){ tem=true; } });
+  if(tem){ d={}; K.forEach(function(k){ var v=q.get(k); if(v) d[k]=v; }); d.ts=Date.now(); try{ localStorage.setItem('mp_utm',JSON.stringify(d)); }catch(e){} }
+  if(d.ts && Date.now()-d.ts>7*864e5){ d={}; }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="zuptos"],a[href*="lastlink"]'); if(!a) return;
+    try{ var u=new URL(a.href); K.forEach(function(k){ if(d[k]&&!u.searchParams.get(k)) u.searchParams.set(k,d[k]); }); a.href=u.toString(); }catch(_){}
+  },true);
+})();
+</script>
+<!-- ETAPAS DA PÁGINA (27/12): código invisível, não muda nada na tela.
+     Manda cada etapa pro Clarity e pro Meta (evento personalizado). COLETOR = servidor do Painel Salute.
+     Pra não contar os seus testes, abra a página uma vez com ?eu=1 no fim do link (?eu=0 volta a contar). -->
+<script>
+(function(){
+  var PAGINA='pagina37', COLETOR='https://script.google.com/macros/s/AKfycbwPZvnU8ENlQEWSNzlmuPWhMfQaiSQbz0jMVr50jb8Y5oFcnGMMHYC2u9IfyZgPRd8/exec';
+  var PLANOS={CBF2F0B5E:'premium_47',C1A06623D:'premium_40',C670A5A45:'basico_37',CFEF7E072:'pacote_37'};
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('eu')==='1')localStorage.setItem('mp_eu','1'); if(q.get('eu')==='0')localStorage.removeItem('mp_eu');
+    if(localStorage.getItem('mp_eu')==='1')return;
+  }catch(e){}
+  var anuncio=/[?&](fbclid|utm_source)=/.test(location.search)||/facebook|instagram/i.test(document.referrer), feito={};
+  function etapa(n){
+    if(feito[n])return; feito[n]=1;
+    try{ (window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)})('event',PAGINA+'_'+n); }catch(e){}
+    try{ if(window.fbq&&n!=='entrou')fbq('trackCustom','Etapa_'+n,{pagina:PAGINA}); }catch(e){}
+    try{ if(COLETOR&&anuncio)navigator.sendBeacon(COLETOR,JSON.stringify({acao:'etapa',pagina:PAGINA,etapa:n})); }catch(e){}
+  }
+  try{ window.clarity&&clarity('set','origem',anuncio?'anuncio':'outra'); }catch(e){}
+  etapa('entrou');
+  var play=document.getElementById('vslPlay'); if(play)play.addEventListener('click',function(){etapa('video');});
+  var plano=document.getElementById('premium');
+  if(plano&&window.IntersectionObserver){var ob=new IntersectionObserver(function(x){if(x[0].isIntersecting){ob.disconnect();etapa('viu_planos');}},{threshold:.25});ob.observe(plano);}
+  var bb=document.getElementById('btnBasico'); if(bb)bb.addEventListener('click',function(){etapa('tocou_basico');});
+  [['ofertaPop','popup_basico'],['saidaPop','popup_saida']].forEach(function(p){
+    var el=document.getElementById(p[0]); if(!el||!window.MutationObserver)return;
+    new MutationObserver(function(){if(el.classList.contains('show'))etapa(p[1]);}).observe(el,{attributes:true,attributeFilter:['class']});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="lastlink.com/p/"]'); if(!a||a.id==='btnBasico')return;
+    var m=/lastlink\.com\/p\/([A-Z0-9]+)/.exec(a.href), pl=m&&PLANOS[m[1]]; if(!pl)return;
+    etapa('checkout_'+pl);
+    if(pl==='premium_40'){var o=a.closest('#saidaPop')?'popup_saida':'popup_basico';etapa(o+'_aceitou');}
+  },true);
+})();
+</script>
+<a id="btnFixo" href="#planos" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;text-align:center;font-weight:900;font-size:17px;padding:16px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(22,163,74,.5);display:none">QUERO AS MÚSICAS — R$ 37</a>
+<script>(function(){var b=document.getElementById('btnFixo');function v(){b.style.display=window.scrollY>500?'block':'none'}window.addEventListener('scroll',v,{passive:true});v();
+b.addEventListener('click',function(e){e.preventDefault();var a=document.getElementById('planos')||document.getElementById('premium');if(a){var y=a.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}});})();</script></body>
+</html>
