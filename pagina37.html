@@ -517,5 +517,7 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
   },true);
 })();
 </script>
-</body>
+<a id="btnFixo" href="#planos" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;text-align:center;font-weight:900;font-size:17px;padding:16px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(22,163,74,.5);display:none">QUERO AS MÚSICAS — R$ 37</a>
+<script>(function(){var b=document.getElementById('btnFixo');function v(){b.style.display=window.scrollY>500?'block':'none'}window.addEventListener('scroll',v,{passive:true});v();
+b.addEventListener('click',function(e){e.preventDefault();var a=document.getElementById('planos')||document.getElementById('premium');if(a){var y=a.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}});})();</script></body>
 </html>
