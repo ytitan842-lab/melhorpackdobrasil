@@ -507,13 +507,19 @@ e coloque os nomes dos arquivos na lista DEPOIMENTOS abaixo. Com a lista vazia, 
 <a id="btnFixo" href="#planos" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;text-align:center;font-weight:900;font-size:17px;padding:16px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(22,163,74,.5);display:none">GARANTIR MEU ACESSO</a>
 <script>(function(){var b=document.getElementById('btnFixo');function v(){b.style.display=window.scrollY>500?'block':'none'}window.addEventListener('scroll',v,{passive:true});v();
 b.addEventListener('click',function(e){e.preventDefault();var a=document.getElementById('planos')||document.getElementById('premium');if(a){var y=a.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y,behavior:'smooth'});}});})();</script>
-<div id="exitPop" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:16px">
-<div style="background:#fff;border-radius:20px;max-width:360px;width:100%;padding:26px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)">
-<div style="font-size:13px;font-weight:800;color:#FF6A00;letter-spacing:.5px">ESPERA! OFERTA DE SAÍDA</div>
-<h3 style="margin:10px 0 6px;font-size:24px;line-height:1.2">Leva as +150 mil músicas por <span style="color:#21C05B">R$ 27,90</span></h3>
-<p style="margin:0 0 16px;font-size:14px;color:#444">Mesmo pacote, mesmos 6 bônus grátis.<br>De <s>R$ 37</s> por <b>R$ 27,90</b>, pagamento único.</p>
-<a href="https://lastlink.com/p/C11291B10/checkout-payment/?paymentMethod=pix" style="display:block;background:#21C05B;color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:12px;text-decoration:none">QUERO POR R$ 27,90</a>
-<button onclick="document.getElementById('exitPop').style.display='none'" style="margin-top:12px;background:none;border:none;color:#888;font-size:13px;cursor:pointer">Não, prefiro pagar R$ 37</button>
+<div id="exitPop" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px">
+<div style="position:relative;background:#0B1220;border:2px solid #E11D2E;border-radius:20px;max-width:360px;width:100%;padding:28px 20px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+<button onclick="document.getElementById('exitPop').style.display='none'" style="position:absolute;top:8px;right:12px;background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button>
+<div style="color:#FF2B3A;font-weight:900;font-size:22px;line-height:1.2">⚠ ESPERE! NÃO VÁ EMBORA!</div>
+<p style="color:#fff;font-size:15px;margin:14px 0 6px">Leve o pacote <b style="color:#2BFF6A">COMPLETO</b> com os 6 bônus grátis por apenas <b style="color:#2BFF6A">R$ 27,90</b>.</p>
+<p style="color:#C9D2E0;font-size:13px;margin:0 0 16px">Oferta única de saída. Se fechar agora, volta pra R$ 37.</p>
+<div style="background:#2A0E12;border:2px dashed #E11D2E;border-radius:14px;padding:14px;margin-bottom:16px">
+<div style="color:#fff;font-size:13px">+150 mil músicas + 6 bônus grátis:</div>
+<div style="color:#888;text-decoration:line-through;font-size:15px;margin-top:4px">R$ 37</div>
+<div style="color:#FF2B3A;font-weight:900;font-size:38px;line-height:1.1">R$ 27,90</div>
+</div>
+<a href="https://lastlink.com/p/C11291B10/checkout-payment/?paymentMethod=pix" style="display:block;background:#E11D2E;color:#fff;font-weight:900;font-size:17px;padding:16px;border-radius:12px;text-decoration:none">QUERO PAGAR SÓ R$ 27,90</a>
+<button onclick="document.getElementById('exitPop').style.display='none'" style="margin-top:12px;background:none;border:none;color:#9AA6B8;font-size:13px;text-decoration:underline;cursor:pointer">Não, quero perder essa chance</button>
 </div></div>
 <script>
 (function(){var shown=false,lastY=window.scrollY,armed=false;
